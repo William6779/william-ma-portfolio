@@ -3,66 +3,200 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>William Ma — Resume</title>
+    <title>William Ma — Résumé</title>
     <meta
       name="description"
-      content="Resume of William Ma, mechanical engineer and robotics designer."
+      content="William Ma's résumé: mechanical engineering, robotics, research, and design."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="../styles.css" />
   </head>
   <body>
     <div class="wrap resume-page">
-      <header class="site">
-        <a href="../index.html" class="brand">William</a>
-        <nav class="site">
-          <a href="../index.html#skills" class="nav-link">Skills</a>
-          <a href="../index.html#work" class="nav-link">Work</a>
-          <a href="gallery.html" class="nav-link">Art &amp; Photo</a>
-          <a href="../index.html#contact" class="nav-link">Contact</a>
-          <a
-            class="btn btn-primary btn-start"
-            href="../assets/William_Ma_Resume.pdf"
-            download="William_Ma_Resume.pdf"
-            >Download PDF</a
-          >
-        </nav>
+      <header class="site resume-site-header">
+        <a href="../index.html" class="brand">William Ma</a>
+        <a href="../index.html" class="resume-back">← Back to portfolio</a>
       </header>
 
-      <main>
-        <section class="detail-top">
-          <a class="detail-back" href="../index.html">← Back to portfolio</a>
-          <div class="resume-header">
-            <div>
-              <p class="hero-eyebrow">Resume</p>
-              <h1 class="hero-h1 resume-title">William Ma</h1>
-            </div>
-            <div class="resume-actions">
-              <a
-                class="btn btn-primary"
-                href="../assets/William_Ma_Resume.pdf"
-                download="William_Ma_Resume.pdf"
-                >Download PDF</a
-              >
-            </div>
+      <main class="resume-main">
+        <div class="resume-toolbar">
+          <h1>Résumé</h1>
+          <div class="resume-actions" aria-label="Résumé options">
+            <a
+              class="btn btn-secondary"
+              href="../assets/William_Ma_Resume.pdf"
+              target="_blank"
+              rel="noopener"
+              >Open PDF <span aria-hidden="true">↗</span></a
+            >
+            <a
+              class="btn btn-primary"
+              href="../assets/William_Ma_Resume.pdf"
+              download="William_Ma_Resume.pdf"
+              >Download PDF</a
+            >
           </div>
-        </section>
+        </div>
 
-        <section>
-          <div class="resume-viewer-shell">
-            <iframe
-              title="William Ma resume"
-              src="../assets/William_Ma_Resume.pdf#view=FitH"
-              loading="lazy"
-              allowfullscreen
-            ></iframe>
-          </div>
-          <p class="resume-caption">
-            Use the browser zoom or pinch-to-zoom on mobile if you need to read a section more
-            closely.
-          </p>
-        </section>
+        <figure class="resume-preview">
+          <a
+            class="resume-preview-link"
+            href="../assets/William_Ma_Resume.pdf"
+            target="_blank"
+            rel="noopener"
+            aria-label="Open William Ma's résumé PDF in a new tab to zoom or print"
+            aria-describedby="resume-preview-caption"
+          >
+            <img
+              src="../assets/William_Ma_Resume.png"
+              width="3672"
+              height="4752"
+              alt="Full-page preview of William Ma's résumé. A text version is available below."
+              fetchpriority="high"
+            />
+          </a>
+          <figcaption id="resume-preview-caption">
+            Full-page preview · Open the PDF to zoom or print.
+          </figcaption>
+        </figure>
+
+        <details class="resume-text">
+          <summary>Read text version</summary>
+          <article class="resume-transcript" aria-label="Résumé text">
+            <!-- resume-text:start -->
+            <p>William Ma</p>
+            <p>(240) 283-7288 · williamma222@gmail.com · Potomac, MD</p>
+            <h2>Education</h2>
+            <h3>Duke University · Pratt School of Engineering 2026 - Present</h3>
+            <ul>
+              <li>
+                B.S.E. Mechanical Engineering: emphasis on robotics, autonomous systems, and systems
+                integration
+              </li>
+            </ul>
+            <h3>Winston Churchill High School</h3>
+            <ul>
+              <li>GPA: 3.98/4.00 · WGPA: 4.95/5.00 · National Merit Finalist 2023 - 2026</li>
+            </ul>
+            <h2>Research &amp; Professional Experience</h2>
+            <h3>CAD Mentor – FTC Team #30387 (PAID) 2026 - Present</h3>
+            <ul>
+              <li>
+                Mentor competition robotics students in CAD, mechanical design, prototyping, and
+                iteration.
+              </li>
+            </ul>
+            <h3>Binghamton University — Robotics Research 2025</h3>
+            <ul>
+              <li>
+                Investigated large-language-model approaches to multi-robot route control and
+                coordination using LiDAR-derived environmental data
+              </li>
+            </ul>
+            <h3>Junior Swim Coach — Potomac Glen Summer Swim Team (PAID) 2024-2025</h3>
+            <ul>
+              <li>
+                Paid coach supporting instruction and practices for swimmers across age groups on a
+                100+ member team
+              </li>
+            </ul>
+            <h2>Engineering &amp; Technology Projects</h2>
+            <h3>3-Wheel Modular Swerve Robot · Independent 2026 - Present</h3>
+            <ul>
+              <li>
+                Designing and fabricating a 3-pod equilateral swerve chassis for close-to-full
+                holonomic freedom. Co-axial design with an emphasis on cost-effective engineering
+                and full modularity with an attachable CAN Bus.
+              </li>
+              <li>
+                Uses a Raspberry Pi-4B for a high-level computer with a slaved Raspberry Pi 2040
+                microcontroller for real time PID control. Webcam and 6 IR distance sensors allow
+                for AI pathing and reactive motor control.
+              </li>
+            </ul>
+            <h3>
+              First Tech Challenge (FTC) Team #24028 · Founder &amp; Captain · Design Award ·
+              Innovate Award 2023-2026
+            </h3>
+            <ul>
+              <li>
+                Solo design and fabrication of a 33-lb competition robot with 150+ custom
+                components; integrated CAD, 3D printing, drivetrain, turret, flywheel, sorting,
+                odometry, vision systems, and a fully custom compact linear actuator. Led the team
+                in previous years through assembly and design.
+              </li>
+              <li>
+                Developed Java autonomous software using PID control, wheel odometry/localization,
+                and vision-assisted targeting; iterated mechanical and software systems through
+                competition testing.
+              </li>
+            </ul>
+            <h3>UMD Jumpstart – JARVIS Sort · Hardware Lead 2025</h3>
+            <ul>
+              <li>
+                Developed the hardware system for an AI-powered sorting robot using a Core-XY
+                gantry, Raspberry Pi, stepper motors, motor drivers, and a 5-DOF robotic claw.
+              </li>
+              <li>
+                Integrated mechanical and electrical subsystems for automated object handling,
+                gaining hands-on experience across robotics hardware and system integration.
+              </li>
+            </ul>
+            <h3>Science Olympiad – Electric Vehicle · Independent · #3 In State 2025-2026</h3>
+            <ul>
+              <li>
+                Built an Arduino-controlled competition EV with a 4-bar linkage system, DC motors,
+                and a sprung odometry pod designed to maintain wheel contact for more consistent
+                position tracking
+              </li>
+              <li>
+                Iterated drivetrain geometry, packaging, and control under strict power, size, and
+                weight constraints; earned 1st at regional and 3rd at state competition.
+              </li>
+            </ul>
+            <h3>
+              Science Olympiad – Robot Tour · Independent · #1 In Region · #2 In State 2025-2026
+            </h3>
+            <ul>
+              <li>
+                Developed an open-loop differential-drive robot using a belt-driven stepper system
+                and custom software synchronization to coordinate motors without closed-loop
+                feedback.
+              </li>
+              <li>
+                Designed the transmission and control architecture around competition constraints,
+                emphasizing repeatable motion and low-cost fabrication.
+              </li>
+            </ul>
+            <h3>
+              Science Olympiad – Tower &amp; Bridge · Independent · #1 In Region · #6 In State
+              2023-2025
+            </h3>
+            <ul>
+              <li>
+                Designed and fabricated optimized balsa structures; achieved 2,000+ Tower efficiency
+                and 1,000+ Bridge efficiency through load-path, truss, joint, and material-placement
+                optimization
+              </li>
+            </ul>
+            <h2>Technical Skills</h2>
+            <h3>Robotics-Related Skills</h3>
+            <ul>
+              <li>
+                OnShape, KiCAD, 3D Printing, ROS2, Gazebo, PID, Odometry, Sensor Fusion, Mechanical
+                Assembly, PCB Design, Java, Python, C/C++, JavaScript, Arduino, Raspberry Pi, I²C,
+                SPI, UART
+              </li>
+            </ul>
+            <h3>Misc Skills</h3>
+            <ul>
+              <li>
+                Visual Arts · 4x Scholastic Gold Key, 2x Silver Key, 3x HM; Tennis · Churchill Boy’s
+                Varsity Captain &amp; 2x County Champion
+              </li>
+            </ul>
+            <!-- resume-text:end -->
+          </article>
+        </details>
       </main>
     </div>
   </body>

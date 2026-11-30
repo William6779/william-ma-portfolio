@@ -28,7 +28,7 @@ point uses native browser modules.
 | Artwork, photography, and collection links              | `html/art.html`, `html/photo.html`, `html/gallery.html` |
 | Resume page and PDF                                     | `html/resume.html`, `assets/William_Ma_Resume.pdf`      |
 | Colors, type, spacing, and global defaults              | `css/base.css`                                          |
-| Buttons, form fields, and shared image wrappers         | `css/components.css`                                    |
+| Buttons and shared image wrappers                      | `css/components.css`                                    |
 | Site header, navigation, and page wrapper               | `css/layout.css`                                        |
 | Home page layout                                        | `css/home.css`                                          |
 | Shared project layouts and image galleries              | `css/projects.css`                                      |
@@ -36,7 +36,7 @@ point uses native browser modules.
 | FTC layout and text rows                                | `css/ftc.css`                                           |
 | Electric Vehicle layout and text rows                   | `css/ev.css`                                            |
 | Resume and image preview dialog styles                  | `css/resume.css`, `css/lightbox.css`                    |
-| Clock, form feedback, scroll reveal, and image previews | Corresponding files in `js/`                            |
+| Clock, scroll reveal, and image previews                | Corresponding files in `js/`                            |
 | Robot viewer setup and loading                         | `js/robot-viewer-config.js`, `js/robot-model.js`, `js/ftc-model.js`, `js/swerve-model.js`, `js/robot-tour-model.js`, `js/ev-model.js` |
 
 `styles.css` imports the stylesheets in cascade order and loads the font once.
@@ -58,8 +58,18 @@ The root homepage uses `html/` for page links and `styles.css`, `script.js`, and
 Pages keep their
 navigation in HTML; update each relevant header when adding a navigation item.
 
-The contact form currently provides demo feedback only; it does not send or queue
-messages. Connect a delivery service in `js/contact-form.js` to enable real submissions.
+Contact links open an email client directly. There is no contact form or backend.
+
+## Resume preview
+
+The resume page fits a full-page PNG preview into the available viewport, without an
+embedded PDF scrollbar. Open PDF and Download PDF link to the original document;
+Read text version switches to selectable, reflowing HTML for mobile and assistive
+technology. This optional reading view uses normal page scrolling.
+
+When replacing `assets/William_Ma_Resume.pdf`, regenerate
+`assets/William_Ma_Resume.png` and update the text between the `resume-text` comments
+in `html/resume.html` to match. The preview is a single-page US Letter document.
 
 ## Formatting and checks
 
@@ -77,7 +87,7 @@ This checks HTML tag nesting, duplicate IDs, local files and anchors, CSS import
 and JavaScript imports. It also checks filename case for deployment to
 case-sensitive hosts. It does not fetch external services or render the pages.
 After changing interactions, check image previews with the mouse and keyboard,
-the contact form feedback, and each project's model load/retry controls in a browser. After
+the resume preview and text toggle, and each project's model load/retry controls in a browser. After
 changing layout, check both desktop and mobile widths.
 
 ## Swerve 3D preview

@@ -94,16 +94,18 @@
             <h2 id="swerve-prototype-title">The assembled drivetrain</h2>
             <p>
               The operational prototype brings the modules, motors, controllers, and wiring
-              together in one chassis.
+              together in one chassis, now with the arm installed.
             </p>
           </div>
           <figure class="swerve-hero-photo">
             <img
-              src="../assets/Engineering/SwerveTop.jpeg"
-              alt="Overhead photograph of my assembled three-module swerve drivetrain, with its motors, controllers, and custom wiring visible"
+              src="../assets/Engineering/SwervePlusArm.jpg"
+              width="1555"
+              height="2048"
+              alt="My assembled three-module swerve drivetrain with its arm installed, showing the motors, controllers, and wiring"
             />
             <figcaption>
-              <span>Working prototype / assembled drivetrain</span><span>Current build</span>
+              <span>Working prototype / drivetrain and arm</span><span>Current build</span>
             </figcaption>
           </figure>
           <div class="swerve-status-row" aria-label="Current project status">
@@ -176,8 +178,8 @@
             <article>
               <h3>Chassis layout</h3>
               <p>
-                I kept the drivetrain compact and allowed space for a future arm and other
-                attachments. The arm has not been built yet.
+                I kept the drivetrain compact and left room for an arm and other attachments.
+                The current build includes the arm mounted above the chassis.
               </p>
             </article>
           </div>
@@ -329,9 +331,35 @@
           </aside>
         </section>
 
-        <section class="swerve-section swerve-results" aria-labelledby="swerve-results-title">
+        <section class="swerve-section" aria-labelledby="swerve-pcb-title">
           <div class="swerve-section-heading">
             <p class="case-eyebrow">05</p>
+            <h2 id="swerve-pcb-title">Custom PCB design</h2>
+            <p>
+              I designed a custom PCB to bring the control chips, connections, and power
+              distribution onto one board. I laid out the chips and routed the signals around
+              an integrated power structure, with the goal of simplifying the wiring and
+              making the electronics easier to assemble.
+            </p>
+          </div>
+          <figure class="swerve-hero-photo">
+            <img
+              src="../assets/Engineering/PCB_Assembly.png"
+              width="1278"
+              height="1116"
+              loading="lazy"
+              alt="Custom PCB layout showing chip placement, routed signal traces, power connections, and mounting holes"
+            />
+            <figcaption>
+              <span>Self-designed PCB / chip layout and power distribution</span>
+              <span>Board layout</span>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="swerve-section swerve-results" aria-labelledby="swerve-results-title">
+          <div class="swerve-section-heading">
+            <p class="case-eyebrow">06</p>
             <h2 id="swerve-results-title">Testing and next steps</h2>
             <p>
               Initial tests confirm basic movement. Steering accuracy, positioning error, and
@@ -364,15 +392,15 @@
             <article>
               <h3>Controls and arm</h3>
               <p>
-                Next, I plan to finalize the initial control software and construct the arm, then
-                test handling and payload capacity with the arm installed.
+                Next, I plan to finalize the initial control software and test handling and
+                payload capacity with the arm installed.
               </p>
             </article>
             <article>
               <h3>Navigation and electronics</h3>
               <p>
-                Longer-term plans include depth-camera navigation and a custom PCB. The intended
-                application is transporting payloads between locations.
+                Longer-term plans include depth-camera navigation and integrating the custom PCB.
+                The intended application is transporting payloads between locations.
               </p>
             </article>
           </div>
@@ -382,8 +410,7 @@
               <li>Compare commanded and measured steering angles across repeated moves.</li>
               <li>Record straight, sideways, and rotational paths against a marked floor grid.</li>
               <li>
-                After the arm is built, increase payload in controlled steps and record the load and
-                test conditions.
+                Increase the arm payload in controlled steps and record the load and test conditions.
               </li>
             </ul>
           </div>

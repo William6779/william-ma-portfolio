@@ -576,7 +576,8 @@
   .detail-heading h1 {
     max-width: 16ch;
   }
-  .detail-gallery {
+  .detail-gallery,
+  .gallery-grid {
     grid-template-columns: 1fr 1fr;
   }
   .case-hero-heading,
@@ -608,7 +609,8 @@
 }
 
 @media (max-width: 520px) {
-  .detail-gallery {
+  .detail-gallery,
+  .gallery-grid {
     grid-template-columns: 1fr;
   }
   .case-section {

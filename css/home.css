@@ -283,90 +283,24 @@
   max-width: 42ch;
 }
 
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 56px;
-  align-items: start;
-}
-.contact-copy {
-  margin: 0 0 32px;
-  max-width: 48ch;
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--color-neutral-800);
-}
-form.contact-form {
-  display: grid;
-  gap: 20px;
-  max-width: 560px;
-}
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-.form-actions {
+.portfolio-footer {
   display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.form-status {
-  font-size: 13px;
-  color: var(--color-accent-700);
-}
-
-.side {
-  border-left: 2px solid var(--color-divider);
-  padding-left: 32px;
-  display: grid;
-  gap: 28px;
-}
-.side-label {
-  margin: 0 0 8px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-neutral-600);
-}
-.side-links {
-  display: grid;
-  gap: 2px;
-}
-.side-links a {
-  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--color-divider);
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-  color: var(--color-text);
+  gap: 16px 24px;
+  padding: 28px 0 36px;
+  border-top: 2px solid var(--color-divider);
 }
-.side-links a span.arrow {
-  color: var(--color-accent);
-}
-.side p.side-copy {
+.footer-note,
+.footer-location {
   margin: 0;
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--color-neutral-800);
-}
-
-.footer-rule {
-  height: 2px;
-  background: var(--color-divider);
-  margin: 64px 0 20px;
-}
-.footer-note {
-  margin: 0;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--color-neutral-600);
+  font-size: 12px;
+}
+.portfolio-footer > a {
+  font-size: 13px;
+  font-weight: 600;
 }
 
 @media (max-width: 780px) {
@@ -421,8 +355,7 @@ form.contact-form {
 
 @media (max-width: 860px) {
   .hero-grid,
-  .section-head,
-  .contact-grid {
+  .section-head {
     grid-template-columns: 1fr;
   }
   .hero-portrait {
@@ -481,12 +414,6 @@ form.contact-form {
   .proj h3 {
     max-width: none;
   }
-  .side {
-    border-left: none;
-    padding-left: 0;
-    border-top: 2px solid var(--color-divider);
-    padding-top: 28px;
-  }
 }
 
 /* Page-specific variants previously kept in inline styles. */
@@ -507,13 +434,4 @@ form.contact-form {
 }
 .gallery-preview-heading {
   margin-bottom: 24px;
-}
-.contact-section {
-  padding-bottom: 96px;
-}
-.contact-title {
-  margin-bottom: 16px;
-}
-.contact-submit {
-  white-space: nowrap;
 }
