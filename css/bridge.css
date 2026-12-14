@@ -302,6 +302,23 @@
   border-color: var(--mint);
   color: var(--mint);
 }
+.cover-side {
+  display: grid;
+  gap: clamp(20px, 3svh, 32px);
+  align-self: end;
+}
+.iso .plot {
+  stroke-width: 0.3;
+}
+.iso .plot .mesh {
+  stroke-width: 0.12;
+}
+.iso figcaption {
+  margin-top: 4px;
+}
+.ghost.wire {
+  opacity: 0.085;
+}
 .title-block {
   display: grid;
   grid-template-columns: 1fr 1fr;

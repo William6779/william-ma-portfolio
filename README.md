@@ -171,6 +171,14 @@ screenshots to white lines on a transparent background and exports the photograp
 with a longest edge of 1600 px. It also writes the timeline preview,
 `assets/previews/PedestrianBridge.webp`, and prints each size for the markup.
 
+The elevation and Section A–A are drawn from the CAD model's measurements: six
+posts and five net panels a side, with the posts inside the edge beams. Run
+`python scripts/bridge_wireframes.py` (requires numpy and scipy) to redraw the
+wireframe views from `assets/Models/Bridge/Bridge OBJ.obj`, which is kept out of
+the repository. It writes the `wire-*.svg` prints used as `.ghost.wire` images,
+and `wire-cover.txt`, the paths of the cover's isometric to paste into its
+`<g class="ink">`.
+
 ## Resume preview
 
 The homepage Résumé widget opens `assets/William_Ma_Resume.pdf` directly in the
