@@ -33,6 +33,7 @@ point uses native browser modules.
 | Home page layout                                        | `css/home.css`                                          |
 | Section focus, navigation, wireframes, and grain         | `js/home.js`, `js/ocean.js`                              |
 | Artwork and photography layout, motion, and viewer      | `css/gallery.css`, `js/gallery.js`, `js/atmosphere.js`  |
+| Pedestrian bridge blueprint page and its motion         | `css/bridge.css`, `js/bridge.js`                        |
 | Compact masthead menu (all pages)                       | `js/menu.js`                                            |
 | Typed section titles (all pages)                        | `js/titles.js`, `css/titles.css`                        |
 | Shared project layouts and image galleries              | `css/projects.css`                                      |
@@ -139,6 +140,36 @@ roll's frame count and the totals in the opening.
 Run `python scripts/gallery_previews.py` (requires Pillow) to export
 `assets/previews/gallery/`: WebP copies with a longest edge of 1280 px. It prints
 each size for the markup.
+
+## Pedestrian bridge page
+
+`html/project-bridge.html` is laid out as a drawing set on blueprint paper, with
+its own stylesheet and script instead of the guided drawing. Each `section.sheet`
+has a sheet number (`data-sheet`) and title (`data-label`). As the visitor reads,
+the fixed title strip in the sheet border shows them, and the masthead link given
+by `data-nav` (or the section's id) is marked. The border's zone letters and
+numbers follow the pointer, with faint crosshair guides.
+
+- Inline SVG drawings with the class `plot` draw themselves: each shape in their
+  `.ink` group plots in turn, then the `.late` group (dimensions, hatching and
+  notes) fades in. Shared hatching, net and arrowheads are defined once in the
+  hidden SVG at the top of the page. Drawing units are inches.
+- Photographs in a `.scan` frame print in cyanotype, then a scan head passes and
+  leaves full colour. Cut drawings wipe in left to right. Test results are stamped
+  row by row, and `[data-count]` numbers count up.
+- `.ghost` images are the CAD drawings printed faintly behind a sheet. Their
+  position, width and angle are set inline (`--x`, `--y`, `--w`, `--r`), and they
+  drift slightly as the page scrolls.
+
+Images with `data-zoom` open in the shared image preview. The cut drawings set
+`data-src` to the original screenshots, which are black on white. Reduced motion,
+or no JavaScript, shows every drawing complete.
+
+Run `python scripts/bridge_assets.py` (requires Pillow) to rebuild
+`assets/previews/bridge/` from `assets/Engineering/Bridge/`. It converts the CAD
+screenshots to white lines on a transparent background and exports the photographs
+with a longest edge of 1600 px. It also writes the timeline preview,
+`assets/previews/PedestrianBridge.webp`, and prints each size for the markup.
 
 ## Resume preview
 

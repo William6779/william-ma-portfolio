@@ -1,6 +1,6 @@
 export function initLightbox() {
   const galleryImages = document.querySelectorAll(
-    ".detail-gallery img, .gallery-card img, .mini-gallery-card img",
+    ".detail-gallery img, .gallery-card img, .mini-gallery-card img, img[data-zoom]",
   );
   if (!galleryImages.length) return;
 

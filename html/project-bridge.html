@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="en" class="portfolio bridge-page">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pedestrian bridge — William Ma</title>
+    <meta
+      name="description"
+      content="A full-size timber pedestrian bridge for Forest View Elementary School, designed, built and tested over one semester in Duke EGR 101. William Ma led the CAD model and the wood-cut drawings."
+    />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../css/bridge.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- The drawing sheet's border: zone numbers across, zone letters down, and a title
+         block strip that follows the sheet being read. -->
+    <div class="sheet-frame" aria-hidden="true">
+      <ol class="zones zones-x">
+        <li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li>
+      </ol>
+      <ol class="zones zones-y">
+        <li>A</li><li>B</li><li>C</li><li>D</li><li>E</li><li>F</li>
+      </ol>
+      <div class="title-strip">
+        <span class="ts-project">Pedestrian bridge / Forest View Elementary</span>
+        <span><b>Sheet</b> <output class="ts-sheet">G-001</output></span>
+        <span class="ts-title">Cover</span>
+        <span><b>Zone</b> <output class="ts-zone">—</output></span>
+        <span><b>Drawn</b> W. Ma</span>
+      </div>
+    </div>
+    <div class="crosshair" aria-hidden="true"><span class="ch-x"></span><span class="ch-y"></span></div>
+
+    <header class="masthead">
+      <a href="../index.html" class="monogram" aria-label="William Ma home">
+        <svg viewBox="0 0 68 36" aria-hidden="true">
+          <path d="M2 3l12 30L26 3l12 30L50 3M18 33 30 3l12 30L54 3l12 30" />
+        </svg>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        <span></span><span></span>
+      </button>
+      <nav aria-label="Project" id="main-nav">
+        <a href="#brief">Brief</a>
+        <a href="#criteria">Criteria</a>
+        <a href="#design">Design</a>
+        <a href="#drawings">Drawings</a>
+        <a href="#testing">Testing</a>
+        <a href="#team">Team</a>
+      </nav>
+      <a class="resume-link" href="../index.html#work"
+        ><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 12H3m8-8-8 8 8 8" /></svg
+        >All projects</a
+      >
+    </header>
+
+    <!-- Shared drawing symbols: hatching, net, arrowheads. -->
+    <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="earth" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="2.4" />
+        </pattern>
+        <pattern id="wood" width="1.2" height="1.2" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+          <line x1="0" y1="0" x2="0" y2="1.2" />
+        </pattern>
+        <pattern id="net" width="3.2" height="3.2" patternUnits="userSpaceOnUse">
+          <path d="M0 0 3.2 3.2M3.2 0 0 3.2" />
+        </pattern>
+        <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+          <path d="M0 1.6 10 5 0 8.4z" />
+        </marker>
+        <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5">
+          <circle cx="5" cy="5" r="4" />
+        </marker>
+      </defs>
+    </svg>
+
+    <main class="drawing-set">
+      <!-- G-001 / Cover -->
+      <section class="sheet cover" id="cover" data-sheet="G-001" data-label="Cover" aria-labelledby="title">
+        <img class="ghost" src="../assets/previews/bridge/framing-plan.webp" alt="" style="--x: 50%; --y: 9%; --w: 44vw; --r: -3deg" />
+        <div class="cover-top">
+          <div class="cover-copy">
+            <p class="kicker">2026 / EGR 101 · Duke University</p>
+            <h1 id="title" data-title>Pedestrian Bridge</h1>
+            <p class="lede">
+              A full-size timber footbridge, designed, built and tested over one semester for a
+              real client: Forest View Elementary School in Durham, North Carolina.
+            </p>
+            <p>
+              I was in charge of the CAD model and the wood-cut drawings the team built from, and I
+              worked on the construction of the full-size prototype. It was my first project run
+              on a client’s needs, measurable criteria and test evidence, and it took me into
+              civil engineering: pedestrian live loads, deflection limits and treated lumber.
+            </p>
+            <div class="cover-actions">
+              <a class="action" href="#brief"
+                >Read the brief
+                <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v18m-7-7 7 7 7-7" /></svg
+              ></a>
+              <a class="text-link" href="#drawings">See my drawings</a>
+            </div>
+          </div>
+          <dl class="title-block">
+            <div class="tb-wide"><dt>Project</dt><dd>Building a safe crossing at Forest View Elementary</dd></div>
+            <div><dt>Client</dt><dd>Forest View Elementary School</dd></div>
+            <div><dt>Team</dt><dd>TrussWorthy · 5 students</dd></div>
+            <div><dt>My role</dt><dd>CAD, cut drawings, construction</dd></div>
+            <div><dt>Duration</dt><dd>One semester</dd></div>
+            <div><dt>Span</dt><dd><span data-count="16">16</span> ft 3 in</dd></div>
+            <div><dt>Deck width</dt><dd><span data-count="72">72</span> in</dd></div>
+            <div><dt>Railing</dt><dd><span data-count="41">41</span> in</dd></div>
+            <div><dt>Deflection</dt><dd><span data-count="0.4">0.4</span> in / 0.525 allowed</dd></div>
+          </dl>
+        </div>
+
+        <figure class="drawing elevation">
+          <svg class="plot" viewBox="-22 0 236 92" role="img" aria-labelledby="elevation-caption">
+            <g class="ink">
+              <path d="M-20 70H52C62 70 66 81 80 82H110C124 81 128 70 138 70H212" />
+              <rect x="34" y="62.4" width="122" height="7.6" />
+              <path d="M0 70 34 60.9" />
+              <path d="M5.6 70 34 62.4" />
+              <path d="M190 70 156 60.9" />
+              <path d="M184.4 70 156 62.4" />
+              <rect x="34.25" y="60.9" width="5.6" height="1.5" />
+              <rect x="40.35" y="60.9" width="5.6" height="1.5" />
+              <rect x="46.45" y="60.9" width="5.6" height="1.5" />
+              <rect x="52.55" y="60.9" width="5.6" height="1.5" />
+              <rect x="58.65" y="60.9" width="5.6" height="1.5" />
+              <rect x="64.75" y="60.9" width="5.6" height="1.5" />
+              <rect x="70.85" y="60.9" width="5.6" height="1.5" />
+              <rect x="76.95" y="60.9" width="5.6" height="1.5" />
+              <rect x="83.05" y="60.9" width="5.6" height="1.5" />
+              <rect x="89.15" y="60.9" width="5.6" height="1.5" />
+              <rect x="95.25" y="60.9" width="5.6" height="1.5" />
+              <rect x="101.35" y="60.9" width="5.6" height="1.5" />
+              <rect x="107.45" y="60.9" width="5.6" height="1.5" />
+              <rect x="113.55" y="60.9" width="5.6" height="1.5" />
+              <rect x="119.65" y="60.9" width="5.6" height="1.5" />
+              <rect x="125.75" y="60.9" width="5.6" height="1.5" />
+              <rect x="131.85" y="60.9" width="5.6" height="1.5" />
+              <rect x="137.95" y="60.9" width="5.6" height="1.5" />
+              <rect x="144.05" y="60.9" width="5.6" height="1.5" />
+              <rect x="150.15" y="60.9" width="5.6" height="1.5" />
+              <polygon points="2,69.46 5.5,68.53 5.5,29.03 2,29.96" />
+              <rect x="34" y="21.4" width="3.5" height="39.5" />
+              <rect x="93.25" y="21.4" width="3.5" height="39.5" />
+              <rect x="152.5" y="21.4" width="3.5" height="39.5" />
+              <polygon points="184.5,68.53 188,69.46 188,29.96 184.5,29.03" />
+              <polygon points="2,28.46 34,19.9 34,21.4 2,29.96" />
+              <rect x="34" y="19.9" width="122" height="1.5" />
+              <polygon points="156,19.9 188,28.46 188,29.96 156,21.4" />
+            </g>
+            <g class="net-fill">
+              <clipPath id="elevation-net">
+                <polygon points="5.5,67.03 34,59.4 34,21.4 5.5,29.03" />
+                <rect x="37.5" y="21.4" width="55.75" height="38" />
+                <rect x="96.75" y="21.4" width="55.75" height="38" />
+                <polygon points="156,59.4 184.5,67.03 184.5,29.03 156,21.4" />
+              </clipPath>
+              <g clip-path="url(#elevation-net)">
+                <rect class="rise" x="5" y="19" width="180" height="50" fill="url(#net)" />
+              </g>
+            </g>
+            <g class="late">
+              <path class="hatch" d="M-20 70H52C62 70 66 81 80 82H110C124 81 128 70 138 70H212V75H138C128 75 124 86 110 87H80C66 86 62 75 52 75H-20Z" fill="url(#earth)" />
+              <path class="center" d="M95 14V90" />
+              <text class="note" x="95" y="12.6" text-anchor="middle">CL</text>
+              <path class="cut" d="M124 15V89" />
+              <text class="cut-label" x="124" y="13.4" text-anchor="middle">A</text>
+              <text class="cut-label" x="124" y="91.6" text-anchor="middle">A</text>
+              <path class="dim" d="M0 66V4M190 66V4" />
+              <path class="dim" d="M0 8H84" marker-start="url(#arrow)" />
+              <path class="dim" d="M106 8H190" marker-end="url(#arrow)" />
+              <text class="value" x="95" y="9.3" text-anchor="middle">189.842</text>
+              <rect class="knockout" x="58.6" y="37.6" width="14.8" height="5.4" />
+              <path class="dim" d="M66 60.9V43.6" marker-start="url(#arrow)" />
+              <path class="dim" d="M66 37V19.9" marker-end="url(#arrow)" />
+              <text class="value" x="66" y="41.6" text-anchor="middle">41.000</text>
+              <path class="dim" d="M172 70A18 18 0 0 1 172.61 65.34" />
+              <text class="value" x="164" y="68.8" text-anchor="middle">15°</text>
+              <text class="note" x="95" y="79" text-anchor="middle">EROSION DITCH</text>
+              <text class="note" x="152" y="80.4" text-anchor="middle">EXISTING GRADE</text>
+            </g>
+          </svg>
+          <figcaption id="elevation-caption">
+            <span>Elevation / high-fidelity prototype</span> <span>Inches · not to scale</span>
+          </figcaption>
+        </figure>
+
+        <nav class="sheet-index" aria-labelledby="index-title">
+          <h2 id="index-title" class="index-title">Drawing list</h2>
+          <ol>
+            <li><a href="#brief"><span>G-002</span>The brief</a></li>
+            <li><a href="#criteria"><span>G-003</span>Design criteria</a></li>
+            <li><a href="#selection"><span>C-101</span>Concept selection</a></li>
+            <li><a href="#design"><span>S-201</span>Final design</a></li>
+            <li><a href="#revisions"><span>S-202</span>Revisions</a></li>
+            <li><a href="#drawings"><span>S-301</span>CAD and cut drawings</a></li>
+            <li><a href="#build"><span>S-302</span>Construction</a></li>
+            <li><a href="#testing"><span>T-401</span>Verification</a></li>
+            <li><a href="#team"><span>T-402</span>Close-out and team</a></li>
+          </ol>
+        </nav>
+      </section>
+
+      <!-- G-002 / The brief -->
+      <section class="sheet" id="brief" data-sheet="G-002" data-label="The brief" aria-labelledby="brief-title">
+        <img class="ghost" src="../assets/previews/bridge/part-posts.webp" alt="" style="--x: 58%; --y: 4%; --w: 30vw; --r: -6deg" />
+        <header class="sheet-head">
+          <span class="sheet-no">G-002</span>
+          <h2 id="brief-title" data-title>The brief</h2>
+          <span class="sheet-meta">Client / problem / motivation</span>
+        </header>
+        <div class="split">
+          <div>
+            <p class="lede">
+              Students walking to Forest View Elementary cross ditches cut by erosion. The existing
+              crossing was unsafe, and worst in wet weather.
+            </p>
+            <p>
+              Our client was the school community. Before designing anything, the team agreed a
+              problem statement, so every later decision could be checked against it.
+            </p>
+            <blockquote class="spec-box">
+              <span class="spec-tag">Problem statement</span>
+              <p>
+                Forest View Elementary students and other pedestrians need a stable, accessible
+                crossing over erosion-formed ditches because the current crossing is unsafe and
+                unreliable, especially during wet conditions.
+              </p>
+            </blockquote>
+          </div>
+          <div>
+            <dl class="figures">
+              <div><dt>Students who commute every weekday</dt><dd data-count="657">657</dd></div>
+              <div><dt>Location</dt><dd>Durham, NC</dd></div>
+            </dl>
+            <ol class="notes">
+              <li><b>Safety</b> Give the school a crossing that holds up in every season.</li>
+              <li><b>Community</b> Improve infrastructure in Durham, the city Duke is part of.</li>
+              <li><b>Reuse</b> Design a bridge that can be moved or rebuilt for similar crossings elsewhere.</li>
+            </ol>
+          </div>
+        </div>
+        <aside class="margin-note">
+          <span class="spec-tag">What was new for me</span>
+          <p>
+            My robots were judged against a rulebook. Here nobody handed us the requirements: we
+            turned a client’s needs into criteria we could measure, weighted them, and had to show
+            evidence for each one. That process, more than the carpentry, is what this project
+            taught me.
+          </p>
+        </aside>
+      </section>
+
+      <!-- G-003 / Design criteria -->
+      <section class="sheet" id="criteria" data-sheet="G-003" data-label="Design criteria" aria-labelledby="criteria-title">
+        <img class="ghost" src="../assets/previews/bridge/part-brace.webp" alt="" style="--x: -4%; --y: 18%; --w: 22vw; --r: 8deg" />
+        <header class="sheet-head">
+          <span class="sheet-no">G-003</span>
+          <h2 id="criteria-title" data-title>Design criteria</h2>
+          <span class="sheet-meta">Targets / test methods / weights</span>
+        </header>
+        <p class="lede narrow">
+          We turned the brief into seven criteria. Each has a target value and a test that could
+          prove it. Five were weighted for choosing a design; two are pass-or-fail constraints.
+        </p>
+        <ol class="criteria">
+          <li style="--w: 0.35">
+            <span class="code">DC-01</span>
+            <h3>Environmental durability</h3>
+            <p class="target">Materials suitable for outdoor exposure</p>
+            <p class="method">Verify the lumber’s preservative treatment rating</p>
+            <span class="weight">Weight 35%</span>
+          </li>
+          <li style="--w: 0.25">
+            <span class="code">DC-02</span>
+            <h3>Structural stability</h3>
+            <p class="target">Vertical deflection ≤ 0.525 in (L/360)</p>
+            <p class="method">Load the deck with at least 25 adults and measure deflection at midspan</p>
+            <span class="weight">Weight 25%</span>
+          </li>
+          <li style="--w: 0.2">
+            <span class="code">DC-03</span>
+            <h3>Accessibility</h3>
+            <p class="target">Mean incline comfort rating ≥ 4 / 5</p>
+            <p class="method">Survey student users after they cross</p>
+            <span class="weight">Weight 20%</span>
+          </li>
+          <li style="--w: 0.1">
+            <span class="code">DC-04</span>
+            <h3>Visual appeal</h3>
+            <p class="target">Mean visual appeal rating ≥ 4 / 5</p>
+            <p class="method">Survey student users against the existing crossing</p>
+            <span class="weight">Weight 10%</span>
+          </li>
+          <li style="--w: 0.1">
+            <span class="code">DC-05</span>
+            <h3>Transportability</h3>
+            <p class="target">At least 3 separable, student-carried components</p>
+            <p class="method">Separate the bridge and have six adult students carry each part</p>
+            <span class="weight">Weight 10%</span>
+          </li>
+          <li class="constraint">
+            <span class="code">DC-06</span>
+            <h3>Railing height</h3>
+            <p class="target">Railing ≥ 39 in</p>
+            <p class="method">Measure the finished railing</p>
+            <span class="weight">Constraint</span>
+          </li>
+          <li class="constraint">
+            <span class="code">DC-07</span>
+            <h3>Dimensions</h3>
+            <p class="target">Span ≥ 10 ft, height ≤ 8 ft</p>
+            <p class="method">Measure the prototype</p>
+            <span class="weight">Constraint</span>
+          </li>
+        </ol>
+
+        <figure class="weights" aria-labelledby="weights-caption">
+          <div class="weight-bar" role="img" aria-label="Scoring weights: durability 35%, structural stability 25%, accessibility 20%, visual appeal 10%, transportability 10%">
+            <span style="--w: 35">Durability <b>35</b></span>
+            <span style="--w: 25">Stability <b>25</b></span>
+            <span style="--w: 20">Accessibility <b>20</b></span>
+            <span style="--w: 10">Appeal <b>10</b></span>
+            <span style="--w: 10">Transport <b>10</b></span>
+          </div>
+          <figcaption id="weights-caption">
+            Weights used to score concepts. Durability carries the most, in line with the problem
+            statement’s focus on wet conditions.
+          </figcaption>
+        </figure>
+
+        <div class="schedule">
+          <h3 class="schedule-title">Scoring rubrics <span>1 = worst · 5 = best</span></h3>
+          <div class="table-scroll">
+            <table class="rubric">
+              <thead>
+                <tr><th scope="col">Criterion</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Structural stability</th>
+                  <td>Does not meet 90 psf</td><td>Meets 90 psf with additional supports</td><td>Meets 90 psf without additional supports</td><td>Exceeds 90 psf</td><td>Greatly exceeds 90 psf</td>
+                </tr>
+                <tr>
+                  <th scope="row">Environmental durability</th>
+                  <td>0 angled surfaces</td><td>&gt; 2 angled surfaces, 1 level</td><td>2 angled surfaces, 1 level</td><td>2 angled surfaces, ≥ 2 level</td><td>0 level surfaces</td>
+                </tr>
+                <tr>
+                  <th scope="row">Accessibility</th>
+                  <td>0 level surfaces</td><td>2 angled surfaces, ≥ 2 level</td><td>2 angled surfaces, 1 level</td><td>&gt; 2 angled surfaces, 1 level</td><td>0 angled surfaces</td>
+                </tr>
+                <tr>
+                  <th scope="row">Visual appeal</th>
+                  <td>5–9</td><td>10–14</td><td>15</td><td>16–19</td><td>20–25</td>
+                </tr>
+                <tr>
+                  <th scope="row">Transportability</th>
+                  <td>≥ 26</td><td>21–25</td><td>16–20</td><td>10–15</td><td>&lt; 10</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="footnote">
+            Durability and accessibility pull against each other: water runs off angled surfaces,
+            but people want level ones. 90 psf is the pedestrian live load the structural scale is
+            measured against.
+          </p>
+        </div>
+      </section>
+
+      <!-- C-101 / Concept selection -->
+      <section class="sheet" id="selection" data-sheet="C-101" data-label="Concept selection" data-nav="criteria" aria-labelledby="selection-title">
+        <img class="ghost" src="../assets/previews/bridge/part-ramp-stringer.webp" alt="" style="--x: 64%; --y: 2%; --w: 30vw; --r: 4deg" />
+        <header class="sheet-head">
+          <span class="sheet-no">C-101</span>
+          <h2 id="selection-title" data-title>Concept selection</h2>
+          <span class="sheet-meta">Decomposition / Pugh screening / Pugh scoring</span>
+        </header>
+        <ol class="steps">
+          <li><span>01</span><h3>Decompose</h3><p>We split the bridge into design blocks: bridge type, supports, railings, material and drainage features.</p></li>
+          <li><span>02</span><h3>Brainstorm</h3><p>Ideas for every block went onto index cards, using the card method, before any were judged.</p></li>
+          <li><span>03</span><h3>Screen</h3><p>Pugh screening compared each idea with a datum: better (+), the same (0) or worse (−) on each criterion.</p></li>
+          <li><span>04</span><h3>Score</h3><p>The strongest bridge types were scored 1–5 with the rubrics, then weighted.</p></li>
+        </ol>
+
+        <div class="matrix-pair">
+          <div class="schedule">
+            <h3 class="schedule-title">Pugh screening / support system <span>Datum: parallel bracing</span></h3>
+            <div class="table-scroll">
+              <table class="pugh screening">
+                <thead>
+                  <tr><th scope="col">Criterion</th><th scope="col">No bracing</th><th scope="col" class="datum">Parallel</th><th scope="col">Diagonal</th><th scope="col" class="chosen">Combined</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Structural stability</th><td class="minus">−</td><td class="datum">0</td><td class="plus">+</td><td class="plus chosen">+</td></tr>
+                  <tr><th scope="row">Environmental durability</th><td class="minus">−</td><td class="datum">0</td><td class="plus">+</td><td class="plus chosen">+</td></tr>
+                  <tr><th scope="row">Accessibility</th><td>0</td><td class="datum">0</td><td>0</td><td class="chosen">0</td></tr>
+                  <tr><th scope="row">Visual appeal</th><td>0</td><td class="datum">0</td><td>0</td><td class="chosen">0</td></tr>
+                  <tr><th scope="row">Transportability</th><td class="plus">+</td><td class="datum">0</td><td>0</td><td class="chosen">0</td></tr>
+                </tbody>
+                <tfoot>
+                  <tr><th scope="row">Total</th><td>−1</td><td class="datum">0</td><td>2</td><td class="chosen">2</td></tr>
+                </tfoot>
+              </table>
+            </div>
+            <p class="footnote">
+              Diagonal bracing tied with combined bracing. After more research we chose to combine
+              perpendicular and diagonal bracing for a stiffer support system.
+            </p>
+          </div>
+
+          <div class="schedule">
+            <h3 class="schedule-title">Weighted Pugh scoring / bridge type <span>Scores 1–5 × weight</span></h3>
+            <div class="table-scroll">
+              <table class="pugh scoring">
+                <thead>
+                  <tr><th scope="col">Criterion</th><th scope="col">Weight</th><th scope="col" class="chosen">Raised beam</th><th scope="col">Arch</th><th scope="col">Beam</th><th scope="col">Truss</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Environmental durability</th><td>0.35</td><td class="chosen">3</td><td>5</td><td>1</td><td>1</td></tr>
+                  <tr><th scope="row">Structural stability</th><td>0.25</td><td class="chosen">4</td><td>2</td><td>3</td><td>5</td></tr>
+                  <tr><th scope="row">Accessibility</th><td>0.20</td><td class="chosen">3</td><td>1</td><td>5</td><td>5</td></tr>
+                  <tr><th scope="row">Visual appeal</th><td>0.10</td><td class="chosen">5</td><td>5</td><td>2</td><td>1</td></tr>
+                  <tr><th scope="row">Transportability</th><td>0.10</td><td class="chosen">3</td><td>1</td><td>4</td><td>1</td></tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <th scope="row">Total</th><td></td>
+                    <td class="chosen winner">
+                      <span data-count="3.45">3.45</span>
+                      <svg class="plot ring" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true" data-after="0.9">
+                        <g class="ink"><path d="M14 31C10 12 86 6 92 24 97 41 30 49 11 37 4 31 18 14 48 9" /></g>
+                      </svg>
+                    </td>
+                    <td><span data-count="3.05">3.05</span></td><td><span data-count="2.70">2.70</span></td><td><span data-count="2.80">2.80</span></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            <p class="footnote mono">
+              Raised beam = 0.35×3 + 0.25×4 + 0.20×3 + 0.10×5 + 0.10×3 = 3.45
+            </p>
+          </div>
+        </div>
+
+        <div class="schedule">
+          <h3 class="schedule-title">Decision register</h3>
+          <dl class="register">
+            <div><dt>Bridge type</dt><dd>Raised beam</dd></div>
+            <div><dt>Supports</dt><dd>Combined perpendicular and diagonal bracing</dd></div>
+            <div><dt>Railings</dt><dd>Net-fill</dd></div>
+            <div><dt>Material</dt><dd>Pressure-treated Southern Pine</dd></div>
+            <div><dt>Drainage</dt><dd>Deck gaps and overhangs</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- S-201 / Final design -->
+      <section class="sheet" id="design" data-sheet="S-201" data-label="Final design" aria-labelledby="design-title">
+        <img class="ghost" src="../assets/previews/bridge/framing-plan.webp" alt="" style="--x: 30%; --y: 58%; --w: 62vw; --r: -2deg" />
+        <header class="sheet-head">
+          <span class="sheet-no">S-201</span>
+          <h2 id="design-title" data-title>Final design</h2>
+          <span class="sheet-meta">Section A–A / components / materials</span>
+        </header>
+        <div class="design-layout">
+          <figure class="drawing section-view">
+            <svg class="plot" viewBox="-58 0 152 70" role="img" aria-labelledby="section-caption">
+              <g class="ink">
+                <path d="M-56 64H54" />
+                <rect x="-33" y="56.4" width="1.5" height="7.6" />
+                <rect x="-31.5" y="56.4" width="1.5" height="7.6" />
+                <rect x="30" y="56.4" width="1.5" height="7.6" />
+                <rect x="31.5" y="56.4" width="1.5" height="7.6" />
+                <rect x="-30" y="57" width="60" height="5.5" />
+                <rect x="-36" y="54.9" width="72" height="1.5" />
+                <rect x="-36" y="15.4" width="3.5" height="39.5" />
+                <rect x="32.5" y="15.4" width="3.5" height="39.5" />
+                <rect x="-37" y="13.9" width="5.5" height="1.5" />
+                <rect x="31.5" y="13.9" width="5.5" height="1.5" />
+                <path d="M-32.5 53.4l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2" />
+                <path d="M32.5 53.4l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2l-.6-1.2l.6-1.2" />
+                <circle cx="76" cy="38" r="15" />
+                <clipPath id="detail-d">
+                  <circle cx="76" cy="38" r="14.6" />
+                </clipPath>
+                <g clip-path="url(#detail-d)">
+                  <rect x="56" y="33" width="18.5" height="6" />
+                  <rect x="77.5" y="33" width="18.5" height="6" />
+                  <rect x="62" y="39" width="28" height="13" />
+                </g>
+              </g>
+              <g class="late">
+                <path class="hatch" d="M-56 64H54V69H-56Z" fill="url(#earth)" />
+                <path class="hatch wood" d="M-33 56.4h6v7.6h-6zM27 56.4h6v7.6h-6zM-30 57h60v5.5h-60zM-36 54.9h72v1.5h-72z" fill="url(#wood)" />
+                <path class="hidden-line" d="M-30 57.6 30 61.9" />
+                <path class="dim" d="M-36 12V3M36 12V3" />
+                <path class="dim" d="M-36 5H-8" marker-start="url(#arrow)" />
+                <path class="dim" d="M8 5H36" marker-end="url(#arrow)" />
+                <text class="value" x="0" y="6.2" text-anchor="middle">72.000</text>
+                <path class="dim" d="M-38.5 13.9H-49M-37.5 54.9H-49" />
+                <path class="dim" d="M-46 54.9V39.5" marker-start="url(#arrow)" />
+                <path class="dim" d="M-46 29.5V13.9" marker-end="url(#arrow)" />
+                <text class="value" x="-46" y="34.5" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -46 34.5)">41.000</text>
+                <path class="drip" d="M76 23.4c1.4 2 2 3 2 3.9a2 2 0 0 1-4 0c0-.9.6-1.9 2-3.9z" />
+                <path class="dim" d="M76 31V46.5" marker-end="url(#arrow)" />
+                <text class="note" x="76" y="58.6" text-anchor="middle">DETAIL D</text>
+                <text class="note" x="76" y="62" text-anchor="middle">DRAINAGE GAP</text>
+                <g class="callout"><path d="M-48.8 60H-33" marker-end="url(#dot)" /><circle cx="-52" cy="60" r="3.2" /><text x="-52" y="60" text-anchor="middle" dominant-baseline="central">A</text></g>
+                <g class="callout"><path d="M0 47.2V59.7" marker-end="url(#dot)" /><circle cx="0" cy="44" r="3.2" /><text x="0" y="44" text-anchor="middle" dominant-baseline="central">B</text></g>
+                <g class="callout"><path d="M-23.2 30H-31.9" marker-end="url(#dot)" /><circle cx="-20" cy="30" r="3.2" /><text x="-20" y="30" text-anchor="middle" dominant-baseline="central">C</text></g>
+                <g class="callout"><circle cx="65.4" cy="27.4" r="3.2" /><text x="65.4" y="27.4" text-anchor="middle" dominant-baseline="central">D</text></g>
+                <g class="callout"><path d="M45.6 48.9 35.4 55.5" marker-end="url(#dot)" /><circle cx="48" cy="47" r="3.2" /><text x="48" y="47" text-anchor="middle" dominant-baseline="central">E</text></g>
+              </g>
+            </svg>
+            <figcaption id="section-caption">
+              <span>Section A–A / across the deck</span> <span>Inches · not to scale</span>
+            </figcaption>
+          </figure>
+          <ol class="legend">
+            <li><b>A</b><div><h3>Raised beam deck</h3><p>Doubled 2×10 beams carry the deck clear of the ditch. The highest-scoring bridge type.</p></div></li>
+            <li><b>B</b><div><h3>Perpendicular and diagonal supports</h3><p>Cross members square the frame; diagonals stop it racking.</p></div></li>
+            <li><b>C</b><div><h3>Net-fill railings</h3><p>Netting lashed between 4×4 posts under a continuous handrail.</p></div></li>
+            <li><b>D</b><div><h3>Deck drainage gaps</h3><p>Spacing between deck boards lets rain fall through instead of pooling.</p></div></li>
+            <li><b>E</b><div><h3>Overhangs</h3><p>Deck boards overhang the beams so water drips clear of the structure.</p></div></li>
+          </ol>
+        </div>
+        <div class="design-lower">
+          <figure class="scan">
+            <div class="scan-frame">
+              <img src="../assets/previews/bridge/render.webp" width="1600" height="951" loading="lazy" data-zoom alt="Rendering of the final bridge design: a timber deck with ramps at both ends and net-filled railings, set in a forest clearing" />
+            </div>
+            <figcaption><span>Rendering / final design</span> <span>Not the installation site</span></figcaption>
+          </figure>
+          <div class="spec-list">
+            <div class="spec-box">
+              <span class="spec-tag">Material</span>
+              <p>
+                Pressure-treated Southern Pine throughout, from lumber rated UC3B and UC4A. UC3B
+                covers exposed lumber above ground; UC4A covers lumber in contact with the ground.
+              </p>
+            </div>
+            <div class="spec-box">
+              <span class="spec-tag">Hardware</span>
+              <ul class="ticks">
+                <li>Angle brackets</li>
+                <li>Tie brackets</li>
+                <li>Joist hangers</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- S-202 / Revisions -->
+      <section class="sheet" id="revisions" data-sheet="S-202" data-label="Revisions" data-nav="design" aria-labelledby="revisions-title">
+        <img class="ghost" src="../assets/previews/bridge/part-beam.webp" alt="" style="--x: 8%; --y: 6%; --w: 46vw; --r: -3deg" />
+        <header class="sheet-head">
+          <span class="sheet-no">S-202</span>
+          <h2 id="revisions-title" data-title>Revisions</h2>
+          <span class="sheet-meta">CAD iterations / prototypes / railing models</span>
+        </header>
+        <div class="split">
+          <div>
+            <p class="lede">
+              The first CAD model failed on paper. Its ramps were too steep, and the supports were
+              in the wrong place to keep the deck stiff.
+            </p>
+            <p>
+              The second model cut the ramp angle from 30° to 15° and added perpendicular supports
+              to bring deflection down. Scale and full-size prototypes then tested the details the
+              model could not.
+            </p>
+          </div>
+          <figure class="drawing ramp-change">
+            <svg class="plot" viewBox="-8 0 96 28" role="img" aria-labelledby="ramp-caption">
+              <g class="ink">
+                <path d="M-6 22H86" />
+                <rect x="40" y="12.9" width="46" height="1.5" />
+                <rect x="40" y="14.4" width="46" height="7.6" />
+                <path class="red" d="M24.24 22 40 12.9" />
+                <path class="red" d="M30.24 22A6 6 0 0 0 29.44 19" />
+                <path class="red" d="M21 9.5A1.58 1.58 0 0 1 23.75 9.5A1.58 1.58 0 0 1 26.5 9.5A1.58 1.58 0 0 1 29.25 9.5A1.58 1.58 0 0 1 32 9.5A1.58 1.58 0 0 1 34.75 9.5A1.58 1.58 0 0 1 37.5 9.5A1.58 1.58 0 0 1 40.25 9.5A1.58 1.58 0 0 1 43 9.5A1.62 1.62 0 0 1 43 12.32A1.62 1.62 0 0 1 43 15.14A1.62 1.62 0 0 1 43 17.96A1.62 1.62 0 0 1 43 20.78A1.62 1.62 0 0 1 43 23.6A1.58 1.58 0 0 1 40.25 23.6A1.58 1.58 0 0 1 37.5 23.6A1.58 1.58 0 0 1 34.75 23.6A1.58 1.58 0 0 1 32 23.6A1.58 1.58 0 0 1 29.25 23.6A1.58 1.58 0 0 1 26.5 23.6A1.58 1.58 0 0 1 23.75 23.6A1.58 1.58 0 0 1 21 23.6A1.62 1.62 0 0 1 21 20.78A1.62 1.62 0 0 1 21 17.96A1.62 1.62 0 0 1 21 15.14A1.62 1.62 0 0 1 21 12.32A1.62 1.62 0 0 1 21 9.5" />
+                <path d="M6.04 22 40 12.9" />
+                <path d="M15.04 22A9 9 0 0 0 14.73 19.67" />
+              </g>
+              <g class="late">
+                <path class="hatch" d="M-6 22H86V25H-6Z" fill="url(#earth)" />
+                <text class="value red" x="31.4" y="20.9">30°</text>
+                <text class="value" x="15.8" y="21.4">15°</text>
+                <path class="delta red" d="M32 2.6 35 7.6H29Z" />
+                <text class="delta-label red" x="32" y="6.5" text-anchor="middle">A</text>
+                <path class="delta" d="M10 8.6 13 13.6H7Z" />
+                <text class="delta-label" x="10" y="12.5" text-anchor="middle">B</text>
+              </g>
+            </svg>
+            <figcaption id="ramp-caption">
+              <span><i class="swatch red"></i>Rev A / CAD model 1 · 30°</span> <span><i class="swatch"></i>Rev B / CAD model 2 · 15°</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="schedule">
+          <h3 class="schedule-title">Revision history</h3>
+          <div class="table-scroll">
+            <table class="revisions">
+              <thead>
+                <tr><th scope="col">Rev</th><th scope="col">Model</th><th scope="col">Change</th><th scope="col">Reason</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><b class="tri">A</b></td><td>CAD model 1</td><td>30° ramps; first support layout</td><td>Superseded: the ramps were too steep, and the support placement caused high vertical deflection</td></tr>
+                <tr><td><b class="tri">B</b></td><td>CAD model 2</td><td>Ramps reduced to 15°; perpendicular supports added</td><td>A gentler incline, and less deflection</td></tr>
+                <tr><td><b class="tri">B1</b></td><td>CAD model 2</td><td>Gap between ramp supports and base filled with scrap wood</td><td>A small gap found between the ramp supports and the base</td></tr>
+                <tr><td><b class="tri">M</b></td><td>Medium fidelity</td><td>3D-printed scale model of the full design</td><td>Check the assembly and proportions before cutting lumber</td></tr>
+                <tr><td><b class="tri">R1</b></td><td>Railing model 1</td><td>Rope net woven between posts</td><td>Rejected: too complex and slow to build, and its openings were too large</td></tr>
+                <tr><td><b class="tri">R2</b></td><td>Railing model 2</td><td>A sheet of netting fixed to the posts at critical points, secured with square lashing</td><td>Straightforward to build, with consistent openings</td></tr>
+                <tr><td><b class="tri">H</b></td><td>High fidelity</td><td>Full-size bridge in pressure-treated Southern Pine</td><td>Test against every criterion, focusing on the ramp-to-deck connection, judged the weakest joint</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- S-301 / CAD and cut drawings: my responsibility -->
+      <section class="sheet" id="drawings" data-sheet="S-301" data-label="CAD and cut drawings" aria-labelledby="drawings-title">
+        <header class="sheet-head">
+          <span class="sheet-no">S-301</span>
+          <h2 id="drawings-title" data-title>CAD and cut drawings</h2>
+          <span class="sheet-meta">My responsibility</span>
+        </header>
+        <div class="split role">
+          <div>
+            <p class="lede">
+              I was in charge of the bridge’s CAD model and of the wood-cut drawings the team built
+              from.
+            </p>
+            <p>
+              The model had to become instructions someone could follow at the saw. Each cut
+              drawing gives one part: its parent lumber, how many to cut, every length to three
+              decimal places, and the angle at each end.
+            </p>
+            <p>
+              The full set runs to more than ten cut drawings. The five below are a selection: the
+              framing plan and the parts with the most involved cuts.
+            </p>
+          </div>
+          <dl class="figures">
+            <div><dt>Drawings shown</dt><dd>05 <small>of 10+</small></dd></div>
+            <div><dt>Parts on these five</dt><dd data-count="24">24</dd></div>
+            <div><dt>Lumber sizes</dt><dd>04</dd></div>
+          </dl>
+        </div>
+
+        <figure class="plate plate-wide">
+          <div class="plate-art">
+            <img src="../assets/previews/bridge/framing-plan.webp" width="1800" height="767" loading="lazy" data-zoom data-src="../assets/Engineering/Bridge/Screenshot%202026-12-14%20115844.png" alt="My CAD drawing of the bridge framing seen from below: deck boards, doubled beams, cross members and diagonal braces, dimensioned 189.842 by 72.000 inches" />
+          </div>
+          <figcaption><span class="plate-no">S-301.1</span> <span>Framing plan, from below</span> <span>189.842 × 72.000 in</span></figcaption>
+        </figure>
+
+        <div class="plates">
+          <figure class="plate">
+            <div class="plate-art"><img src="../assets/previews/bridge/part-beam.webp" width="1800" height="384" loading="lazy" data-zoom data-src="../assets/Engineering/Bridge/Screenshot%202026-12-14%20115922.png" alt="Cut drawing: 2×10 deck beam, 120.000 inches long, 4 needed" /></div>
+            <figcaption><span class="plate-no">P-1</span> <span>Deck beam</span> <span>2×10 · ×4</span></figcaption>
+          </figure>
+          <figure class="plate">
+            <div class="plate-art"><img src="../assets/previews/bridge/part-ramp-stringer.webp" width="1469" height="849" loading="lazy" data-zoom data-src="../assets/Engineering/Bridge/Screenshot%202026-12-14%20120033.png" alt="Cut drawing: 2×12 ramp stringer, 37.185 inches along the slope with 15 degree cuts, 8 needed" /></div>
+            <figcaption><span class="plate-no">P-2</span> <span>Ramp stringer</span> <span>2×12 · ×8</span></figcaption>
+          </figure>
+          <figure class="plate">
+            <div class="plate-art"><img src="../assets/previews/bridge/part-posts.webp" width="1293" height="1017" loading="lazy" data-zoom data-src="../assets/Engineering/Bridge/Screenshot%202026-12-14%20120058.png" alt="Cut drawings: 4×4 ramp post, 41.590 inches with 15 degree cuts at both ends, 4 needed; and 4×4 deck post, 41.000 inches, 6 needed" /></div>
+            <figcaption><span class="plate-no">P-3 · P-4</span> <span>Ramp and deck posts</span> <span>4×4 · ×4, ×6</span></figcaption>
+          </figure>
+          <figure class="plate">
+            <div class="plate-art"><img src="../assets/previews/bridge/part-brace.webp" width="840" height="1156" loading="lazy" data-zoom data-src="../assets/Engineering/Bridge/Screenshot%202026-12-14%20120127.png" alt="Cut drawing: 2×6 diagonal brace, 68.457 inches with 24.5 degree cuts at both ends, 2 needed" /></div>
+            <figcaption><span class="plate-no">P-5</span> <span>Diagonal brace</span> <span>2×6 · ×2</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="schedule">
+          <h3 class="schedule-title">Cut schedule <span>Parts on the five drawings shown, not the full set</span></h3>
+          <div class="table-scroll">
+            <table class="cuts">
+              <thead>
+                <tr><th scope="col">Mark</th><th scope="col">Part</th><th scope="col">Stock</th><th scope="col" class="num">Length (in)</th><th scope="col">End cuts</th><th scope="col" class="num">Qty</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>P-1</td><td>Deck beam</td><td>2×10</td><td class="num">120.000</td><td>Square</td><td class="num">4</td></tr>
+                <tr><td>P-2</td><td>Ramp stringer</td><td>2×12</td><td class="num">37.185</td><td>15.0°, tapered</td><td class="num">8</td></tr>
+                <tr><td>P-3</td><td>Ramp post</td><td>4×4</td><td class="num">41.590</td><td>15.0° both ends</td><td class="num">4</td></tr>
+                <tr><td>P-4</td><td>Deck post</td><td>4×4</td><td class="num">41.000</td><td>Square</td><td class="num">6</td></tr>
+                <tr><td>P-5</td><td>Diagonal brace</td><td>2×6</td><td class="num">68.457</td><td>24.5° both ends</td><td class="num">2</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><th scope="row" colspan="5">Parts on these drawings</th><td class="num">24</td></tr>
+              </tfoot>
+            </table>
+          </div>
+          <p class="footnote">Select a drawing to open the original sheet.</p>
+        </div>
+      </section>
+
+      <!-- S-302 / Construction -->
+      <section class="sheet" id="build" data-sheet="S-302" data-label="Construction" data-nav="drawings" aria-labelledby="build-title">
+        <img class="ghost" src="../assets/previews/bridge/part-ramp-stringer.webp" alt="" style="--x: -2%; --y: 44%; --w: 28vw; --r: -9deg" />
+        <header class="sheet-head">
+          <span class="sheet-no">S-302</span>
+          <h2 id="build-title" data-title>Construction</h2>
+          <span class="sheet-meta">High-fidelity prototype / full size</span>
+        </header>
+        <div class="build-layout">
+          <figure class="scan">
+            <div class="scan-frame">
+              <img src="../assets/previews/bridge/finished.webp" width="1600" height="1200" loading="lazy" data-zoom alt="The finished full-size bridge outside a Duke engineering building at night: timber deck, ramps at both ends, 4×4 posts and rope net railings" />
+            </div>
+            <figcaption><span>High-fidelity prototype / finished</span> <span>16 ft 3 in span</span></figcaption>
+          </figure>
+          <div>
+            <p class="lede">
+              I also helped build it. The team built the full-size prototype from the cut drawings,
+              then tested it as built.
+            </p>
+            <ol class="sequence">
+              <li><span>01</span><div><h3>Deck skeleton</h3><p>Beams, cross members and diagonal braces framed as one unit.</p></div></li>
+              <li><span>02</span><div><h3>Ramps</h3><p>Tapered 2×12 stringers set the 15° approach at both ends.</p></div></li>
+              <li><span>03</span><div><h3>Decking</h3><p>Boards laid with drainage gaps, overhanging the beams.</p></div></li>
+              <li><span>04</span><div><h3>Railings</h3><p>4×4 posts, a continuous handrail, and netting lashed between.</p></div></li>
+              <li><span>05</span><div><h3>Joints</h3><p>Angle brackets, tie brackets and joist hangers at the connections.</p></div></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- T-401 / Verification -->
+      <section class="sheet" id="testing" data-sheet="T-401" data-label="Verification" aria-labelledby="testing-title">
+        <img class="ghost" src="../assets/previews/bridge/framing-plan.webp" alt="" style="--x: 40%; --y: 2%; --w: 54vw; --r: 3deg" />
+        <header class="sheet-head">
+          <span class="sheet-no">T-401</span>
+          <h2 id="testing-title" data-title>Verification</h2>
+          <span class="sheet-meta">Test report / design criteria</span>
+        </header>
+        <p class="lede narrow">
+          Each criterion was tested on the full-size prototype against the target we set at the
+          start. Six of seven passed. Transportability was still to be tested.
+        </p>
+
+        <div class="schedule report">
+          <div class="table-scroll">
+            <table class="tests">
+              <thead>
+                <tr><th scope="col">Criterion</th><th scope="col">Target</th><th scope="col">Test</th><th scope="col" class="num">Result</th><th scope="col">Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><span class="code">DC-01</span> Environmental durability</th><td>Materials suitable for outdoor exposure</td><td>Built from verified UC3B- and UC4A-rated lumber</td><td class="num">Rated</td><td><span class="stamp pass">Pass</span></td></tr>
+                <tr><th scope="row"><span class="code">DC-02</span> Structural stability</th><td>Deflection ≤ 0.525 in (L/360)</td><td>Measured vertical deflection under at least 25 adults</td><td class="num">0.4 in</td><td><span class="stamp pass">Pass</span></td></tr>
+                <tr><th scope="row"><span class="code">DC-03</span> Accessibility</th><td>Mean incline comfort ≥ 4</td><td>Surveyed student users on incline comfort</td><td class="num">4.4 / 5</td><td><span class="stamp pass">Pass</span></td></tr>
+                <tr><th scope="row"><span class="code">DC-04</span> Visual appeal</th><td>Mean visual appeal ≥ 4</td><td>Surveyed student users against the existing crossing</td><td class="num">4.6 / 5</td><td><span class="stamp pass">Pass</span></td></tr>
+                <tr><th scope="row"><span class="code">DC-05</span> Transportability</th><td>≥ 3 separable, student-carried parts</td><td>Separate the bridge; six adult students carry each part</td><td class="num">—</td><td><span class="stamp pending">TBD</span></td></tr>
+                <tr><th scope="row"><span class="code">DC-06</span> Railing height</th><td>≥ 39 in</td><td>Measured railing height</td><td class="num">41 in</td><td><span class="stamp pass">Pass</span></td></tr>
+                <tr><th scope="row"><span class="code">DC-07</span> Dimensions</th><td>Span ≥ 10 ft; height ≤ 8 ft</td><td>Measured prototype dimensions</td><td class="num">16 ft 3 in</td><td><span class="stamp pass">Pass</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="evidence">
+          <figure class="drawing deflection">
+            <svg class="plot" viewBox="0 0 120 42" role="img" aria-labelledby="deflection-caption">
+              <g class="ink">
+                <path d="M10 20 7 25H13Z" />
+                <path d="M110 20 107 25H113Z" />
+                <path d="M4 25.6H16M104 25.6H116" />
+              </g>
+              <g class="late">
+                <path class="hidden-line" d="M10 20H110" />
+                <g class="loads">
+                  <path class="dim" d="M20 6V17.5M30 6V17.5M40 6V17.5M50 6V17.5M60 6V17.5M70 6V17.5M80 6V17.5M90 6V17.5M100 6V17.5" />
+                  <path class="dim" d="M20 6H100" />
+                  <path class="load-heads" d="M20 18.6 19 16.4H21ZM30 18.6 29 16.4H31ZM40 18.6 39 16.4H41ZM50 18.6 49 16.4H51ZM60 18.6 59 16.4H61ZM70 18.6 69 16.4H71ZM80 18.6 79 16.4H81ZM90 18.6 89 16.4H91ZM100 18.6 99 16.4H101Z" />
+                  <text class="note" x="60" y="4.2" text-anchor="middle">LOAD: AT LEAST 25 ADULTS</text>
+                </g>
+                <path class="limit red" d="M47 30.5H73" />
+                <text class="note red" x="74.5" y="31.4">L/360 = 0.525 in</text>
+                <path class="dim" d="M60 20V27.6" marker-end="url(#arrow)" />
+                <text class="value" x="58" y="25.4" text-anchor="end">δ = 0.40 in</text>
+                <text class="note faint" x="110" y="39.5" text-anchor="end">DEFLECTION EXAGGERATED</text>
+                <text class="note faint" x="10" y="39.5">SPAN 189 in</text>
+              </g>
+              <path class="sag" d="M10 20C36 30.67 84 30.67 110 20" />
+            </svg>
+            <figcaption id="deflection-caption">
+              <span>DC-02 / deflection test</span> <span>0.4 in measured · 76% of allowable</span>
+            </figcaption>
+          </figure>
+          <div class="evidence-notes">
+            <div class="spec-box">
+              <span class="spec-tag">Why L/360</span>
+              <p>
+                L/360 is a standard serviceability limit: the span divided by 360. Over our 189 in
+                span that allows 0.525 in. Under at least 25 adults the deck moved 0.4 in, about
+                three quarters of the allowance.
+              </p>
+            </div>
+            <div class="gauges">
+              <div class="gauge" style="--v: 4.4; --t: 4">
+                <span class="gauge-label">DC-03 / incline comfort</span>
+                <span class="gauge-track"><span class="gauge-fill"></span><span class="gauge-target"></span></span>
+                <span class="gauge-value"><span data-count="4.4">4.4</span> / 5 <small>target ≥ 4</small></span>
+              </div>
+              <div class="gauge" style="--v: 4.6; --t: 4">
+                <span class="gauge-label">DC-04 / visual appeal</span>
+                <span class="gauge-track"><span class="gauge-fill"></span><span class="gauge-target"></span></span>
+                <span class="gauge-value"><span data-count="4.6">4.6</span> / 5 <small>target ≥ 4</small></span>
+              </div>
+              <div class="gauge" style="--v: 41; --t: 39; --max: 48; --min: 30">
+                <span class="gauge-label">DC-06 / railing height</span>
+                <span class="gauge-track"><span class="gauge-fill"></span><span class="gauge-target"></span></span>
+                <span class="gauge-value"><span data-count="41">41</span> in <small>target ≥ 39</small></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- T-402 / Close-out and team -->
+      <section class="sheet" id="team" data-sheet="T-402" data-label="Close-out and team" aria-labelledby="team-title">
+        <img class="ghost" src="../assets/previews/bridge/part-posts.webp" alt="" style="--x: 66%; --y: 30%; --w: 26vw; --r: 5deg" />
+        <header class="sheet-head">
+          <span class="sheet-no">T-402</span>
+          <h2 id="team-title" data-title>Close-out</h2>
+          <span class="sheet-meta">Conclusion / next steps / credits</span>
+        </header>
+        <div class="split">
+          <div>
+            <p class="lede">
+              The high-fidelity prototype met every criterion tested so far: stable, accessible
+              and well liked. Under load it deflected 0.4 in against a 0.525 in limit.
+            </p>
+            <div class="spec-box">
+              <span class="spec-tag">Open items</span>
+              <ol class="ticks">
+                <li>Complete transportability testing (DC-05).</li>
+                <li>Use the result to decide whether the bridge can be installed at the site.</li>
+                <li>Finalize the installation plan.</li>
+              </ol>
+            </div>
+          </div>
+          <figure class="scan team-photo">
+            <div class="scan-frame">
+              <img src="../assets/previews/bridge/team.webp" width="1600" height="1200" loading="lazy" data-zoom alt="The five members of Team TrussWorthy beside their poster at the design showcase, two of them holding 3D-printed scale models of the bridge" />
+            </div>
+            <figcaption><span>Team TrussWorthy / design showcase</span> <span>With the 3D-printed models</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="credits">
+          <div class="schedule">
+            <h3 class="schedule-title">Team TrussWorthy</h3>
+            <ul class="names">
+              <li>Lena Howarth</li>
+              <li>Cecilia Rodríguez Lugo</li>
+              <li class="me">William Ma <span>CAD model, cut drawings, construction</span></li>
+              <li>Alejandra Sevillano</li>
+              <li>Advaith Sunkari</li>
+            </ul>
+          </div>
+          <div class="schedule">
+            <h3 class="schedule-title">Acknowledgements</h3>
+            <ul class="names small">
+              <li>Dr. Claudia Gunsch <span>Professor, Duke University</span></li>
+              <li>Dr. Ann Saterbak <span>Professor, Duke University</span></li>
+              <li>Dr. David Schaad <span>Professor, Duke University</span></li>
+              <li>Dagan Trnka <span>Research Engineer, Duke University</span></li>
+              <li>Katherine Hua <span>Teaching Assistant</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <footer class="portfolio-footer">
+          <a href="../index.html#work">← Project timeline</a><a href="#cover">Back to top ↑</a>
+        </footer>
+      </section>
+    </main>
+    <script type="module" src="../script.js"></script>
+    <script type="module" src="../js/bridge.js"></script>
+  </body>
+</html>

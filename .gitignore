@@ -1,3 +1,11 @@
 # Ignore source glTF models and compressed copies throughout assets.
 /assets/**/*.gltf
 /assets/**/*.gltf.gz
+
+# Bridge sources the page does not use: slides, videos, poster, photo originals
+# (scripts/bridge_assets.py reads the photos locally) and the OBJ model.
+/assets/Engineering/Bridge/*.pptx
+/assets/Engineering/Bridge/*.mov
+/assets/Engineering/Bridge/*.jpg
+/assets/Engineering/Bridge/*.jpeg
+/assets/Models/Bridge/
