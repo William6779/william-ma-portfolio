@@ -1,35 +1,25 @@
 :root {
-  --color-bg: #141414;
+  --color-bg: #2d395c;
   --color-surface: #ffffff;
-  --color-text: #ffffff;
-  --color-accent: #ec3013;
-  --color-accent-2: #e15b47;
-  --color-divider: color-mix(in srgb, #ffffff 28%, transparent);
+  --color-text: #d5d9c7;
+  --color-accent: #a6e1da;
+  --color-divider: rgb(213 217 199 / 24%);
+  --color-neutral-100: #f1f4eb;
+  --color-neutral-200: #e9eee4;
+  --color-neutral-300: #dee3db;
+  --color-neutral-400: #cfd7d8;
+  --color-neutral-500: #bdcbd5;
+  --color-neutral-600: #b8c6d5;
+  --color-neutral-700: #ccd5df;
+  --color-neutral-800: #d9e0e6;
+  --color-neutral-900: #edf1ed;
+  --color-accent-600: #c8efe8;
+  --color-accent-700: #bbeae5;
 
-  --color-neutral-100: #f7f7f7;
-  --color-neutral-200: #eeeeee;
-  --color-neutral-300: #dddddd;
-  --color-neutral-400: #c9c9c9;
-  --color-neutral-500: #b4b4b4;
-  --color-neutral-600: #a6a6a6;
-  --color-neutral-700: #c4c4c4;
-  --color-neutral-800: #dddddd;
-  --color-neutral-900: #f7f7f7;
-
-  --color-accent-100: #fff2ef;
-  --color-accent-200: #ffe0d9;
-  --color-accent-300: #ffc4b8;
-  --color-accent-400: #ff9783;
-  --color-accent-500: #ff563c;
-  --color-accent-600: #dd2b0f;
-  --color-accent-700: #ff765f;
-  --color-accent-800: #ff927e;
-  --color-accent-900: #ffb0a0;
-
-  --font-heading: "Archivo", system-ui, sans-serif;
-  --font-heading-weight: 800;
-  --font-body: "Archivo", system-ui, sans-serif;
-
+  --font-display: "Times New Roman", Times, serif;
+  --font-heading: "Segoe UI", Arial, sans-serif;
+  --font-heading-weight: 600;
+  --font-body: "Segoe UI", Arial, sans-serif;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;

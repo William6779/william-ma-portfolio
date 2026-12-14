@@ -1,392 +1,612 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="portfolio">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>William — Mechanical Engineering Portfolio</title>
+    <title>William Ma — Professional Portfolio</title>
     <meta
       name="description"
-      content="William's mechanical engineering portfolio: parametric CAD, 3D printing, PCB design, and competition robotics builds."
+      content="William Ma’s mechanical engineering projects, from competition robots and vehicle design to CAD, electronics, and fabrication."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="css/portrait.css" />
   </head>
   <body>
-    <div class="wrap">
-      <header class="site">
-        <a href="#top" class="brand">William Ma</a>
-        <nav class="site">
-          <a href="#skills" class="nav-link">Skills</a>
-          <a href="#work" class="nav-link">Work</a>
-          <a href="html/art.html" class="nav-link">Art</a>
-          <a href="html/photo.html" class="nav-link">Photography</a>
-          <a class="btn btn-primary btn-start" href="html/resume.html" target="_blank" rel="noopener"
-            >Résumé</a
-          >
-        </nav>
-      </header>
+    <div class="ocean" aria-hidden="true"><canvas></canvas></div>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="masthead">
+      <a href="#top" class="monogram" aria-label="William Ma home">
+        <svg viewBox="0 0 68 36" aria-hidden="true">
+          <path d="M2 3l12 30L26 3l12 30L50 3M18 33 30 3l12 30L54 3l12 30" />
+        </svg>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        <span></span><span></span>
+      </button>
+      <nav aria-label="Main" id="main-nav">
+        <a href="#top">Home</a>
+        <a href="#skills">Skills</a>
+        <a href="#work">Projects</a>
+        <a href="#creative">Creative Work</a>
+      </nav>
+      <a class="resume-link" href="html/resume.html" target="_blank" rel="noopener"
+        >Résumé
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 19 19 5M5 5h14v14" /></svg
+      ></a>
+    </header>
 
-      <section id="top" class="top">
-        <div class="hero-grid">
-          <div>
-            <p class="hero-eyebrow">Hey, I'm William Ma</p>
-            <h1 class="hero-h1">Engineering student interested in robotics</h1>
-            <div class="hero-rule"></div>
-            <h2 class="hero-h2">Focus on Designing and Assembling systems</h2>
-            <p class="hero-copy">
-              I build robot and vehicle projects from the ground up, from CAD and PCB work to
-              printed parts and final tuning. Most of the time, the design gets tested in real use
-              before it feels finished.
-            </p>
-            <div class="hero-actions">
-              <a
-                class="btn btn-primary btn-start hero-resume-action"
-                href="html/resume.html"
-                target="_blank"
-                rel="noopener"
-                ><svg
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="square"
-                >
-                  <path d="M12 3v12" />
-                  <path d="m7 11 5 5 5-5" />
-                  <path d="M4 20h16" /></svg
-                >Résumé</a
+    <nav class="depth-index" aria-label="Sections">
+      <a href="#top" aria-label="Home"><span>01</span></a>
+      <a href="#skills" aria-label="Skills"><span>02</span></a>
+      <a href="#work" aria-label="Projects"><span>03</span></a>
+      <a href="#creative" aria-label="Creative Work"><span>04</span></a>
+    </nav>
+
+    <main>
+      <section class="chapter hero" id="top" aria-labelledby="name">
+        <div class="chapter-body">
+          <div class="hero-grid">
+            <div class="intro">
+              <p class="kicker">Mechanical Engineering</p>
+              <h1 id="name" data-title><span>William Ma</span></h1>
+              <p class="subtitle">Professional Portfolio</p>
+              <div class="hero-actions">
+                <a href="#work" class="action"
+                  >View projects
+                  <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2v19m-8-8 8 8 8-8" /></svg
+                ></a>
+                <div class="social">
+                  <a
+                    href="https://www.linkedin.com/in/william-ma-205060400/"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="LinkedIn"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9.5h3ZM6.5 8.2a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-5.1c0-2.7-3.5-2.5-3.5 0V19h-3V9.5h2.9v1.3C14 8 19 8.5 19 13.5Z"
+                      /></svg
+                  ></a>
+                  <a
+                    href="https://github.com/William6779"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="GitHub"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.67-3.71-1.3-3.71-1.3-.5-1.26-1.22-1.6-1.22-1.6-1-.69.08-.68.08-.68 1.1.08 1.68 1.14 1.68 1.14.99 1.68 2.58 1.2 3.21.91.1-.71.39-1.2.7-1.47-2.44-.28-5-1.22-5-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .93-.3 3.03 1.13a10.6 10.6 0 0 1 5.5 0c2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92a4.26 4.26 0 0 1 1.13 2.96c0 4.23-2.57 5.16-5.02 5.43.4.34.75 1.01.75 2.04v3.02c0 .3.2.64.76.53A11 11 0 0 0 12 1Z"
+                      /></svg
+                  ></a>
+                  <a href="mailto:williamma222@gmail.com" aria-label="Email William"
+                    ><svg viewBox="0 0 24 24" class="outline" aria-hidden="true">
+                      <rect x="1.6" y="4.4" width="20.8" height="15.2" rx="2" />
+                      <path d="m2 6 10 7 10-7" /></svg
+                  ></a>
+                </div>
+              </div>
+            </div>
+            <div class="portrait">
+              <div class="portrait-crop">
+                <img
+                  src="assets/William_Picture.jpg"
+                  width="1449"
+                  height="1449"
+                  alt="Portrait of William Ma"
+                  fetchpriority="high"
+                />
+              </div>
+              <div class="portrait-lines" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-meta">
+            <span class="location"
+              ><svg class="outline" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.8" />
+              </svg>
+              Durham, NC <span id="local-time"></span
+            ></span>
+            <a class="availability" href="mailto:williamma222@gmail.com">Open to internships</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="skills" aria-labelledby="skills-title">
+        <div class="chapter-body">
+          <p class="kicker">02 / Expertise</p>
+          <h2 id="skills-title" data-title><span>Engineering Skills</span></h2>
+          <div class="skills-grid">
+            <article>
+              <svg class="diagram" viewBox="0 0 160 120" aria-hidden="true">
+                <path class="guide" d="M80 1v115M24 29v57m112-57v57M8 75l96 46m48-46-96 46" />
+                <path d="m24 75 56-27 56 27-56 27zM24 75v9l56 27 56-27v-9M80 102v9" />
+                <g class="float">
+                  <path d="M24 35 80 8l56 27-56 27zM24 35v14l56 27 56-27V35M80 62v14" />
+                  <ellipse cx="80" cy="35" rx="22" ry="11" />
+                  <path d="M60 39q20-12 40 0" />
+                  <ellipse cx="42" cy="35" rx="4" ry="2" />
+                  <ellipse cx="118" cy="35" rx="4" ry="2" />
+                  <ellipse cx="80" cy="16" rx="4" ry="2" />
+                  <ellipse cx="80" cy="54" rx="4" ry="2" />
+                </g>
+              </svg>
+              <h3>CAD &amp; PCB design</h3>
+              <p>
+                Model mechanical parts in SolidWorks, Fusion, and Onshape, and electrical parts in
+                KiCAD and EasyEDA. Design control and systems architecture to achieve set goals.
+              </p>
+              <button
+                type="button"
+                class="skill-trigger"
+                aria-haspopup="dialog"
+                aria-controls="cad-details"
+                aria-label="Tools and skills for CAD &amp; PCB design"
               >
-              <a class="btn btn-secondary btn-start" href="mailto:williamma222@gmail.com">Email me</a>
-            </div>
-            <div class="hero-social">
-              <a
-                href="https://www.linkedin.com/in/william-ma-205060400/"
-                target="_blank"
-                rel="noopener"
-                aria-label="LinkedIn"
-                class="btn btn-icon btn-secondary"
-                ><svg
-                  width="17"
-                  height="17"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="square"
-                >
+                Tools &amp; skills
+                <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19 19 5M5 5h14v14" />
+                </svg>
+              </button>
+              <dialog class="skill-panel" id="cad-details" aria-labelledby="cad-title">
+                <div class="skill-sheet">
+                  <form method="dialog">
+                    <button aria-label="Close details" class="skill-close" autofocus>
+                      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 5l14 14M5 19 19 5" />
+                      </svg>
+                    </button>
+                  </form>
+                  <span class="kicker">Tools &amp; skills</span>
+                  <h2 id="cad-title">CAD &amp; PCB design</h2>
+                  <dl>
+                    <div>
+                      <dt>Mechanical CAD</dt>
+                      <dd>SolidWorks, Fusion, Onshape</dd>
+                    </div>
+                    <div>
+                      <dt>3D modeling</dt>
+                      <dd>Parametric parts, multi-part assemblies, exploded views</dd>
+                    </div>
+                    <div>
+                      <dt>Mechanism design</dt>
+                      <dd>Four-bar linkages, belt drives, linear actuators</dd>
+                    </div>
+                    <div>
+                      <dt>PCB layout</dt>
+                      <dd>KiCAD, EasyEDA, component placement, trace routing</dd>
+                    </div>
+                    <div>
+                      <dt>System architecture</dt>
+                      <dd>Power distribution, motor control, sensor integration</dd>
+                    </div>
+                    <div>
+                      <dt>Embedded hardware</dt>
+                      <dd>Arduino, Raspberry Pi, RP2040</dd>
+                    </div>
+                    <div>
+                      <dt>Communication</dt>
+                      <dd>I&sup2;C, SPI, UART</dd>
+                    </div>
+                  </dl>
+                  <div class="skill-project">
+                    <span>Related project</span
+                    ><a href="html/project-ev.html"
+                      >Electric vehicle
+                      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M5 5h14v14" /></svg
+                    ></a>
+                  </div>
+                </div>
+              </dialog>
+            </article>
+            <article>
+              <svg class="diagram" viewBox="0 0 160 120" aria-hidden="true">
+                <path class="guide" d="M80 0v114M12 73l91 46m45-46-91 46" />
+                <path d="m22 84 58-28 58 28-58 28zM22 84v5l58 28 58-28v-5M80 112v5" />
+                <path
+                  d="m46 83 34-17 34 17-34 17z M46 78l34-17 34 17-34 17z M46 73l34-17 34 17-34 17z M46 68l34-17 34 17-34 17z"
+                />
+                <g class="print-head">
                   <path
-                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-11h4v1.5A4 4 0 0 1 16 8z"
+                    d="M62 8h36v21H62zM62 14h36M62 21h36M68 29v8h24v-8M68 37l9 11h6l9-11M80 48v19M80 0v8"
                   />
-                  <rect x="2" y="9" width="4" height="12" />
-                  <circle cx="4" cy="4" r="2" /></svg
-              ></a>
-              <a
-                href="https://github.com/William6779"
-                target="_blank"
-                rel="noopener"
-                aria-label="GitHub"
-                class="btn btn-icon btn-secondary"
-                ><svg
-                  width="17"
-                  height="17"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="square"
-                >
+                </g>
+              </svg>
+              <h3>3D printing</h3>
+              <p>
+                Use DFM to optimize printing. Consider orientation and material for maximum
+                performance.
+              </p>
+              <button
+                type="button"
+                class="skill-trigger"
+                aria-haspopup="dialog"
+                aria-controls="printing-details"
+                aria-label="Tools and skills for 3D printing"
+              >
+                Tools &amp; skills
+                <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19 19 5M5 5h14v14" />
+                </svg>
+              </button>
+              <dialog class="skill-panel" id="printing-details" aria-labelledby="printing-title">
+                <div class="skill-sheet">
+                  <form method="dialog">
+                    <button aria-label="Close details" class="skill-close" autofocus>
+                      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 5l14 14M5 19 19 5" />
+                      </svg>
+                    </button>
+                  </form>
+                  <span class="kicker">Tools &amp; skills</span>
+                  <h2 id="printing-title">3D printing</h2>
+                  <dl>
+                    <div>
+                      <dt>Design for manufacturing</dt>
+                      <dd>Part orientation, wall thickness, infill selection</dd>
+                    </div>
+                    <div>
+                      <dt>Additive manufacturing</dt>
+                      <dd>Material selection, PETG printing, functional prototypes</dd>
+                    </div>
+                    <div>
+                      <dt>Fit &amp; clearance</dt>
+                      <dd>Tolerance adjustment, interference checks in Onshape</dd>
+                    </div>
+                    <div>
+                      <dt>Design for assembly</dt>
+                      <dd>Modular enclosures, replaceable sections, fastener access</dd>
+                    </div>
+                    <div>
+                      <dt>Structural design</dt>
+                      <dd>Load paths, joint design, material placement</dd>
+                    </div>
+                    <div>
+                      <dt>Rapid prototyping</dt>
+                      <dd>Fit checks, load testing, failure analysis, design iteration</dd>
+                    </div>
+                  </dl>
+                  <div class="skill-project">
+                    <span>Related project</span
+                    ><a href="html/project-ftc.html"
+                      >FTC competition robot
+                      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M5 5h14v14" /></svg
+                    ></a>
+                  </div>
+                </div>
+              </dialog>
+            </article>
+            <article>
+              <svg class="diagram" viewBox="0 0 160 120" aria-hidden="true">
+                <path class="guide" d="M80 2v116M14 60h132" />
+                <circle cx="80" cy="60" r="53" class="guide" />
+                <g class="rotor">
+                  <path transform="rotate(0 80 60)" d="M70.94 26.19 74 25 76 16h8l2 9 3.06 1.19" />
+                  <path transform="rotate(30 80 60)" d="M70.94 26.19 74 25 76 16h8l2 9 3.06 1.19" />
+                  <path transform="rotate(60 80 60)" d="M70.94 26.19 74 25 76 16h8l2 9 3.06 1.19" />
+                  <path transform="rotate(90 80 60)" d="M70.94 26.19 74 25 76 16h8l2 9 3.06 1.19" />
                   <path
-                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.2-1.5 6.2-6.7A5.2 5.2 0 0 0 19.9 5a4.9 4.9 0 0 0-.1-3.6s-1.1-.3-3.7 1.4a12.7 12.7 0 0 0-6.8 0C6.7 1.1 5.6 1.4 5.6 1.4A4.9 4.9 0 0 0 5.5 5 5.2 5.2 0 0 0 4 8.8c0 5.2 3.2 6.4 6.2 6.7a3.4 3.4 0 0 0-.9 2.6V22"
-                  /></svg
-              ></a>
-              <a
-                href="mailto:williamma222@gmail.com"
-                aria-label="Email"
-                class="btn btn-icon btn-secondary"
-                ><svg
-                  width="17"
-                  height="17"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="square"
-                >
-                  <rect x="2" y="4" width="20" height="16" />
-                  <path d="m2 6 10 7 10-7" /></svg
-              ></a>
-              <span class="hero-availability">Open to internships</span>
-            </div>
-          </div>
-          <div class="hero-portrait">
-            <div class="img-slot">
-              <img src="assets/William_Picture.jpg" alt="Portrait of William Ma" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="skills">
-        <div class="section-head">
-          <h2 class="section-title">Skills</h2>
-        </div>
-        <div class="skills-grid">
-          <div class="skill">
-            <p class="skill-num">01</p>
-            <h3>CAD — DFM + PCB</h3>
-            <p>
-              Designing functional parts that both work and are easily 3D printed/manufactured. Also
-              designing power and control architecture that ties my projects together.
-            </p>
-          </div>
-          <div class="skill">
-            <p class="skill-num">02</p>
-            <h3>3D printing</h3>
-            <p>
-              Designing for the process rather than around it: print orientation, wall and infill
-              choices for load paths, and tolerances tuned per printer so parts fit off the bed.
-            </p>
-          </div>
-          <div class="skill">
-            <p class="skill-num">03</p>
-            <h3>Parts assembly</h3>
-            <p>
-              Building, wiring, and tuning the finished machine — bearing preload, belt tension,
-              fastener access — and rebuilding the parts that fail during testing.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="work" class="work-section">
-        <h2 class="section-title work-title">Project timeline</h2>
-        <div class="timeline">
-          <div>
-            <div class="timeline-year-col">
-              <p class="timeline-year">2026</p>
-              <p class="timeline-status">Present</p>
-              <div class="timeline-mark"></div>
-              <p class="timeline-year timeline-year-old">2025</p>
-            </div>
-          </div>
-          <div class="timeline-items">
-            <article class="proj rv">
-              <div class="proj-row">
-                <div class="proj-body">
-                  <p class="proj-tag">2026 · Drivetrain</p>
-                  <h3>Swerve drivetrain prototype</h3>
-                  <p>
-                    A compact drivetrain with modular pods and a layout meant to be easy to rework.
-                    The goal was simple: make a drivetrain that could carry real payloads and still
-                    be easy to tune.
-                  </p>
-                  <a class="proj-link" href="html/project-swerve.html" target="_blank" rel="noopener"
-                    >Open project <span aria-hidden="true">↗</span></a
-                  >
-                </div>
-                <div class="proj-media">
-                  <div class="img-slot">
-                    <img
-                      src="assets/Engineering/SwerveIsometricCAD.png"
-                      alt="Isometric CAD render of the 3-wheel swerve drivetrain"
-                    />
+                    transform="rotate(120 80 60)"
+                    d="M70.94 26.19 74 25 76 16h8l2 9 3.06 1.19"
+                  />
+                  <path
+                    transform="rotate(150 80 60)"
+                    d="M70.94 26.19 74 25 76 16h8l2 9 3.06 1.19"
+                  />
+                  <path
+                    transform="rotate(180 80 60)"
+                    d="M70.94 26.19 74 25 76 16h8l2 9 3.06 1.19"
+                  />
+                  <path
+                    transform="rotate(210 80 60)"
+                    d="M70.94 26.19 74 25 76 16h8l2 9 3.06 1.19"
+                  />
+                  <path
+                    transform="rotate(240 80 60)"
+                    d="M70.94 26.19 74 25 76 16h8l2 9 3.06 1.19"
+                  />
+                  <path
+                    transform="rotate(270 80 60)"
+                    d="M70.94 26.19 74 25 76 16h8l2 9 3.06 1.19"
+                  />
+                  <path
+                    transform="rotate(300 80 60)"
+                    d="M70.94 26.19 74 25 76 16h8l2 9 3.06 1.19"
+                  />
+                  <path
+                    transform="rotate(330 80 60)"
+                    d="M70.94 26.19 74 25 76 16h8l2 9 3.06 1.19"
+                  />
+                  <circle cx="80" cy="60" r="29" />
+                  <circle cx="80" cy="60" r="15" />
+                  <circle cx="80" cy="60" r="10" />
+                  <circle transform="rotate(0 80 60)" cx="80" cy="38" r="4" />
+                  <circle transform="rotate(60 80 60)" cx="80" cy="38" r="4" />
+                  <circle transform="rotate(120 80 60)" cx="80" cy="38" r="4" />
+                  <circle transform="rotate(180 80 60)" cx="80" cy="38" r="4" />
+                  <circle transform="rotate(240 80 60)" cx="80" cy="38" r="4" />
+                  <circle transform="rotate(300 80 60)" cx="80" cy="38" r="4" />
+                </g>
+              </svg>
+              <h3>Assembly &amp; testing</h3>
+              <p>
+                Construct robots for redesign and optimization. Use ROS2 and Gazebo for robot
+                simulation.
+              </p>
+              <button
+                type="button"
+                class="skill-trigger"
+                aria-haspopup="dialog"
+                aria-controls="assembly-details"
+                aria-label="Tools and skills for Assembly &amp; testing"
+              >
+                Tools &amp; skills
+                <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19 19 5M5 5h14v14" />
+                </svg>
+              </button>
+              <dialog class="skill-panel" id="assembly-details" aria-labelledby="assembly-title">
+                <div class="skill-sheet">
+                  <form method="dialog">
+                    <button aria-label="Close details" class="skill-close" autofocus>
+                      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 5l14 14M5 19 19 5" />
+                      </svg>
+                    </button>
+                  </form>
+                  <span class="kicker">Tools &amp; skills</span>
+                  <h2 id="assembly-title">Assembly &amp; testing</h2>
+                  <dl>
+                    <div>
+                      <dt>Mechanical assembly</dt>
+                      <dd>Bearing preload, belt tension, drivetrain alignment</dd>
+                    </div>
+                    <div>
+                      <dt>Electrical integration</dt>
+                      <dd>Wiring harnesses, motor drivers, magnetic encoders</dd>
+                    </div>
+                    <div>
+                      <dt>Programming</dt>
+                      <dd>Python, C/C++, Java, JavaScript</dd>
+                    </div>
+                    <div>
+                      <dt>Robotics &amp; simulation</dt>
+                      <dd>ROS2, Gazebo, autonomous navigation</dd>
+                    </div>
+                    <div>
+                      <dt>Motion control</dt>
+                      <dd>PID control, stepper motor synchronization</dd>
+                    </div>
+                    <div>
+                      <dt>Localization</dt>
+                      <dd>Wheel odometry, sensor fusion, AprilTag detection</dd>
+                    </div>
+                    <div>
+                      <dt>Test &amp; validation</dt>
+                      <dd>
+                        Motion calibration, repeatability testing, distance and timing error
+                        measurement
+                      </dd>
+                    </div>
+                  </dl>
+                  <div class="skill-project">
+                    <span>Related project</span
+                    ><a href="html/project-swerve.html"
+                      >Swerve drivetrain
+                      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19 19 5M5 5h14v14" /></svg
+                    ></a>
                   </div>
                 </div>
-              </div>
-            </article>
-            <article class="proj rv">
-              <div class="proj-row">
-                <div class="proj-body">
-                  <p class="proj-tag">2026 · FTC</p>
-                  <h3>FTC robot build</h3>
-                  <p>
-                    A mostly 3D-printed robot with a turret, goal tracking, and an artifact sorter.
-                    It was built to be fast to adjust and easy to rebuild when a test exposed a
-                    problem.
-                  </p>
-                  <a class="proj-link" href="html/project-ftc.html" target="_blank" rel="noopener"
-                    >Open project <span aria-hidden="true">↗</span></a
-                  >
-                </div>
-                <div class="proj-media">
-                  <div class="img-slot">
-                    <img
-                      src="assets/Engineering/FTCDecoderFront.jpg"
-                      alt="Front view of the FTC robot"
-                    />
-                  </div>
-                </div>
-              </div>
-            </article>
-            <article class="proj rv">
-              <div class="proj-row">
-                <div class="proj-body">
-                  <p class="proj-tag">2026 · Science Olympiad</p>
-                  <h3>Electric vehicle</h3>
-                  <p>
-                    I built a compact measuring system to keep the wheel contacting the ground
-                    consistently, which helps the vehicle stay accurate across different surfaces
-                    and setups.
-                  </p>
-                  <a class="proj-link" href="html/project-ev.html" target="_blank" rel="noopener"
-                    >Open project <span aria-hidden="true">↗</span></a
-                  >
-                </div>
-                <div class="proj-media">
-                  <div class="img-slot">
-                    <img
-                      src="assets/Engineering/EVCADFull.png"
-                      alt="CAD render of the electric vehicle"
-                    />
-                  </div>
-                </div>
-              </div>
-            </article>
-            <article class="proj rv">
-              <div class="proj-row">
-                <div class="proj-body">
-                  <p class="proj-tag">2026 · Science Olympiad</p>
-                  <h3>Robot Tour</h3>
-                  <p>
-                    I used a Raspberry Pi to coordinate the motion system so the motors move
-                    together instead of fighting each other on turns and straight sections.
-                  </p>
-                  <a class="proj-link" href="html/project-robot-tour.html" target="_blank" rel="noopener"
-                    >Open project <span aria-hidden="true">↗</span></a
-                  >
-                </div>
-                <div class="proj-media">
-                  <div class="img-slot">
-                    <img
-                      src="assets/Engineering/RoboTourFrontCAD.png"
-                      alt="Front CAD render of the Robot Tour project"
-                    />
-                  </div>
-                </div>
-              </div>
-            </article>
-            <article class="proj rv">
-              <div class="proj-row">
-                <div class="proj-body">
-                  <p class="proj-tag">2026 · Mechanism</p>
-                  <h3>Lever</h3>
-                  <p>
-                    A compact lever mechanism focused on controlled motion, accessible adjustment,
-                    and a clear load path from input to output.
-                  </p>
-                  <a class="proj-link" href="html/project-lever.html" target="_blank" rel="noopener"
-                    >Open project <span aria-hidden="true">↗</span></a
-                  >
-                </div>
-                <div class="proj-media">
-                  <div class="img-slot">
-                    <img
-                      src="assets/Engineering/MachinesCAD.png"
-                      alt="CAD render of the Lever mechanism"
-                    />
-                  </div>
-                </div>
-              </div>
-            </article>
-            <article class="proj rv">
-              <div class="proj-row">
-                <div class="proj-body">
-                  <p class="proj-tag">2025 · Automation</p>
-                  <h3>JarvisSort</h3>
-                  <p>
-                    An early sorting project exploring reliable part handling, repeatable motion,
-                    and the design choices that make automation easier to tune.
-                  </p>
-                  <a class="proj-link" href="html/project-jarvissort.html" target="_blank" rel="noopener"
-                    >Open project <span aria-hidden="true">↗</span></a
-                  >
-                </div>
-                <div class="proj-media">
-                  <div class="img-slot">
-                    <img src="assets/Engineering/JarvisReal.png" alt="JarvisSort build" />
-                  </div>
-                </div>
-              </div>
-            </article>
-            <article class="proj proj-more">
-              <h3>Four more projects</h3>
-              <p>Write-ups in progress. Ask me about them directly and I'll send photos and CAD.</p>
+              </dialog>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="gallery-preview" aria-labelledby="gallery-preview-title">
-        <div class="section-head gallery-preview-heading">
-          <h2 class="section-title" id="gallery-preview-title">Art &amp; photography</h2>
-          <p class="section-lede">
-            A lighter look at the work outside engineering — a few of my favorite pieces selected
-            for quick viewing.
+      <section class="chapter" id="work" aria-labelledby="work-title">
+        <div class="chapter-body">
+          <p class="kicker">03 / Selected work</p>
+          <h2 id="work-title" data-title><span>Project Timeline</span></h2>
+          <div class="timeline">
+            <a class="project" href="html/project-swerve.html">
+              <time>2026</time>
+              <h3>Swerve drivetrain</h3>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 19 19 5M5 5h14v14" />
+              </svg>
+              <figure>
+                <img src="assets/previews/SwerveIsometricCAD.webp" loading="lazy" alt="" />
+                <figcaption>
+                  Three independently steered wheels allow sideways motion and rotation in place.
+                </figcaption>
+              </figure>
+            </a>
+            <a class="project" href="html/project-ftc.html">
+              <time>2026</time>
+              <h3>FTC competition robot</h3>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 19 19 5M5 5h14v14" />
+              </svg>
+              <figure>
+                <img
+                  class="project-photo"
+                  src="assets/previews/FTCDecoderFront.webp"
+                  loading="lazy"
+                  alt=""
+                />
+                <figcaption>
+                  A 3D-printed robot with a tracking turret and an integrated sorting mechanism.
+                </figcaption>
+              </figure>
+            </a>
+            <a class="project" href="html/project-ev.html">
+              <time>2026</time>
+              <h3>Electric vehicle</h3>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 19 19 5M5 5h14v14" />
+              </svg>
+              <figure>
+                <img src="assets/previews/EVCADFull.webp" loading="lazy" alt="" />
+                <figcaption>
+                  Encoder feedback controls distance on a three-wheel Science Olympiad vehicle.
+                </figcaption>
+              </figure>
+            </a>
+            <a class="project" href="html/project-robot-tour.html">
+              <time>2026</time>
+              <h3>Robot Tour</h3>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 19 19 5M5 5h14v14" />
+              </svg>
+              <figure>
+                <img src="assets/previews/RoboTourFrontCAD.webp" loading="lazy" alt="" />
+                <figcaption>
+                  A belt-driven robot uses stepper motors to navigate a course.
+                </figcaption>
+              </figure>
+            </a>
+            <a class="project" href="html/project-lever.html">
+              <time>2026</time>
+              <h3>Lever mechanism</h3>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 19 19 5M5 5h14v14" />
+              </svg>
+              <figure>
+                <img src="assets/previews/MachinesCAD.webp" loading="lazy" alt="" />
+                <figcaption>
+                  An adjustable lever transfers force along a controlled path.
+                </figcaption>
+              </figure>
+            </a>
+            <a class="project" href="html/project-jarvissort.html">
+              <time>2025</time>
+              <h3>JarvisSort</h3>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 19 19 5M5 5h14v14" />
+              </svg>
+              <figure>
+                <img src="assets/previews/JarvisReal.webp" loading="lazy" alt="" />
+                <figcaption>
+                  A sensor-driven sorting system for repeatable part handling.
+                </figcaption>
+              </figure>
+            </a>
+          </div>
+          <p class="project-note">
+            Four more project write-ups in progress.
+            <a href="mailto:williamma222@gmail.com">Request photos or CAD</a>
           </p>
         </div>
-        <div class="mini-gallery-grid">
-          <div class="mini-gallery-column">
-            <p class="mini-gallery-label">Artwork</p>
-            <div class="mini-gallery-row">
-              <figure class="mini-gallery-card feature-card">
-                <img src="assets/Artwork/Pagoda on a Hill.jpeg" alt="Pagoda on a Hill artwork" />
-                <figcaption>Pagoda on a Hill</figcaption>
-              </figure>
-              <figure class="mini-gallery-card">
-                <img src="assets/Artwork/Bottles.jpg" alt="Bottles artwork" />
-                <figcaption>Bottles</figcaption>
-              </figure>
-              <figure class="mini-gallery-card">
-                <img src="assets/Artwork/Life After Death.jpg" alt="Life After Death artwork" />
-                <figcaption>Life After Death</figcaption>
-              </figure>
-            </div>
-            <a class="btn btn-secondary mini-view-more" href="html/art.html"
-              >View more art <span aria-hidden="true">→</span></a
-            >
-          </div>
-          <div class="mini-gallery-column">
-            <p class="mini-gallery-label">Photography</p>
-            <div class="mini-gallery-row">
-              <figure class="mini-gallery-card feature-card">
-                <img
-                  src="assets/Photography/Above the Canopy.jpg"
-                  alt="Above the Canopy photography"
-                />
-                <figcaption>Above the Canopy</figcaption>
-              </figure>
-              <figure class="mini-gallery-card">
-                <img
-                  src="assets/Photography/Fuji's Fields.jpeg"
-                  alt="Fuji's Fields photography"
-                />
-                <figcaption>Fuji's Fields</figcaption>
-              </figure>
-              <figure class="mini-gallery-card">
-                <img
-                  src="assets/Photography/Halo at Sunset.jpeg"
-                  alt="Halo at Sunset photography"
-                />
-                <figcaption>Halo at Sunset</figcaption>
-              </figure>
-            </div>
-            <a class="btn btn-secondary mini-view-more" href="html/photo.html"
-              >View more photography <span aria-hidden="true">→</span></a
-            >
-          </div>
-        </div>
       </section>
 
-      <footer class="portfolio-footer">
-        <p class="footer-note">William Ma · Mechanical engineering portfolio · 2026</p>
-        <p class="footer-location">Based in Durham, NC · <span id="local-time"></span> local</p>
-        <a href="mailto:williamma222@gmail.com">Email William</a>
-      </footer>
-    </div>
-
+      <section class="chapter" id="creative" aria-labelledby="gallery-preview-title">
+        <div class="chapter-body">
+          <p class="kicker">04 / Creative work</p>
+          <h2 id="gallery-preview-title" data-title><span>Additional Skills</span></h2>
+          <div class="collections">
+            <div>
+              <h3>
+                <a href="html/art.html"
+                  >Artwork
+                  <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M5 5h14v14" /></svg
+                ></a>
+              </h3>
+              <div class="collection">
+                <figure class="mini-gallery-card">
+                  <img
+                    src="assets/previews/Pagoda on a Hill.webp"
+                    data-src="assets/Artwork/Pagoda on a Hill.jpeg"
+                    loading="lazy"
+                    alt="Pagoda on a Hill"
+                  />
+                  <figcaption>Pagoda on a Hill</figcaption>
+                </figure>
+                <figure class="mini-gallery-card">
+                  <img
+                    src="assets/previews/Bottles.webp"
+                    data-src="assets/Artwork/Bottles.jpg"
+                    loading="lazy"
+                    alt="Bottles"
+                  />
+                  <figcaption>Bottles</figcaption>
+                </figure>
+                <figure class="mini-gallery-card">
+                  <img
+                    src="assets/previews/Life After Death.webp"
+                    data-src="assets/Artwork/Life After Death.jpg"
+                    loading="lazy"
+                    alt="Life After Death"
+                  />
+                  <figcaption>Life After Death</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div>
+              <h3>
+                <a href="html/photo.html"
+                  >Photography
+                  <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M5 5h14v14" /></svg
+                ></a>
+              </h3>
+              <div class="collection">
+                <figure class="mini-gallery-card">
+                  <img
+                    src="assets/previews/Above the Canopy.webp"
+                    data-src="assets/Photography/Above the Canopy.jpg"
+                    loading="lazy"
+                    alt="Above the Canopy"
+                  />
+                  <figcaption>Above the Canopy</figcaption>
+                </figure>
+                <figure class="mini-gallery-card">
+                  <img
+                    src="assets/previews/Fuji's Fields.webp"
+                    data-src="assets/Photography/Fuji's Fields.jpeg"
+                    loading="lazy"
+                    alt="Fuji's Fields"
+                  />
+                  <figcaption>Fuji's Fields</figcaption>
+                </figure>
+                <figure class="mini-gallery-card">
+                  <img
+                    src="assets/previews/Halo at Sunset.webp"
+                    data-src="assets/Photography/Halo at Sunset.jpeg"
+                    loading="lazy"
+                    alt="Halo at Sunset"
+                  />
+                  <figcaption>Halo at Sunset</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+          <footer class="portfolio-footer">
+            <span>© 2026 William Ma</span>
+            <a href="mailto:williamma222@gmail.com"
+              >Email William
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 19 19 5M5 5h14v14" /></svg
+            ></a>
+            <a href="#top">Back to top ↑</a>
+          </footer>
+        </div>
+      </section>
+    </main>
     <script type="module" src="script.js"></script>
+    <script type="module" src="js/home.js"></script>
   </body>
 </html>

@@ -28,7 +28,7 @@
 }
 .detail-hero {
   margin-top: 40px;
-  border: 3px solid var(--color-accent);
+  border: 1px solid var(--color-divider);
   aspect-ratio: 16/8;
 }
 .detail-hero img {
@@ -78,7 +78,7 @@
   object-fit: cover;
   padding: 0;
   background: var(--color-surface);
-  border: 3px solid var(--color-accent);
+  border: 1px solid var(--color-divider);
 }
 .detail-gallery img {
   cursor: zoom-in;
@@ -108,7 +108,7 @@
   aspect-ratio: 4/5;
   display: block;
   object-fit: cover;
-  border: 3px solid var(--color-accent);
+  border: 1px solid var(--color-divider);
   background: var(--color-surface);
   padding: 0;
 }
@@ -132,62 +132,9 @@
   gap: 12px;
   margin-top: 20px;
 }
-.gallery-preview {
-  padding-top: 72px;
-}
-.mini-gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
-}
-.mini-gallery-column {
-  display: grid;
-  gap: 16px;
-}
-.mini-gallery-label {
-  margin: 0;
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-neutral-600);
-}
-.mini-gallery-row {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr;
-  gap: 12px;
-}
-.mini-gallery-card {
-  margin: 0;
-}
-.mini-gallery-card img {
-  width: 100%;
-  height: 160px;
-  display: block;
-  object-fit: cover;
-  border: 3px solid var(--color-accent);
-  background: var(--color-surface);
-}
-.mini-gallery-card img {
-  cursor: zoom-in;
-}
-.mini-gallery-card img:focus-visible {
-  outline: 3px solid var(--color-accent-700);
-  outline-offset: 4px;
-}
-.mini-gallery-card figcaption {
-  margin-top: 8px;
-  font-size: 12px;
-  color: var(--color-neutral-600);
-}
-.feature-card img {
-  height: 220px;
-}
-.mini-view-more {
-  justify-self: flex-start;
-}
 .project-video {
   width: 100%;
-  border: 3px solid var(--color-accent);
+  border: 1px solid var(--color-divider);
   background: var(--color-surface);
   aspect-ratio: 16/9;
 }
@@ -389,7 +336,7 @@
 .case-plan-image figcaption {
   padding: 10px 14px;
   background: var(--color-accent);
-  color: #ffffff;
+  color: #172848;
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;

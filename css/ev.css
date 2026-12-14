@@ -88,7 +88,7 @@
   aspect-ratio: auto;
   border: 0;
   border-bottom: 3px solid var(--color-accent);
-  background: #101010;
+  background: #192642;
 }
 
 @media (max-width: 700px) {

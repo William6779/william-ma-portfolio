@@ -1,0 +1,157 @@
+.portrait {
+  isolation: isolate;
+}
+.portrait-lines,
+.portrait-lines span {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.portrait-lines {
+  z-index: -1;
+}
+.portrait-lines span {
+  inset: 3.5%;
+  border: 1px solid var(--color-accent);
+  border-radius: 47% 53% 49% 51% / 52% 48% 53% 47%;
+  --angle: 16deg;
+  --period: 23s;
+  --stretch: 6.5s;
+  --phase: -2s;
+  rotate: var(--angle);
+  transform: scale(1.075, 0.95);
+  opacity: 0.82;
+}
+.portrait-lines span:nth-child(2) {
+  --angle: 79deg;
+  --period: 31s;
+  --stretch: 8.2s;
+  --phase: -6s;
+  border-color: var(--paper);
+  border-radius: 53% 47% 52% 48% / 49% 54% 46% 51%;
+  opacity: 0.58;
+}
+.portrait-lines span:nth-child(3) {
+  --angle: 139deg;
+  --period: 39s;
+  --stretch: 10.7s;
+  --phase: -9s;
+  border-radius: 48% 52% 46% 54% / 53% 48% 52% 47%;
+  opacity: 0.48;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Rotate the local axes independently of the changing contour. */
+  .portrait-lines span {
+    animation:
+      revolve var(--period) linear infinite,
+      stretch var(--stretch) ease-in-out var(--phase) infinite alternate;
+  }
+  .portrait-lines span:nth-child(2) {
+    animation-direction: reverse, alternate;
+  }
+  .chapter:not(.active) .portrait-lines span {
+    animation-play-state: paused;
+  }
+}
+@keyframes revolve {
+  to {
+    rotate: calc(var(--angle) + 360deg);
+  }
+}
+@keyframes stretch {
+  from {
+    transform: scale(1.09, 0.95);
+  }
+  48% {
+    transform: scale(1.015, 1.025);
+  }
+  to {
+    transform: scale(0.95, 1.095);
+  }
+}
+
+/* Alternative frames for the portrait comparison and its homepage previews. */
+[data-frame] .portrait-lines {
+  display: none;
+}
+[data-frame]::before,
+[data-frame]::after {
+  position: absolute;
+  content: "";
+  inset: 4%;
+  z-index: -1;
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+[data-frame="tide"] .portrait-crop {
+  outline: 1px solid #dae9df80;
+  outline-offset: 5px;
+}
+[data-frame="tide"]::before {
+  border-radius: 48% 52% 47% 53% / 54% 48% 52% 46%;
+  opacity: 0.7;
+}
+[data-frame="tide"]::after {
+  inset: 5%;
+  border-radius: 54% 46% 52% 48% / 48% 52% 46% 54%;
+  border-color: var(--paper);
+  opacity: 0.45;
+}
+
+[data-frame="sweep"]::before,
+[data-frame="sweep"]::after {
+  inset: 6.5%;
+}
+[data-frame="sweep"]::before {
+  opacity: 0.35;
+}
+[data-frame="sweep"]::after {
+  border: none;
+  background: conic-gradient(
+    from -145deg,
+    transparent,
+    #a6e1da80 58deg,
+    #ecfff3 87deg,
+    transparent 92deg
+  );
+  mask: radial-gradient(closest-side, transparent calc(100% - 3px), black calc(100% - 2px));
+}
+[data-frame="gyro"]::before {
+  inset: 0 8%;
+  transform: rotate(36deg);
+  opacity: 0.8;
+}
+[data-frame="gyro"]::after {
+  inset: 8% 0;
+  transform: rotate(36deg);
+  opacity: 0.55;
+  border-color: var(--paper);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-frame="tide"]::before {
+    animation: turn 24s linear infinite;
+  }
+  [data-frame="tide"]::after {
+    animation: turn 32s linear infinite reverse;
+  }
+  [data-frame="sweep"]::after {
+    animation: turn 12s linear infinite;
+  }
+  [data-frame="gyro"]::before {
+    animation: precess 20s linear infinite;
+  }
+  [data-frame="gyro"]::after {
+    animation: precess 29s linear infinite reverse;
+  }
+  .chapter:not(.active) [data-frame]::before,
+  .chapter:not(.active) [data-frame]::after {
+    animation-play-state: paused;
+  }
+}
+@keyframes precess {
+  to {
+    transform: rotate(396deg);
+  }
+}

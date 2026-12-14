@@ -1,258 +1,310 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="portfolio tour-page">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Three-wheel swerve drivetrain — William</title>
+    <title>Three-wheel swerve drivetrain — William Ma</title>
     <meta
       name="description"
       content="Design and assembly of a three-module swerve drivetrain, including module mechanics, electrical integration, and prototype testing."
     />
     <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../css/tour.css" />
     <script src="../js/robot-viewer-config.js"></script>
   </head>
   <body>
-    <div class="wrap">
-      <header class="site">
-        <a href="../index.html" class="brand">William</a>
-        <a href="../index.html#work" class="btn btn-secondary">Back to work</a>
-      </header>
-      <main class="swerve-case">
-        <section class="swerve-overview" aria-labelledby="swerve-title">
-          <a class="detail-back" href="../index.html#work">← Project timeline</a>
-          <div class="swerve-overview-copy">
-            <div>
-              <p class="hero-eyebrow">Personal robotics project / Operational prototype</p>
-              <h1 id="swerve-title">Three-wheel swerve drivetrain</h1>
+    <div class="ocean" aria-hidden="true"><canvas></canvas></div>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="masthead">
+      <a href="../index.html" class="monogram" aria-label="William Ma home">
+        <svg viewBox="0 0 68 36" aria-hidden="true">
+          <path d="M2 3l12 30L26 3l12 30L50 3M18 33 30 3l12 30L54 3l12 30" />
+        </svg>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        <span></span><span></span>
+      </button>
+      <nav aria-label="Project" id="main-nav">
+        <a href="#overview">Overview</a>
+        <a href="#modules">Systems</a>
+        <a href="#prototype">Build</a>
+        <a href="#electrical">Electronics</a>
+        <a href="#testing">Testing</a>
+        <a href="#model">3D model</a>
+      </nav>
+      <a class="resume-link" href="../index.html#work"
+        ><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 12H3m8-8-8 8 8 8" /></svg
+        >All projects</a
+      >
+    </header>
+    <main>
+      <div class="tour-story">
+        <div class="stage">
+          <div class="drawing">
+            <div class="draft" aria-hidden="true"><span></span><span></span></div>
+            <div class="drawing-fallback" aria-hidden="true">
+              <img src="../assets/previews/swerve-0.webp" alt="" />
+              <img src="../assets/previews/swerve-1.webp" alt="" />
+              <img src="../assets/previews/swerve-2.webp" alt="" />
+              <img src="../assets/previews/swerve-3.webp" alt="" />
+              <img src="../assets/previews/swerve-4.webp" alt="" />
             </div>
-            <div>
-              <p class="swerve-lede">
+            <canvas
+              class="assembly"
+              role="img"
+              aria-label="Rotating CAD view of the swerve drivetrain"
+            ></canvas>
+            <div class="drawing-bar">
+              <nav aria-label="Assembly views">
+                <a href="#overview" aria-label="Complete drivetrain">01</a>
+                <a href="#modules" aria-label="Swerve modules">02</a>
+                <a href="#module" aria-label="Module mechanics">03</a>
+                <a href="#arm" aria-label="Arm">04</a>
+                <a href="#controls" aria-label="Controllers">05</a>
+              </nav>
+              <button type="button" class="orbit-toggle" hidden>
+                <svg class="outline" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5v14M16 5v14" /></svg
+                ><span>Pause rotation</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <section id="overview" class="chapter step" aria-labelledby="title">
+          <div class="chapter-body">
+            <div class="tour-copy">
+              <p class="kicker">Personal robotics project</p>
+              <h1 id="title" data-title><span>Swerve drive</span></h1>
+              <p class="tour-lede">
                 I designed and built a three-module swerve drivetrain to study independent wheel
-                drive and steering. The prototype can travel straight, move sideways, and rotate in
-                place. I plan to use it as a platform for depth-camera navigation.
+                drive and steering. It can travel straight, move sideways, and rotate in place.
               </p>
-              <p class="swerve-lede">
+              <p>
                 My work included researching coaxial swerve mechanisms, designing the modules,
                 selecting electronics, and assembling the chassis and wiring.
               </p>
+              <div class="tour-actions">
+                <a class="action" href="#modules"
+                  >Explore systems
+                  <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3v18m-7-7 7 7 7-7" /></svg
+                ></a>
+                <button type="button" class="open-viewer" aria-haspopup="dialog">
+                  <svg class="outline" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10" /></svg
+                  >View 3D model
+                </button>
+              </div>
+            </div>
+            <dl class="tour-specs">
+              <div>
+                <dt>Swerve modules</dt>
+                <dd>03</dd>
+              </div>
+              <div>
+                <dt>Battery</dt>
+                <dd>3S LiPo</dd>
+              </div>
+              <div>
+                <dt>Motor drivers</dt>
+                <dd>MDD10A</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd>Operational</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <section id="modules" class="chapter step" aria-labelledby="modules-heading">
+          <div class="chapter-body">
+            <div class="tour-copy">
+              <p class="kicker">01 / Motion</p>
+              <h2 id="modules-heading" data-title><span>Three modules</span></h2>
+              <p class="tour-lede">
+                Each module has a drive motor that spins its wheel and a separate steering motor
+                that points the wheel in a chosen direction.
+              </p>
+              <p>
+                Coordinating the three wheel speeds and steering angles lets the chassis translate
+                or rotate. Three modules need fewer motors, drivers and parts than four, but the
+                control calculations must account for each module’s position.
+              </p>
+              <a class="tour-next" href="#module">Module design <span aria-hidden="true">↓</span></a>
             </div>
           </div>
         </section>
 
-        <section class="swerve-section" aria-labelledby="swerve-model-title">
-          <div class="swerve-section-heading">
-            <p class="case-eyebrow">Interactive CAD</p>
-            <h2 id="swerve-model-title">Drivetrain assembly</h2>
-            <p>
-              Drag to rotate the model. Scroll or pinch to zoom.
-            </p>
-          </div>
-          <figure class="swerve-model">
-            <!-- The CAD export uses -Z as up; align it with the viewer's +Y orbit axis. -->
-            <model-viewer
-              id="swerve-model"
-              class="swerve-model-viewer"
-              src="../assets/Models/Swerve_Assembly.web.glb"
-              poster="../assets/ModelPreviews/SwerveDriveModelPreview.png"
-              alt="Interactive 3D CAD model of the three-module swerve drivetrain"
-              orientation="0deg 90deg 0deg"
-              camera-orbit="0deg 75deg 105%"
-              field-of-view="30deg"
-              camera-controls
-              interaction-prompt="none"
-              disable-tap
-              shadow-intensity="0"
-              exposure="0.65"
-              touch-action="pan-y"
-              tabindex="0"
-              loading="eager"
-            ></model-viewer>
-            <figcaption>
-              <span>Three-module swerve drivetrain / CAD assembly</span
-              ><span>Drag to rotate</span>
-            </figcaption>
-          </figure>
-          <div class="swerve-model-actions">
-            <button class="btn btn-primary" id="load-swerve-model" type="button" hidden>
-              Try loading again
-            </button>
-            <p class="swerve-model-note">Optimized 3D preview / about 5.4 MB.</p>
-          </div>
-          <p
-            class="swerve-model-status"
-            id="swerve-model-status"
-            role="status"
-            aria-live="polite"
-          >
-            Loading the interactive model...
-          </p>
-        </section>
-
-        <section class="swerve-section" aria-labelledby="swerve-prototype-title">
-          <div class="swerve-section-heading">
-            <p class="case-eyebrow">Physical prototype</p>
-            <h2 id="swerve-prototype-title">The assembled drivetrain</h2>
-            <p>
-              The operational prototype brings the modules, motors, controllers, and wiring
-              together in one chassis, now with the arm installed.
-            </p>
-          </div>
-          <figure class="swerve-hero-photo">
-            <img
-              src="../assets/Engineering/SwervePlusArm.jpg"
-              width="1555"
-              height="2048"
-              alt="My assembled three-module swerve drivetrain with its arm installed, showing the motors, controllers, and wiring"
-            />
-            <figcaption>
-              <span>Working prototype / drivetrain and arm</span><span>Current build</span>
-            </figcaption>
-          </figure>
-          <div class="swerve-status-row" aria-label="Current project status">
-            <span><strong>Status</strong> Assembled and operational</span>
-            <span><strong>Modules</strong> Three independently steerable pods</span>
-            <span><strong>Demonstrated</strong> Straight, sideways, and turning motion</span>
+        <section id="module" class="chapter step" data-nav="modules" aria-labelledby="module-heading">
+          <div class="chapter-body">
+            <div class="tour-copy">
+              <p class="kicker">02 / Mechanism</p>
+              <h2 id="module-heading" data-title><span>Coaxial module</span></h2>
+              <p class="tour-lede">
+                An internal steering disk carries the steering-belt teeth. Flanged bearings on its
+                two faces constrain it along the steering axis.
+              </p>
+              <p>
+                The bearings mount on a standoff slightly shorter than the disk. Tightening the
+                fasteners draws the stack together and sets the bearing preload: enough to limit
+                axial play while the module still steers freely.
+              </p>
+              <a class="tour-next" href="#arm">Arm <span aria-hidden="true">↓</span></a>
+            </div>
           </div>
         </section>
 
-        <section class="swerve-section" aria-labelledby="swerve-motion-title">
-          <div class="swerve-section-heading">
-            <p class="case-eyebrow">01</p>
-            <h2 id="swerve-motion-title">Movement overview</h2>
-            <p>
-              A drive motor spins each wheel to propel the robot. A separate steering motor turns
-              each module to point its wheel in a chosen direction.
-            </p>
-          </div>
-          <div class="swerve-detail-list">
-            <article>
-              <h3>Wheel drive</h3>
-              <p>
-                Each drive motor controls its wheel’s speed and direction of rotation, providing
-                the force that moves the chassis.
+        <section id="arm" class="chapter step" data-nav="modules" aria-labelledby="arm-heading">
+          <div class="chapter-body">
+            <div class="tour-copy">
+              <p class="kicker">03 / Layout</p>
+              <h2 id="arm-heading" data-title><span>Room for an arm</span></h2>
+              <p class="tour-lede">
+                I kept the drivetrain compact and left space above the chassis for attachments.
+                The current build carries a servo-driven arm and claw.
               </p>
-            </article>
-            <article>
-              <h3>Module steering</h3>
               <p>
-                A separate steering motor rotates each module about its steering axis to set the
-                wheel’s travel direction.
+                I chose brushed DC motors to keep the prototype affordable. Production cost and
+                manufacturing requirements have not been evaluated.
               </p>
-            </article>
-            <article>
-              <h3>Coordinated motion</h3>
-              <p>
-                Coordinating the three wheel speeds and steering angles allows the chassis to
-                translate or rotate. For sideways travel, the wheels align across the chassis;
-                for rotation in place, they align tangent to circles about the chassis center.
-              </p>
-            </article>
+              <a class="tour-next" href="#controls">Controllers <span aria-hidden="true">↓</span></a>
+            </div>
           </div>
         </section>
 
-        <section class="swerve-section" aria-labelledby="swerve-decisions-title">
-          <div class="swerve-section-heading">
-            <p class="case-eyebrow">02</p>
-            <h2 id="swerve-decisions-title">Design decisions</h2>
-            <p>
-              Component cost and space for future attachments guided the module count, motor
-              selection, and chassis layout.
-            </p>
-          </div>
-          <div class="swerve-detail-list">
-            <article>
-              <h3>Three modules instead of four</h3>
-              <p>
-                Three modules reduce the number of motors, drivers, and mechanical parts compared
-                with a four-module layout. The control calculations must account for the position
-                of each module on the chassis.
+        <section id="controls" class="chapter step" data-nav="modules" aria-labelledby="controls-heading">
+          <div class="chapter-body">
+            <div class="tour-copy">
+              <p class="kicker">04 / Electronics</p>
+              <h2 id="controls-heading" data-title><span>Controllers</span></h2>
+              <p class="tour-lede">
+                A Raspberry Pi host works with an RP2040 subordinate controller, mounted at the
+                center of the chassis.
               </p>
-            </article>
-            <article>
-              <h3>Brushed DC motors</h3>
               <p>
-                I selected brushed DC motors to reduce the cost of the prototype. Production cost
-                and manufacturing requirements have not been evaluated.
+                Unlike my earlier builds with packaged goBILDA and REV electronics, this drivetrain
+                required individual component selection, power distribution and a custom wiring
+                harness.
               </p>
-            </article>
-            <article>
-              <h3>Chassis layout</h3>
-              <p>
-                I kept the drivetrain compact and left room for an arm and other attachments.
-                The current build includes the arm mounted above the chassis.
-              </p>
-            </article>
+              <a class="tour-next" href="#prototype">The build <span aria-hidden="true">↓</span></a>
+            </div>
           </div>
         </section>
+      </div>
 
-        <section class="swerve-section" aria-labelledby="swerve-mechanical-title">
-          <div class="swerve-section-heading">
-            <p class="case-eyebrow">03</p>
-            <h2 id="swerve-mechanical-title">Mechanical design</h2>
-            <p>
-              I developed a coaxial module with an internal steering disk and an adjustable bearing
-              stack to control axial movement.
-            </p>
-          </div>
-          <div class="swerve-detail-list">
-            <article>
-              <h3>Steering disk</h3>
-              <p>
-                The internal disk carries the steering-belt teeth. Flanged bearings contact its
-                two axial faces to constrain movement along the steering axis.
-              </p>
-            </article>
-            <article>
-              <h3>Bearing preload</h3>
-              <p>
-                The bearings mount on a standoff slightly shorter than the disk’s axial thickness.
-                Tightening the fasteners draws the assembly together and adjusts the bearing
-                preload. The standoff length determines the available closure.
-              </p>
-            </article>
-            <article>
-              <h3>Clearance and friction</h3>
-              <p>
-                The preload should limit axial play while allowing the module to steer freely.
-                Excessive preload can increase friction or cause binding. Axial play, friction,
-                preload, and wear have not yet been measured.
-              </p>
-            </article>
-          </div>
-          <div class="swerve-mechanical-figures">
-            <figure class="swerve-cad-figure">
+      <section id="prototype" class="chapter" aria-labelledby="prototype-heading">
+        <div class="chapter-body">
+          <p class="kicker">Physical prototype</p>
+          <h2 id="prototype-heading" data-title><span>The assembled drivetrain</span></h2>
+          <div class="study-layout">
+            <figure class="tour-image tour-photo">
               <img
-                src="../assets/Engineering/SwervePodCAD.png"
-                alt="Side CAD view of my coaxial swerve pod, showing its wheel, internal steering mechanism, plates, bearings, and standoffs"
+                src="../assets/Engineering/SwervePlusArm.jpg"
+                width="1555"
+                height="2048"
+                alt="My assembled three-module swerve drivetrain with its arm installed, showing the motors, controllers, and wiring"
               />
-              <figcaption>
-                <span>Module side view / CAD</span>
-              </figcaption>
+              <figcaption>Working prototype / drivetrain and arm</figcaption>
             </figure>
-            <figure class="swerve-cad-figure">
-              <img
-                src="../assets/Engineering/Swerve_BearingStack.png"
-                width="546"
-                height="454"
-                alt="Exploded CAD render of the swerve module bearing stack, showing the toothed steering disk, flanged bearings, central standoff, washers, and fasteners"
-              />
-              <figcaption>
-                <span>Bearing stack / exploded CAD view</span>
-              </figcaption>
-            </figure>
+            <ol class="process">
+              <li>
+                <h3>Wheel drive</h3>
+                <p>
+                  Each drive motor controls its wheel’s speed and direction, providing the force
+                  that moves the chassis.
+                </p>
+              </li>
+              <li>
+                <h3>Module steering</h3>
+                <p>
+                  A separate steering motor rotates each module about its steering axis to set the
+                  wheel’s travel direction.
+                </p>
+              </li>
+              <li>
+                <h3>Coordinated motion</h3>
+                <p>
+                  For sideways travel the wheels align across the chassis. To rotate in place, they
+                  align tangent to circles about the chassis center.
+                </p>
+              </li>
+              <li>
+                <h3>Current status</h3>
+                <p>
+                  Assembled and operational. The prototype has demonstrated straight, sideways and
+                  turning motion with the arm installed.
+                </p>
+              </li>
+            </ol>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section class="swerve-section" aria-labelledby="swerve-electrical-title">
-          <div class="swerve-section-heading">
-            <p class="case-eyebrow">04</p>
-            <h2 id="swerve-electrical-title">Electrical and control integration</h2>
-            <p>
-              Unlike my earlier builds with packaged goBILDA and REV electronics, this drivetrain
-              required individual component selection, power distribution, and a custom wiring
-              harness.
-            </p>
+      <section id="mechanical" class="chapter" data-nav="prototype" aria-labelledby="mechanical-heading">
+        <div class="chapter-body">
+          <p class="kicker">Mechanical design</p>
+          <h2 id="mechanical-heading" data-title><span>Steering disk and bearings</span></h2>
+          <div class="study-layout">
+            <ol class="process">
+              <li>
+                <h3>Steering disk</h3>
+                <p>
+                  The internal disk carries the steering-belt teeth. Flanged bearings contact its
+                  two axial faces to constrain movement along the steering axis.
+                </p>
+              </li>
+              <li>
+                <h3>Bearing preload</h3>
+                <p>
+                  The standoff length determines how far the fasteners can close the stack, and so
+                  the available preload.
+                </p>
+              </li>
+              <li>
+                <h3>Clearance and friction</h3>
+                <p>
+                  Excessive preload can increase friction or cause binding. Axial play, friction,
+                  preload and wear have not yet been measured.
+                </p>
+              </li>
+            </ol>
+            <div class="detail-gallery tour-gallery">
+              <figure>
+                <img
+                  src="../assets/Engineering/SwervePodCAD.png"
+                  alt="Side CAD view of my coaxial swerve pod, showing its wheel, internal steering mechanism, plates, bearings, and standoffs"
+                  loading="lazy"
+                />
+                <figcaption>Module side view</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="../assets/Engineering/Swerve_BearingStack.png"
+                  width="546"
+                  height="454"
+                  alt="Exploded CAD render of the swerve module bearing stack, showing the toothed steering disk, flanged bearings, central standoff, washers, and fasteners"
+                  loading="lazy"
+                />
+                <figcaption>Bearing stack / exploded</figcaption>
+              </figure>
+            </div>
           </div>
+        </div>
+      </section>
+
+      <section id="electrical" class="chapter" aria-labelledby="electrical-heading">
+        <div class="chapter-body">
+          <p class="kicker">Electrical and control integration</p>
+          <h2 id="electrical-heading" data-title><span>Power and control</span></h2>
           <div class="swerve-electrical-layout">
             <div class="swerve-power-architecture" aria-label="Power architecture overview">
               <div class="swerve-power-source">
@@ -294,9 +346,7 @@
                 <div class="swerve-controller-node">
                   <strong>Raspberry Pi 4B</strong><span>Host computer</span>
                 </div>
-                <div class="swerve-controller-link">
-                  Host and subordinate controller
-                </div>
+                <div class="swerve-controller-link">Host and subordinate controller</div>
                 <div class="swerve-controller-node">
                   <strong>RP2040</strong><span>Subordinate controller</span>
                 </div>
@@ -320,52 +370,52 @@
             </div>
             <div>
               <p>
-                A USB-C pigtail initially failed to power the Pi. Replacing it with a USB-C
-                breakout and adding 10 kΩ pull-up resistors on CC1 and CC2 restored power.
+                A USB-C pigtail initially failed to power the Pi. Replacing it with a USB-C breakout
+                and adding 10 kΩ pull-up resistors on CC1 and CC2 restored power.
               </p>
               <p>
-                The resistor connections still need verification; the cause of the original
-                failure remains unconfirmed.
+                The resistor connections still need verification; the cause of the original failure
+                remains unconfirmed.
               </p>
             </div>
           </aside>
-        </section>
+        </div>
+      </section>
 
-        <section class="swerve-section" aria-labelledby="swerve-pcb-title">
-          <div class="swerve-section-heading">
-            <p class="case-eyebrow">05</p>
-            <h2 id="swerve-pcb-title">Custom PCB design</h2>
-            <p>
-              I designed a custom PCB to bring the control chips, connections, and power
-              distribution onto one board. I laid out the chips and routed the signals around
-              an integrated power structure, with the goal of simplifying the wiring and
-              making the electronics easier to assemble.
-            </p>
+      <section id="pcb" class="chapter" data-nav="electrical" aria-labelledby="pcb-heading">
+        <div class="chapter-body">
+          <p class="kicker">Custom PCB design</p>
+          <h2 id="pcb-heading" data-title><span>One board</span></h2>
+          <div class="study-layout">
+            <figure class="tour-image tour-photo">
+              <img
+                src="../assets/Engineering/PCB_Assembly.png"
+                width="1278"
+                height="1116"
+                loading="lazy"
+                alt="Custom PCB layout showing chip placement, routed signal traces, power connections, and mounting holes"
+              />
+              <figcaption>Self-designed PCB / chip layout and power distribution</figcaption>
+            </figure>
+            <div class="tour-copy-block">
+              <p class="tour-lede">
+                I designed a custom PCB to bring the control chips, connections and power
+                distribution onto one board.
+              </p>
+              <p>
+                I laid out the chips and routed the signals around an integrated power structure,
+                with the goal of simplifying the wiring and making the electronics easier to
+                assemble.
+              </p>
+            </div>
           </div>
-          <figure class="swerve-hero-photo">
-            <img
-              src="../assets/Engineering/PCB_Assembly.png"
-              width="1278"
-              height="1116"
-              loading="lazy"
-              alt="Custom PCB layout showing chip placement, routed signal traces, power connections, and mounting holes"
-            />
-            <figcaption>
-              <span>Self-designed PCB / chip layout and power distribution</span>
-              <span>Board layout</span>
-            </figcaption>
-          </figure>
-        </section>
+        </div>
+      </section>
 
-        <section class="swerve-section swerve-results" aria-labelledby="swerve-results-title">
-          <div class="swerve-section-heading">
-            <p class="case-eyebrow">06</p>
-            <h2 id="swerve-results-title">Testing and next steps</h2>
-            <p>
-              Initial tests confirm basic movement. Steering accuracy, positioning error, and
-              payload capacity still require measurement.
-            </p>
-          </div>
+      <section id="testing" class="chapter" aria-labelledby="testing-heading">
+        <div class="chapter-body">
+          <p class="kicker">Testing and next steps</p>
+          <h2 id="testing-heading" data-title><span>What is proven</span></h2>
           <div class="swerve-results-grid">
             <article class="swerve-result-card">
               <span class="swerve-result-label">Demonstrated</span>
@@ -388,44 +438,87 @@
               </ul>
             </article>
           </div>
-          <div class="swerve-detail-list swerve-follow-up">
-            <article>
-              <h3>Controls and arm</h3>
-              <p>
-                Next, I plan to finalize the initial control software and test handling and
-                payload capacity with the arm installed.
-              </p>
-            </article>
-            <article>
-              <h3>Navigation and electronics</h3>
-              <p>
-                Longer-term plans include depth-camera navigation and integrating the custom PCB.
-                The intended application is transporting payloads between locations.
-              </p>
-            </article>
-          </div>
           <div class="swerve-test-plan">
             <h3>Test plan</h3>
             <ul>
               <li>Compare commanded and measured steering angles across repeated moves.</li>
               <li>Record straight, sideways, and rotational paths against a marked floor grid.</li>
               <li>
-                Increase the arm payload in controlled steps and record the load and test conditions.
+                Increase the arm payload in controlled steps and record the load and test
+                conditions.
               </li>
             </ul>
           </div>
+          <p class="next-step">
+            <strong>Next iteration</strong> I plan to finalize the control software, test payload
+            handling with the arm, then add depth-camera navigation and the custom PCB to carry
+            loads between locations.
+          </p>
+        </div>
+      </section>
 
-        </section>
-      </main>
-      <footer class="detail-footer">
-        <a href="../index.html#work">← Back to project timeline</a>
-      </footer>
-    </div>
-    <script
-      type="module"
-      src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"
-    ></script>
+      <section id="model" class="chapter" aria-labelledby="swerve-model-title">
+        <div class="chapter-body">
+          <div class="viewer-head">
+            <div>
+              <p class="kicker">Interactive CAD</p>
+              <h2 id="swerve-model-title" data-title><span>Drivetrain assembly</span></h2>
+            </div>
+            <button type="button" class="open-viewer" aria-haspopup="dialog">
+              <svg class="outline" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></svg
+              >Expand model
+            </button>
+          </div>
+          <div class="viewer-slot">
+            <dialog open class="model-window" aria-label="Swerve drivetrain interactive assembly">
+              <div class="model-shell">
+                <div class="viewer-tools">
+                  <span>Swerve drivetrain</span>
+                  <button type="button" class="reset-view">Reset view</button>
+                  <button type="button" class="close-viewer" aria-label="Close model" autofocus>
+                    <svg class="outline" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 5l14 14M5 19 19 5" />
+                    </svg>
+                  </button>
+                </div>
+                <!-- The CAD export uses -Z as up; align it with the viewer's +Y orbit axis. -->
+                <model-viewer
+                  id="swerve-model"
+                  src="../assets/Models/Swerve_Assembly.web.glb"
+                  poster="../assets/ModelPreviews/SwerveDriveModelPreview.png"
+                  alt="Interactive 3D CAD model of the three-module swerve drivetrain"
+                  orientation="0deg 90deg 0deg"
+                  camera-orbit="0deg 75deg 105%"
+                  field-of-view="30deg"
+                  camera-controls
+                  interaction-prompt="none"
+                  disable-tap
+                  shadow-intensity="0"
+                  exposure="0.65"
+                  touch-action="pan-y"
+                  tabindex="0"
+                  loading="eager"
+                ></model-viewer>
+                <div class="model-info">
+                  <span>Swerve drivetrain / 5.4 MB</span>
+                  <button class="btn btn-primary" id="load-swerve-model" type="button" hidden>
+                    Retry
+                  </button>
+                  <span id="swerve-model-status" role="status" aria-live="polite"
+                    >Loading model…</span
+                  >
+                </div>
+              </div>
+            </dialog>
+          </div>
+          <footer class="portfolio-footer">
+            <a href="../index.html#work">← Project timeline</a><a href="#overview">Back to top ↑</a>
+          </footer>
+        </div>
+      </section>
+    </main>
     <script type="module" src="../script.js"></script>
-    <script type="module" src="../js/swerve-model.js"></script>
+    <script type="module" src="../js/tours/swerve.js"></script>
   </body>
 </html>

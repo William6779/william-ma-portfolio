@@ -36,7 +36,7 @@
   width: 100%;
   height: clamp(300px, 56vw, 650px);
   object-fit: contain;
-  background: #101010;
+  background: #192642;
   border-bottom: 3px solid var(--color-accent);
 }
 .swerve-hero-photo figcaption,

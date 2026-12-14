@@ -33,7 +33,7 @@ export function initLightbox() {
 
   function openLightbox(image) {
     lastFocusedImage = image;
-    expandedImage.src = image.currentSrc || image.src;
+    expandedImage.src = image.dataset.src || image.currentSrc || image.src;
     expandedImage.alt = image.alt;
     caption.textContent =
       image.closest("figure")?.querySelector("figcaption")?.textContent || image.alt;
@@ -59,6 +59,11 @@ export function initLightbox() {
     if (event.target.hasAttribute("data-lightbox-close")) closeLightbox();
   });
   document.addEventListener("keydown", (event) => {
-    if (!lightbox.hidden && event.key === "Escape") closeLightbox();
+    if (lightbox.hidden) return;
+    if (event.key === "Escape") closeLightbox();
+    if (event.key === "Tab") {
+      event.preventDefault();
+      closeButton.focus();
+    }
   });
 }

@@ -1,0 +1,47 @@
+.options {
+  position: relative;
+  max-width: 1340px;
+  margin: auto;
+  padding: 5svh 6vw 9svh;
+}
+.options h1 {
+  margin-top: 6svh;
+}
+.variants {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4vw;
+}
+.variants a {
+  padding: 28px 0;
+  border-top: 1px solid var(--color-divider);
+  display: flex;
+  flex-direction: column;
+}
+.variants a:hover {
+  border-color: var(--color-accent);
+}
+.variants .portrait {
+  width: min(95%, 40svh);
+  margin: 0 auto 32px;
+}
+.variants h2 {
+  font-size: clamp(24px, 2.4vw, 38px);
+  margin: 12px 0;
+}
+.variants p {
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+.variants span {
+  margin-top: auto;
+  color: var(--color-accent);
+}
+@media (max-width: 740px) {
+  .variants {
+    grid-template-columns: 1fr;
+  }
+  .variants .portrait {
+    width: min(84%, 320px);
+  }
+}

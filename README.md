@@ -28,24 +28,26 @@ point uses native browser modules.
 | Artwork, photography, and collection links              | `html/art.html`, `html/photo.html`, `html/gallery.html` |
 | Resume page and PDF                                     | `html/resume.html`, `assets/William_Ma_Resume.pdf`      |
 | Colors, type, spacing, and global defaults              | `css/base.css`                                          |
-| Buttons and shared image wrappers                      | `css/components.css`                                    |
+| Shared buttons                                         | `css/components.css`                                    |
 | Site header, navigation, and page wrapper               | `css/layout.css`                                        |
 | Home page layout                                        | `css/home.css`                                          |
+| Section focus, navigation, wireframes, and grain         | `js/home.js`, `js/ocean.js`                              |
 | Shared project layouts and image galleries              | `css/projects.css`                                      |
-| Swerve layout and diagrams                              | `css/swerve.css`                                        |
-| FTC layout and text rows                                | `css/ftc.css`                                           |
-| Electric Vehicle layout and text rows                   | `css/ev.css`                                            |
+| Project page layout, guided drawing and chapters        | `css/tour.css`                                          |
+| Swerve power and results diagrams                       | `css/swerve.css`                                        |
 | Resume and image preview dialog styles                  | `css/resume.css`, `css/lightbox.css`                    |
-| Clock, scroll reveal, and image previews                | Corresponding files in `js/`                            |
-| Robot viewer setup and loading                         | `js/robot-viewer-config.js`, `js/robot-model.js`, `js/ftc-model.js`, `js/swerve-model.js`, `js/robot-tour-model.js`, `js/ev-model.js` |
+| Clock and image previews                               | Corresponding files in `js/`                            |
+| Guided drawing camera shots, per project                | `js/tours/*.js`                                         |
+| Guided drawing behavior and WebGL renderer              | `js/tour.js`, `js/tour-renderer.js`                     |
+| Robot viewer setup and loading                         | `js/robot-viewer-config.js`, `js/robot-model.js`        |
 
-`styles.css` imports the stylesheets in cascade order and loads the font once.
+`styles.css` imports the stylesheets in cascade order. The site uses system fonts.
 Responsive rules live with their component or page styles. Keep new styles in the
 appropriate file and use named classes instead of inline styles.
 
 `script.js` initializes shared behaviors. Each initializer returns immediately on
-pages without that feature. The FTC, Swerve, Robot Tour, and Electric Vehicle pages
-load their viewer scripts separately; the configuration script must run before the
+pages without that feature. Each project page loads its `js/tours/` script
+separately; on the FTC, Swerve, Robot Tour, and Electric Vehicle pages the configuration script must run before the
 external model-viewer module.
 
 To add a project, copy the closest `html/project-*.html` layout into `html/`, update
@@ -59,6 +61,35 @@ Pages keep their
 navigation in HTML; update each relevant header when adding a navigation item.
 
 Contact links open an email client directly. There is no contact form or backend.
+
+## Homepage motion
+
+Each of the four sections has a permanent anchor, a `.chapter-body`, and a heading
+with `data-title`. For future title effects, target `[data-title] span` in
+`css/home.css`. The section supplies `--offset` (from -1 above the viewport through 0
+in focus to 1 below it), `--focus` (0 to 1), and the `.active` class.
+Add motion inside the existing no-preference media query.
+
+`js/scroll-reveal.js` lets native scrolling finish before settling a partially visible
+section. Visitors can scroll freely within taller sections. Reduced motion turns
+off snapping, fades, and animation. `js/ocean.js` draws the wave and grain locally.
+
+Homepage images in `assets/previews/` are lightweight WebP copies. When updating
+a project or gallery thumbnail, export a new preview with the same aspect ratio
+and a longest edge of 960 px for projects or 640 px for galleries. The gallery
+image's `data-src` points to the full original for the lightbox.
+
+### Portrait previews and skill panels
+
+Open `html/portrait-options.html` to compare three alternate frames. Each link
+previews the homepage with a temporary `?portrait=tide`, `?portrait=sweep`, or
+`?portrait=gyro` parameter. The base URL shows three independent portrait lines.
+In `css/portrait.css`, each line has a rotation period, stretch period, and
+starting angle. Reduced motion keeps the three outlines stationary.
+
+Each skill in `index.html` has a button linked to a native dialog through
+`aria-controls`. Edit its definition list to update the tools and techniques.
+The related project link sits below that list.
 
 ## Resume preview
 
@@ -96,11 +127,9 @@ The page automatically loads `assets/Models/Swerve_Assembly.web.glb` when opened
 export; the `.gltf.gz` file is not used by the viewer. Interactive model poster images
 are stored in `assets/ModelPreviews/`.
 
-All four viewers load automatically using `src` and `loading="eager"`. Each
-viewer appears near the top of its project page, below the introduction and before
-the project photos and specifications. Each page gives the introduction, interactive
-CAD, and prototype photo or design overview separate sections with headings and
-dividers. Each viewer uses a single built-in poster during loading, with no separate preview
+The Swerve, FTC, and Electric Vehicle viewers load near the top of their pages.
+Robot Tour opens with a guided wireframe and loads the interactive viewer near the
+last section or when a visitor requests the popup. Each viewer uses a single built-in poster during loading, with no separate preview
 image or overlay. The responsive viewer height stays fixed while loading.
 `js/robot-model.js` reports loading status and shows a retry button only if
 loading fails. Automatic loading does not move keyboard focus or scroll the page.
@@ -171,6 +200,49 @@ files until gltfpack finishes.
 This reduces file size by 92.7%. Counts are from the scene data and gltfpack's
 report, not browser frame-rate measurements. As with Swerve, the simplified GLB
 is for display; retain the original export for engineering inspection.
+
+## Project walkthroughs
+
+Every page in `html/project-*.html` follows the same layout: the opening
+sections (`.step`) share one sticky drawing, followed by ordinary chapters. Pages
+use the shared navigation, depth, focus and snap logic in `js/chapters.js` and
+`js/scroll-reveal.js`. Project links open in the same tab.
+
+Each page's `js/tours/<project>.js` lists one shot per `.step`, in order. On the
+FTC, Swerve, Robot Tour and Electric Vehicle pages a shot gives the azimuth and
+elevation in radians, a zoom, a center in millimeters, and `focus`, the part
+groups to highlight. Shot 0 is the slowly rotating overview. `js/tour.js` blends
+between shots as the page scrolls, and `js/tour-renderer.js` draws the faces and
+crease edges in WebGL 2. The depth test separates solid visible lines from dotted
+hidden lines. The separate full GLB viewer keeps its camera when expanded into a
+modal dialog.
+
+| Project          | Highlighted groups                                    |
+| ---------------- | ----------------------------------------------------- |
+| Robot Tour       | 1 drivetrain, 2 frame, 3 Raspberry Pi                 |
+| Swerve           | 1 featured module, 2 other modules, 3 arm, 4 controllers |
+| Electric Vehicle | 1 rear drive, 2 steering, 3 Arduino, 4 odometry pod   |
+| FTC              | 1 drivetrain, 2 intake, 3 sorter and pusher, 4 turret |
+
+To rebuild the drawings from the local Onshape exports, install NumPy (and
+DracoPy for the Draco-compressed FTC export) and run
+`python scripts/tour_geometry.py`, or name projects, for example
+`python scripts/tour_geometry.py swerve ev`. It writes
+`assets/Models/tour/<project>.bin`; serve these as ordinary binary files, and the
+renderer decompresses their gzip payload. Groups are assigned by node name and
+position (Robot Tour by mesh number); check them after re-exporting the CAD, and
+keep the shot centers in `js/tours/` in step with the group centers the script
+prints. The FTC export takes several minutes. Matching stills,
+`assets/previews/<project>-0.webp` onward, provide the fallback when WebGL 2 or
+browser decompression is unavailable; capture them from the page canvas after
+changing a shot.
+
+Lever and JarvisSort have no 3D export yet. Their drawing is a crease sketch of
+the CAD render with the shaded render showing through a spotlight, made by
+`python scripts/tour_stills.py` (requires Pillow). Their shots give the spot as
+`[x, y, radius]` in percent of the image, plus a zoom. To give them highlighted
+3D parts, add the glTF export to `assets/Models/`, a project to
+`scripts/tour_geometry.py`, and a canvas and shots like the other pages.
 
 ## Robot Tour and Electric Vehicle 3D previews
 

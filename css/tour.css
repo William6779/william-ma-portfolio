@@ -1,0 +1,761 @@
+.tour-page {
+  --measure: min(84vw, 1390px);
+  --bottom: clamp(104px, 17svh, 172px);
+}
+/* Composite both gradients on first paint, away from the first scroll. */
+.tour-page .masthead::before {
+  opacity: 0.01;
+}
+.tour-page .ocean::before {
+  opacity: max(0.01, var(--depth, 0));
+}
+.tour-page.submerged .masthead::before {
+  opacity: 1;
+}
+.tour-page .grain {
+  opacity: calc(0.032 + var(--haze, 0) * 0.057);
+}
+.tour-page .ocean canvas {
+  opacity: calc(var(--waves, 1) * 0.33);
+}
+.tour-page button:not(.btn, .menu-toggle, .lightbox-close) {
+  background: none;
+  color: inherit;
+  padding: 0;
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+}
+.tour-page button:is(:hover, :focus-visible):not(.btn) {
+  color: var(--color-accent);
+}
+.tour-story {
+  position: relative;
+  isolation: isolate;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  margin-bottom: -100dvh;
+  pointer-events: none;
+  z-index: 2;
+}
+.drawing {
+  position: absolute;
+  top: calc(var(--header) + 5svh);
+  bottom: calc(var(--bottom) + 6svh);
+  right: calc((100% - var(--measure)) / 2);
+  width: calc(var(--measure) * 0.56);
+  color: var(--muted);
+}
+.draft,
+.assembly,
+.drawing-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.draft {
+  --grid: rgb(192 238 255 / 7%);
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 38px 38px;
+  background-position: center;
+}
+.draft span {
+  display: flex;
+  justify-content: space-between;
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  top: -6px;
+}
+.draft span:last-child {
+  top: auto;
+  bottom: -6px;
+}
+.draft span::before,
+.draft span::after {
+  content: "";
+  width: 13px;
+  height: 13px;
+  background:
+    linear-gradient(currentColor 0 0) center/100% 1px no-repeat,
+    linear-gradient(currentColor 0 0) center/1px 100% no-repeat;
+  opacity: 0.65;
+}
+.assembly {
+  opacity: 0;
+  transition: opacity 0.55s;
+}
+.drawing.ready .assembly {
+  opacity: 1;
+}
+.drawing-fallback img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.drawing-fallback img:first-child {
+  opacity: 1;
+}
+.ready .drawing-fallback img:first-child {
+  opacity: 0;
+}
+/* Projects without a 3D export: a crease drawing with the shaded render showing
+   through a spotlight. tour.js sets the spot, zoom and overview weight. */
+.sketch {
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-r: 150%;
+  --zoom: 1;
+  --idle: 1;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  container-type: size;
+}
+.sketch[data-sketch="lever"] {
+  --ratio: 828 / 746;
+}
+.sketch[data-sketch="jarvissort"] {
+  --ratio: 1261 / 1400;
+}
+.sketch-frame {
+  position: relative;
+  width: min(100cqw, 100cqh * (var(--ratio)));
+  aspect-ratio: var(--ratio);
+  transform-origin: var(--spot-x) var(--spot-y);
+  transform: scale(var(--zoom));
+}
+.sketch img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sketch-lines {
+  opacity: calc(1 - var(--idle) * 0.25);
+}
+.sketch-solid {
+  opacity: calc(1 - var(--idle) * 0.6);
+  mask-image: radial-gradient(
+    var(--spot-r) var(--spot-r) at var(--spot-x) var(--spot-y),
+    #000 78%,
+    transparent
+  );
+}
+.drawing-bar,
+.drawing-bar nav,
+.tour-actions,
+.tour-actions button,
+.orbit-toggle:not([hidden]),
+.open-viewer,
+.viewer-tools,
+.model-info,
+.viewer-head {
+  display: flex;
+  align-items: center;
+}
+.drawing-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 8px);
+  justify-content: space-between;
+  font-size: 13px;
+}
+.drawing-bar nav,
+.orbit-toggle {
+  pointer-events: auto;
+}
+.drawing-bar nav {
+  gap: 8px;
+}
+.drawing-bar a {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  gap: 8px;
+  min-width: 32px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  font:
+    12px Consolas,
+    monospace;
+}
+.drawing-bar a::after {
+  content: "";
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.5s;
+}
+.drawing-bar a[aria-current] {
+  color: var(--color-accent);
+}
+.drawing-bar a[aria-current]::after {
+  width: 38px;
+}
+.orbit-toggle,
+.open-viewer {
+  gap: 9px;
+  min-height: 40px;
+}
+.orbit-toggle .outline {
+  width: 15px;
+  stroke-width: 2.5;
+}
+.tour-page .step {
+  padding: 0;
+}
+.step .chapter-body {
+  opacity: clamp(0, (var(--focus, 1) - 0.25)/0.75, 1);
+  padding: var(--header) 0 var(--bottom);
+  display: grid;
+  align-items: center;
+  min-height: inherit;
+  position: relative;
+}
+.tour-copy {
+  width: 41%;
+  padding: 28px 0;
+}
+.tour-copy [data-title] {
+  font-size: clamp(48px, 5.2vw, 88px);
+  margin: 20px 0 24px -0.035em;
+}
+.tour-copy h1[data-title] {
+  font-size: clamp(68px, 7.7vw, 128px);
+  white-space: nowrap;
+}
+/* Titles wider than the copy column wrap instead of running under the drawing. */
+.tour-copy h1.long-title {
+  white-space: normal;
+  line-height: 0.98;
+}
+.tour-copy p:not(.kicker),
+.process p,
+.next-step {
+  color: var(--muted);
+  font-size: clamp(15px, 1.15vw, 19px);
+  line-height: 1.65;
+  max-width: 42ch;
+}
+.tour-copy p.tour-lede {
+  color: #e6eae8;
+  font-size: clamp(17px, 1.38vw, 22px);
+  line-height: 1.55;
+  margin: 0 0 20px;
+  max-width: 37ch;
+}
+.tour-actions {
+  gap: clamp(16px, 2vw, 38px);
+  flex-wrap: wrap;
+  margin-top: 4.6svh;
+}
+.tour-actions .action {
+  gap: 16px;
+  padding: 16px 22px;
+}
+.tour-actions .outline {
+  width: 21px;
+  height: 21px;
+}
+.tour-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+.tour-page .tour-next {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+.tour-next span {
+  font-size: 20px;
+  transition: transform 0.3s;
+}
+.tour-next:hover span {
+  transform: translateY(4px);
+}
+.tour-specs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  position: absolute;
+  inset: auto 0 5.7svh;
+  border-top: 1px solid var(--color-divider);
+  padding-top: clamp(19px, 3svh, 46px);
+  margin: 0;
+}
+.tour-specs div {
+  display: flex;
+  align-items: baseline;
+  flex-direction: row-reverse;
+  justify-content: start;
+  gap: 16px;
+}
+.tour-specs div + div {
+  border-left: 1px solid var(--color-divider);
+  padding-left: 3vw;
+}
+.tour-specs dt {
+  font-size: 14px;
+  color: var(--muted);
+}
+.tour-specs dd {
+  font-size: clamp(24px, 2.15vw, 38px);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  margin: 0;
+  color: var(--paper);
+}
+.tour-specs dt,
+.tour-specs dd {
+  white-space: nowrap;
+}
+.study-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 6vw;
+}
+.process {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  counter-reset: item;
+}
+.process li {
+  counter-increment: item;
+  border-top: 1px solid var(--color-divider);
+  padding: clamp(12px, 2svh, 22px) 0 0 44px;
+  position: relative;
+}
+.process li::before {
+  position: absolute;
+  left: 0;
+  top: clamp(14px, 2.3svh, 25px);
+  content: counter(item, decimal-leading-zero);
+  font:
+    14px Consolas,
+    monospace;
+  color: var(--color-accent);
+}
+.process h3 {
+  font-size: clamp(20px, 1.6vw, 28px);
+}
+.process p {
+  margin: 6px 0 16px;
+  max-width: 56ch;
+  font-size: clamp(14px, 1.07vw, 18px);
+}
+.tour-image {
+  margin: 0;
+}
+.tour-image img,
+.tour-gallery img {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 6px;
+  background: white;
+  object-fit: contain;
+}
+.tour-image img {
+  padding: 5% 2%;
+  aspect-ratio: 1.43;
+}
+/* Photographs and dark renders: no white CAD mat, keep their own proportions. */
+.tour-image.tour-photo img {
+  padding: 0;
+  aspect-ratio: auto;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 70svh;
+  margin-inline: auto;
+  background: #0c1a33;
+}
+.tour-copy-block p:not(.tour-lede) {
+  color: var(--muted);
+  font-size: clamp(15px, 1.15vw, 19px);
+  line-height: 1.65;
+  max-width: 46ch;
+}
+.tour-copy-block .tour-lede {
+  color: #e6eae8;
+  font-size: clamp(17px, 1.38vw, 22px);
+  line-height: 1.55;
+  max-width: 40ch;
+}
+.tour-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.tour-gallery img {
+  aspect-ratio: 1/1.15;
+}
+.tour-gallery figure:last-child img {
+  object-fit: cover;
+}
+.tour-gallery-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.tour-gallery-3 figure:not(:first-child) img {
+  object-fit: cover;
+}
+.tour-image figcaption,
+.tour-gallery figcaption {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.next-step {
+  margin: 3svh 0 0;
+  max-width: none;
+  border-top: 1px solid var(--color-divider);
+  padding-top: 22px;
+}
+.next-step strong {
+  margin-right: 16px;
+  color: var(--color-accent);
+}
+.viewer-head {
+  justify-content: space-between;
+  margin-bottom: 3svh;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.viewer-head h2 {
+  margin: 0;
+}
+.model-window {
+  position: static;
+  background: none;
+  color: var(--paper);
+  border: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  overflow: visible;
+}
+.model-shell {
+  background: radial-gradient(ellipse at 50% 38%, #e9efed, #a7bccb);
+  border-radius: 10px;
+  color: #182943;
+  position: relative;
+}
+.model-shell model-viewer {
+  display: block;
+  width: 100%;
+  height: clamp(255px, 40svh, 680px);
+  --poster-color: transparent;
+}
+.viewer-tools,
+.model-info {
+  padding: 10px 20px;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.viewer-tools span {
+  margin-right: auto;
+  font-weight: 600;
+}
+.viewer-tools button {
+  min-height: 32px;
+}
+.tour-page .viewer-tools button:hover {
+  color: #31587c;
+}
+.model-info {
+  justify-content: space-between;
+  font-size: 13px;
+}
+.model-info [role="status"] {
+  font-size: 12px;
+}
+.model-info .btn[hidden],
+.model-window:not(:modal) .close-viewer {
+  display: none;
+}
+.model-window:modal {
+  position: fixed;
+  margin: auto;
+  width: min(92vw, 1440px);
+  max-height: 92dvh;
+  overflow: auto;
+  border-radius: 10px;
+}
+.model-window:modal model-viewer {
+  height: min(74dvh, calc(92dvh - 150px));
+}
+.model-window::backdrop {
+  background: #040e23cc;
+}
+.tour-page:has(.model-window:modal) {
+  overflow: hidden;
+}
+#model .portfolio-footer {
+  margin-top: 3svh;
+  justify-content: space-between;
+}
+#model {
+  padding-bottom: 4svh;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Drive the parallax from a scroll timeline so it runs in step with the
+     compositor's scroll. A transform set from a scroll listener lands a frame
+     late and makes the copy jitter against the page. The ranges match the
+     JS --offset: top / height while entering, (bottom - height) / height on exit. */
+  @supports (animation-timeline: view()) {
+    .step {
+      view-timeline: --chapter block;
+    }
+    .step .chapter-body {
+      animation: chapter-drift linear both;
+      animation-timeline: --chapter;
+    }
+    @keyframes chapter-drift {
+      entry 0% {
+        transform: translateY(-90dvh);
+      }
+      entry 100%,
+      exit 0% {
+        transform: none;
+      }
+      exit 100% {
+        transform: translateY(90dvh);
+      }
+    }
+  }
+  .model-window:modal {
+    animation: arrive 0.32s ease-out;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.985);
+    }
+  }
+}
+@media (max-width: 1100px) {
+  .tour-page {
+    --measure: 88vw;
+  }
+  .tour-specs div {
+    gap: 8px;
+  }
+  .tour-specs dt {
+    font-size: 12px;
+  }
+  .tour-actions {
+    font-size: 14px;
+    gap: 12px;
+  }
+  .tour-actions .action {
+    padding: 15px 18px;
+    gap: 10px;
+  }
+  .tour-copy h1[data-title] {
+    font-size: 8vw;
+  }
+}
+@media (max-width: 850px) {
+  .tour-specs div {
+    flex-direction: column-reverse;
+  }
+  .tour-copy p.tour-lede {
+    font-size: 16px;
+  }
+  .tour-copy [data-title] {
+    font-size: 42px;
+  }
+  .study-layout {
+    gap: 26px;
+  }
+}
+@media (max-width: 700px) {
+  .tour-page {
+    --drawing: clamp(180px, 35svh, 345px);
+  }
+  .step {
+    clip-path: inset(
+      max(0px, calc(var(--header) + var(--drawing) + 58px - var(--chapter-top, 0px))) 0 0
+    );
+  }
+  .stage {
+    height: calc(var(--header) + var(--drawing) + 68px);
+    margin-bottom: calc(-1 * (var(--header) + var(--drawing) + 68px));
+  }
+  .drawing {
+    width: var(--measure);
+    height: var(--drawing);
+    inset: calc(var(--header) + 18px) 6% auto;
+  }
+  .drawing-bar {
+    top: 100%;
+    font-size: 12px;
+  }
+  .drawing-bar nav {
+    gap: 3px;
+  }
+  .drawing-bar a {
+    min-width: 26px;
+    gap: 4px;
+  }
+  .drawing-bar a[aria-current]::after {
+    width: 18px;
+  }
+  .step .chapter-body {
+    padding: calc(var(--header) + var(--drawing) + 72px) 0 36px;
+    align-content: center;
+  }
+  .tour-copy {
+    width: 100%;
+    padding: 0;
+  }
+  .tour-copy h1[data-title] {
+    font-size: clamp(48px, 13.5vw, 70px);
+  }
+  .tour-copy [data-title] {
+    font-size: clamp(36px, 9.5vw, 56px);
+    margin: 12px 0;
+  }
+  .tour-copy p:not(.kicker) {
+    font-size: 14px;
+    max-width: 50ch;
+    margin-bottom: 12px;
+  }
+  .tour-copy p.tour-lede {
+    font-size: 16px;
+  }
+  .tour-next {
+    margin-top: 0;
+  }
+  .tour-actions {
+    margin-top: 22px;
+    gap: 16px;
+  }
+  .tour-actions .action {
+    padding: 14px 15px;
+  }
+  .tour-specs {
+    position: static;
+    margin-top: 24px;
+    padding-top: 18px;
+  }
+  .tour-specs dd {
+    font-size: 20px;
+  }
+  .tour-specs dt {
+    font-size: 11px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .study-layout {
+    grid-template-columns: 1fr;
+  }
+  .tour-gallery-3 {
+    grid-template-columns: 1fr;
+  }
+  .tour-image img {
+    aspect-ratio: 2.15;
+    padding: 3%;
+  }
+  .tour-gallery img {
+    aspect-ratio: 1.1;
+  }
+  .next-step strong {
+    display: block;
+    margin-bottom: 6px;
+  }
+  .viewer-head {
+    gap: 6px;
+  }
+  .model-info {
+    gap: 4px;
+  }
+  .model-info > span:first-child {
+    display: none;
+  }
+  .viewer-tools,
+  .model-info {
+    padding: 10px 14px;
+  }
+  .viewer-tools {
+    font-size: 14px;
+  }
+}
+@media (max-width: 700px) and (max-height: 715px) {
+  .tour-page {
+    --drawing: clamp(130px, 27svh, 195px);
+  }
+  .step .chapter-body {
+    padding-bottom: 18px;
+  }
+  .tour-copy p.tour-lede {
+    font-size: 14px;
+  }
+  .tour-actions {
+    margin-top: 12px;
+  }
+  .tour-specs {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+}
+@media (max-width: 370px) {
+  .tour-actions {
+    font-size: 13px;
+    gap: 10px;
+  }
+  .tour-actions .action {
+    padding: 12px;
+    gap: 6px;
+  }
+  .tour-actions .outline {
+    width: 16px;
+  }
+  .tour-specs div + div {
+    padding-left: 6px;
+  }
+}
+@media (max-height: 650px) and (min-width: 701px) {
+  .tour-page {
+    --header: 64px;
+    --bottom: 90px;
+  }
+  .tour-copy {
+    padding: 15px 0;
+  }
+  .tour-specs {
+    bottom: 3svh;
+    padding-top: 14px;
+  }
+  .tour-copy p:not(.kicker) {
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+  .tour-copy [data-title] {
+    margin: 12px 0;
+  }
+  .tour-next {
+    margin-top: 2px;
+  }
+}
+.enhanced .step:not(.active) .chapter-body {
+  pointer-events: none;
+}

@@ -1,223 +1,285 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="portfolio tour-page">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Electric Vehicle — William</title>
+    <title>Electric Vehicle — William Ma</title>
     <meta
       name="description"
       content="A solo Science Olympiad electric vehicle project with a narrow three-point chassis, four-bar steering linkage, and Arduino Uno R3 control."
     />
     <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../css/tour.css" />
     <script src="../js/robot-viewer-config.js"></script>
   </head>
   <body>
-    <div class="wrap">
-      <header class="site">
-        <a href="../index.html" class="brand">William</a>
-        <a href="../index.html#work" class="btn btn-secondary">Back to work</a>
-      </header>
-      <main class="project-case ev-case">
-        <section class="case-hero detail-top" aria-labelledby="ev-title">
-          <a class="detail-back" href="../index.html#work">← Project timeline</a>
-          <div class="case-hero-heading">
-            <div>
-              <p class="hero-eyebrow">Science Olympiad / Electric Vehicle</p>
-              <h1 id="ev-title">Electric vehicle</h1>
+    <div class="ocean" aria-hidden="true"><canvas></canvas></div>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="masthead">
+      <a href="../index.html" class="monogram" aria-label="William Ma home">
+        <svg viewBox="0 0 68 36" aria-hidden="true">
+          <path d="M2 3l12 30L26 3l12 30L50 3M18 33 30 3l12 30L54 3l12 30" />
+        </svg>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        <span></span><span></span>
+      </button>
+      <nav aria-label="Project" id="main-nav">
+        <a href="#overview">Overview</a>
+        <a href="#drive">Systems</a>
+        <a href="#electrical">Electronics</a>
+        <a href="#build">Build</a>
+        <a href="#testing">Testing</a>
+        <a href="#model">3D model</a>
+      </nav>
+      <a class="resume-link" href="../index.html#work"
+        ><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 12H3m8-8-8 8 8 8" /></svg
+        >All projects</a
+      >
+    </header>
+    <main>
+      <div class="tour-story">
+        <div class="stage">
+          <div class="drawing">
+            <div class="draft" aria-hidden="true"><span></span><span></span></div>
+            <div class="drawing-fallback" aria-hidden="true">
+              <img src="../assets/previews/ev-0.webp" alt="" />
+              <img src="../assets/previews/ev-1.webp" alt="" />
+              <img src="../assets/previews/ev-2.webp" alt="" />
+              <img src="../assets/previews/ev-3.webp" alt="" />
+              <img src="../assets/previews/ev-4.webp" alt="" />
             </div>
-            <div class="ev-overview-copy">
-              <p>
-                I designed and built this Science Olympiad electric vehicle as a solo project. The
-                competition required the vehicle to meet both a target distance and a target time.
+            <canvas
+              class="assembly"
+              role="img"
+              aria-label="Rotating CAD view of the electric vehicle"
+            ></canvas>
+            <div class="drawing-bar">
+              <nav aria-label="Assembly views">
+                <a href="#overview" aria-label="Complete vehicle">01</a>
+                <a href="#drive" aria-label="Rear drive">02</a>
+                <a href="#steering" aria-label="Steering linkage">03</a>
+                <a href="#odometry" aria-label="Odometry pod">04</a>
+                <a href="#controller" aria-label="Controller">05</a>
+              </nav>
+              <button type="button" class="orbit-toggle" hidden>
+                <svg class="outline" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5v14M16 5v14" /></svg
+                ><span>Pause rotation</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <section id="overview" class="chapter step" aria-labelledby="title">
+          <div class="chapter-body">
+            <div class="tour-copy">
+              <p class="kicker">Science Olympiad</p>
+              <h1 id="title" class="long-title" data-title><span>Electric</span> <span>Vehicle</span></h1>
+              <p class="tour-lede">
+                I designed and built this vehicle as a solo project. The competition required it to
+                meet both a target distance and a target time.
               </p>
               <p>
-                My work covered the mechanical design, electrical architecture, and control system.
-                The vehicle uses a narrow three-point chassis, a servo-driven front steering
-                linkage, and encoder feedback for distance measurement.
+                My work covered the mechanical design, electrical architecture and control system.
               </p>
+              <div class="tour-actions">
+                <a class="action" href="#drive"
+                  >Explore systems
+                  <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3v18m-7-7 7 7 7-7" /></svg
+                ></a>
+                <button type="button" class="open-viewer" aria-haspopup="dialog">
+                  <svg class="outline" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10" /></svg
+                  >View 3D model
+                </button>
+              </div>
+            </div>
+            <dl class="tour-specs">
+              <div>
+                <dt>Distance error</dt>
+                <dd>&lt; 2%</dd>
+              </div>
+              <div>
+                <dt>Time error</dt>
+                <dd>&lt; 0.1%</dd>
+              </div>
+              <div>
+                <dt>Power</dt>
+                <dd>8 × AA</dd>
+              </div>
+              <div>
+                <dt>Controller</dt>
+                <dd>Uno R3</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <section id="drive" class="chapter step" aria-labelledby="drive-heading">
+          <div class="chapter-body">
+            <div class="tour-copy">
+              <p class="kicker">01 / Chassis</p>
+              <h2 id="drive-heading" data-title><span>Three-point layout</span></h2>
+              <p class="tour-lede">
+                The vehicle needed to be roughly 100–130 mm wide and turn efficiently. Two rear
+                wheels and one front wheel keep the chassis narrow.
+              </p>
+              <p>
+                A brushed DC motor drives the rear axle through a gear train, controlled by a
+                BTS7960 motor driver. A single front wheel also minimizes scrub during steering.
+              </p>
+              <a class="tour-next" href="#steering">Steering <span aria-hidden="true">↓</span></a>
             </div>
           </div>
         </section>
 
-        <section class="case-section" aria-labelledby="ev-model-title">
-          <div class="case-section-heading">
-            <p class="case-eyebrow">Interactive CAD</p>
-            <h2 id="ev-model-title">Vehicle assembly</h2>
-            <p>Drag to rotate the model. Scroll or pinch to zoom.</p>
-          </div>
-          <figure class="case-model">
-            <model-viewer
-              id="ev-model"
-              class="case-model-viewer"
-              src="../assets/Models/EV_3D_Model.web.glb"
-              poster="../assets/ModelPreviews/EVModelPreview.png"
-              alt="Interactive 3D CAD model of the Science Olympiad electric vehicle"
-              camera-orbit="45deg 65deg 105%"
-              field-of-view="30deg"
-              camera-controls
-              interaction-prompt="none"
-              disable-tap
-              shadow-intensity="0"
-              exposure="0.65"
-              touch-action="pan-y"
-              tabindex="0"
-              loading="eager"
-            ></model-viewer>
-            <figcaption>
-              <span>Electric Vehicle / CAD assembly</span><span>Drag to rotate</span>
-            </figcaption>
-          </figure>
-          <div class="case-model-actions">
-            <button class="btn btn-primary" id="load-ev-model" type="button" hidden>
-              Try loading again
-            </button>
-            <p class="case-model-note">Optimized 3D preview / about 1.9 MB.</p>
-          </div>
-          <p class="case-model-status" id="ev-model-status" role="status" aria-live="polite">
-            Loading the interactive model...
-          </p>
-        </section>
-
-        <section class="case-section case-project-overview" aria-labelledby="ev-overview-title">
-          <div class="case-section-heading">
-            <p class="case-eyebrow">Design overview</p>
-            <h2 id="ev-overview-title">Vehicle layout</h2>
-            <p>
-              A brushed DC motor provides propulsion. A servo turns the single front wheel through
-              a four-bar linkage, and a separate tracking wheel measures ground travel.
-            </p>
-          </div>
-          <figure class="case-hero-image">
-            <img
-              src="../assets/Engineering/EVCADFull.png"
-              alt="CAD render of the Science Olympiad electric vehicle"
-            />
-            <figcaption>
-              <span>Science Olympiad / Electric Vehicle</span><span>Full vehicle CAD</span>
-            </figcaption>
-          </figure>
-          <div class="case-specs" aria-label="Vehicle features">
-            <div><strong>Drive</strong><span>Brushed DC motor / BTS7960</span></div>
-            <div><strong>Power</strong><span>8 AA batteries</span></div>
-            <div><strong>Steering</strong><span>Servo / four-bar linkage</span></div>
-            <div><strong>Controller</strong><span>Arduino Uno R3</span></div>
+        <section id="steering" class="chapter step" data-nav="drive" aria-labelledby="steering-heading">
+          <div class="chapter-body">
+            <div class="tour-copy">
+              <p class="kicker">02 / Steering</p>
+              <h2 id="steering-heading" data-title><span>Four-bar linkage</span></h2>
+              <p class="tour-lede">
+                A servo turns the front wheel through a four-bar linkage, so the servo can sit
+                closer to the main body.
+              </p>
+              <p>
+                That shortened the wiring and kept the servo’s weight near the center of the
+                vehicle.
+              </p>
+              <a class="tour-next" href="#odometry">Odometry <span aria-hidden="true">↓</span></a>
+            </div>
           </div>
         </section>
 
-        <section class="case-section" aria-labelledby="ev-mechanical-title">
-          <div class="case-section-heading">
-            <p class="case-eyebrow">01</p>
-            <h2 id="ev-mechanical-title">Mechanical design decisions</h2>
-            <p>
-              I needed a vehicle roughly 100–130 mm wide that could turn efficiently. This drove
-              the three-point chassis layout and front steering arrangement.
-            </p>
-          </div>
-          <div class="ev-detail-list">
-            <article>
-              <h3>Three-point chassis</h3>
-              <p>
-                I chose two rear wheels and one front wheel to keep the chassis narrow. Using a
-                single front wheel also minimized wheel scrub during steering.
+        <section id="odometry" class="chapter step" data-nav="drive" aria-labelledby="odometry-heading">
+          <div class="chapter-body">
+            <div class="tour-copy">
+              <p class="kicker">03 / Sensing</p>
+              <h2 id="odometry-heading" data-title><span>Odometry pod</span></h2>
+              <p class="tour-lede">
+                A spring-loaded tracking wheel stays against the floor over small surface changes
+                and measures travel independently of the drivetrain.
               </p>
-            </article>
-            <article>
-              <h3>Four-bar steering linkage</h3>
               <p>
-                The linkage let me mount the steering servo closer to the main body. This shortened
-                the wiring and kept the servo's weight closer to the center of the vehicle.
+                An AS5047P magnetic encoder reads the tracking wheel’s rotation, separate from the
+                drive motor’s own encoder.
               </p>
-            </article>
-            <article>
-              <h3>Spring-loaded pod</h3>
-              <p>
-                I used a spring-loaded mount to keep the tracking wheel against the floor over small
-                surface changes. The wheel measures travel independently of the drivetrain.
-              </p>
-            </article>
-          </div>
-          <figure class="ev-cad-figure">
-            <img
-              src="../assets/Engineering/EVOdometryPod.png"
-              alt="CAD render of the spring-loaded odometry pod and tracking wheel"
-              loading="lazy"
-            />
-            <figcaption>Spring-loaded odometry pod / CAD</figcaption>
-          </figure>
-        </section>
-
-        <section class="case-section" aria-labelledby="ev-control-title">
-          <div class="case-section-heading">
-            <p class="case-eyebrow">02</p>
-            <h2 id="ev-control-title">Electrical and control integration</h2>
-            <p>
-              I designed the electrical system around eight AA batteries, a BTS7960 motor driver,
-              and an Arduino Uno R3. The Arduino read both the drive motor encoder and an AS5047P
-              magnetic encoder.
-            </p>
-          </div>
-          <div class="ev-detail-list">
-            <article>
-              <h3>Drive power</h3>
-              <p>
-                Eight AA batteries supplied power to the brushed DC motor through the BTS7960
-                motor driver. The Arduino controlled the motor through the driver.
-              </p>
-            </article>
-            <article>
-              <h3>Encoder feedback</h3>
-              <p>
-                The motor encoder measured drive motor rotation. The AS5047P magnetic encoder
-                measured tracking-wheel rotation, providing a separate measurement of vehicle
-                travel.
-              </p>
-            </article>
-            <article>
-              <h3>Distance and time targets</h3>
-              <p>
-                Both stopping distance and elapsed time affected the competition result. I used
-                encoder feedback in the control system to track vehicle motion against the target
-                distance.
-              </p>
-            </article>
+              <a class="tour-next" href="#controller">Controller <span aria-hidden="true">↓</span></a>
+            </div>
           </div>
         </section>
 
-        <section class="case-section" aria-labelledby="ev-troubleshooting-title">
-          <div class="case-section-heading">
-            <p class="case-eyebrow">03</p>
-            <h2 id="ev-troubleshooting-title">Steering linkage troubleshooting</h2>
-            <p>
-              The first linkage had two problems: unpredictable steering near its travel limit and
-              stiffness from small misalignments. I corrected the geometry and changed a joint.
-            </p>
-          </div>
-          <div class="ev-detail-list">
-            <article>
-              <h3>Unpredictable wheel rotation</h3>
-              <p>
-                The linkage initially operated at the limit of its controllable range, making the
-                front wheel's rotation difficult to predict. I increased the offset at the linkage
-                connections to move it away from that limit.
+        <section
+          id="controller"
+          class="chapter step"
+          data-nav="drive"
+          aria-labelledby="controller-heading"
+        >
+          <div class="chapter-body">
+            <div class="tour-copy">
+              <p class="kicker">04 / Electronics</p>
+              <h2 id="controller-heading" data-title><span>Arduino control</span></h2>
+              <p class="tour-lede">
+                An Arduino Uno R3 reads both encoders and drives the motor through the BTS7960.
               </p>
-            </article>
-            <article>
-              <h3>Linkage stiffness</h3>
               <p>
-                The linkage was also too stiff. I added a small ball joint that allowed slight
-                misalignment of the bar and let the linkage move freely.
+                Eight AA batteries power the system. The controller tracks the vehicle’s motion
+                against the target distance using encoder feedback.
               </p>
-            </article>
+              <a class="tour-next" href="#electrical"
+                >Electrical design <span aria-hidden="true">↓</span></a
+              >
+            </div>
           </div>
         </section>
+      </div>
 
-        <section class="case-section case-gallery" aria-labelledby="ev-build-title">
-          <div class="case-section-heading">
-            <p class="case-eyebrow">04</p>
-            <h2 id="ev-build-title">Physical build</h2>
+      <section id="electrical" class="chapter" aria-labelledby="electrical-heading">
+        <div class="chapter-body">
+          <p class="kicker">Electrical and control integration</p>
+          <h2 id="electrical-heading" data-title><span>Feedback for distance</span></h2>
+          <div class="study-layout">
+            <figure class="tour-image">
+              <img
+                src="../assets/Engineering/EVOdometryPod.png"
+                alt="CAD render of the spring-loaded odometry pod and tracking wheel"
+                loading="lazy"
+              />
+              <figcaption>Spring-loaded odometry pod / CAD</figcaption>
+            </figure>
+            <ol class="process">
+              <li>
+                <h3>Drive power</h3>
+                <p>
+                  Eight AA batteries supplied the brushed DC motor through the BTS7960 driver. The
+                  Arduino controlled the motor through the driver.
+                </p>
+              </li>
+              <li>
+                <h3>Encoder feedback</h3>
+                <p>
+                  The motor encoder measured drive motor rotation. The AS5047P measured
+                  tracking-wheel rotation, a separate measurement of vehicle travel.
+                </p>
+              </li>
+              <li>
+                <h3>Distance and time targets</h3>
+                <p>
+                  Both stopping distance and elapsed time affected the result. Encoder feedback let
+                  the controller track motion against the target distance.
+                </p>
+              </li>
+            </ol>
           </div>
-          <div class="detail-gallery ev-build-photo">
-            <figure>
+        </div>
+      </section>
+
+      <section id="steering-fix" class="chapter" data-nav="electrical" aria-labelledby="fix-heading">
+        <div class="chapter-body">
+          <p class="kicker">Troubleshooting</p>
+          <h2 id="fix-heading" data-title><span>Fixing the linkage</span></h2>
+          <div class="study-layout">
+            <div class="tour-copy-block">
+              <p class="tour-lede">
+                The first linkage steered unpredictably near its travel limit and bound up from
+                small misalignments. I corrected the geometry and changed a joint.
+              </p>
+            </div>
+            <ol class="process">
+              <li>
+                <h3>Unpredictable wheel rotation</h3>
+                <p>
+                  The linkage initially operated at the limit of its controllable range. I increased
+                  the offset at the linkage connections to move it away from that limit.
+                </p>
+              </li>
+              <li>
+                <h3>Linkage stiffness</h3>
+                <p>
+                  I added a small ball joint that allowed slight misalignment of the bar and let the
+                  linkage move freely.
+                </p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="build" class="chapter" aria-labelledby="build-heading">
+        <div class="chapter-body">
+          <p class="kicker">Physical build</p>
+          <h2 id="build-heading" data-title><span>On the track</span></h2>
+          <div class="study-layout">
+            <figure class="tour-image tour-photo">
               <img
                 src="../assets/Engineering/EVandRobotTourImage.jpg"
                 alt="Science Olympiad electric vehicle and Robot Tour builds"
@@ -225,60 +287,109 @@
               />
               <figcaption>Electric Vehicle and Robot Tour builds</figcaption>
             </figure>
+            <div class="project-video">
+              <iframe
+                src="https://drive.google.com/file/d/1rCsXXqNx6bPjojBzbVnp78RNSXPHgU3l/preview"
+                title="Science Olympiad electric vehicle demonstration"
+                allow="autoplay; fullscreen"
+                loading="lazy"
+              ></iframe>
+            </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section class="case-section" aria-labelledby="ev-video-title">
-          <div class="case-section-heading">
-            <p class="case-eyebrow">05</p>
-            <h2 id="ev-video-title">Vehicle demonstration</h2>
+      <section id="testing" class="chapter" aria-labelledby="testing-heading">
+        <div class="chapter-body">
+          <p class="kicker">Testing results</p>
+          <h2 id="testing-heading" data-title><span>Distance and time</span></h2>
+          <div class="study-layout">
+            <ol class="process">
+              <li>
+                <h3>Distance error: within 2%</h3>
+                <p>
+                  The AS5047P provided accurate tracking-wheel measurements for the stopping
+                  control. The measured distance error was within 2% of the target.
+                </p>
+              </li>
+              <li>
+                <h3>Time error: less than 0.1%</h3>
+                <p>
+                  The measured elapsed-time error was less than 0.1% of the target time, a separate
+                  requirement alongside stopping distance.
+                </p>
+              </li>
+            </ol>
+            <figure class="tour-image">
+              <img
+                src="../assets/Engineering/EVCADFull.png"
+                alt="CAD render of the Science Olympiad electric vehicle"
+                loading="lazy"
+              />
+              <figcaption>Full vehicle CAD</figcaption>
+            </figure>
           </div>
-          <div class="project-video">
-            <iframe
-              src="https://drive.google.com/file/d/1rCsXXqNx6bPjojBzbVnp78RNSXPHgU3l/preview"
-              title="Science Olympiad electric vehicle demonstration"
-              allow="autoplay; fullscreen"
-              loading="lazy"
-            ></iframe>
-          </div>
-        </section>
+        </div>
+      </section>
 
-        <section class="case-section" aria-labelledby="ev-results-title">
-          <div class="case-section-heading">
-            <p class="case-eyebrow">06</p>
-            <h2 id="ev-results-title">Testing results</h2>
-            <p>
-              I tested the vehicle against both competition targets: stopping distance and elapsed
-              time.
-            </p>
+      <section id="model" class="chapter" aria-labelledby="ev-model-title">
+        <div class="chapter-body">
+          <div class="viewer-head">
+            <div>
+              <p class="kicker">Interactive CAD</p>
+              <h2 id="ev-model-title" data-title><span>Vehicle assembly</span></h2>
+            </div>
+            <button type="button" class="open-viewer" aria-haspopup="dialog">
+              <svg class="outline" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></svg
+              >Expand model
+            </button>
           </div>
-          <div class="ev-detail-list">
-            <article>
-              <h3>Distance error: within 2%</h3>
-              <p>
-                The AS5047P provided accurate tracking-wheel measurements for the stopping control.
-                The measured distance error was within 2% of the target distance.
-              </p>
-            </article>
-            <article>
-              <h3>Time error: less than 0.1%</h3>
-              <p>
-                The measured elapsed-time error was less than 0.1% of the target time. Timing was
-                a separate competition requirement alongside stopping distance.
-              </p>
-            </article>
+          <div class="viewer-slot">
+            <dialog open class="model-window" aria-label="Electric vehicle interactive assembly">
+              <div class="model-shell">
+                <div class="viewer-tools">
+                  <span>Electric Vehicle</span>
+                  <button type="button" class="reset-view">Reset view</button>
+                  <button type="button" class="close-viewer" aria-label="Close model" autofocus>
+                    <svg class="outline" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 5l14 14M5 19 19 5" />
+                    </svg>
+                  </button>
+                </div>
+                <model-viewer
+                  id="ev-model"
+                  src="../assets/Models/EV_3D_Model.web.glb"
+                  poster="../assets/ModelPreviews/EVModelPreview.png"
+                  alt="Interactive 3D CAD model of the Science Olympiad electric vehicle"
+                  camera-orbit="45deg 65deg 105%"
+                  field-of-view="30deg"
+                  camera-controls
+                  interaction-prompt="none"
+                  disable-tap
+                  shadow-intensity="0"
+                  exposure="0.65"
+                  touch-action="pan-y"
+                  tabindex="0"
+                  loading="eager"
+                ></model-viewer>
+                <div class="model-info">
+                  <span>Electric Vehicle / 1.9 MB</span>
+                  <button class="btn btn-primary" id="load-ev-model" type="button" hidden>
+                    Retry
+                  </button>
+                  <span id="ev-model-status" role="status" aria-live="polite">Loading model…</span>
+                </div>
+              </div>
+            </dialog>
           </div>
-        </section>
-      </main>
-      <footer class="detail-footer">
-        <a href="../index.html#work">← Back to project timeline</a>
-      </footer>
-    </div>
-    <script
-      type="module"
-      src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"
-    ></script>
+          <footer class="portfolio-footer">
+            <a href="../index.html#work">← Project timeline</a><a href="#overview">Back to top ↑</a>
+          </footer>
+        </div>
+      </section>
+    </main>
     <script type="module" src="../script.js"></script>
-    <script type="module" src="../js/ev-model.js"></script>
+    <script type="module" src="../js/tours/ev.js"></script>
   </body>
 </html>
