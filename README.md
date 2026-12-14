@@ -46,6 +46,11 @@ point uses native browser modules.
 | Robot viewer setup and loading                         | `js/robot-viewer-config.js`, `js/robot-model.js`        |
 
 `styles.css` imports the stylesheets in cascade order. The site uses system fonts.
+
+Browsers can keep serving an old stylesheet that `styles.css` imports, because
+simple static servers send no caching headers. After changing the homepage's
+styles, raise the `?v=` date on `styles.css` in `index.html` and on the
+`css/home.css` import, so browsers fetch both again.
 Responsive rules live with their component or page styles. Keep new styles in the
 appropriate file and use named classes instead of inline styles.
 
