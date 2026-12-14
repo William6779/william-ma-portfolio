@@ -59,7 +59,7 @@
 }
 .grain {
   z-index: 5;
-  opacity: calc(0.034 + var(--haze, 0) * 0.13);
+  opacity: calc(0.034 + var(--haze, 0) * 0.1);
   will-change: opacity;
 }
 .masthead {
@@ -612,6 +612,12 @@ a:hover .arrow,
 }
 .project img.project-photo {
   object-fit: cover;
+}
+/* A tall photograph shown whole rather than cropped to the panel. */
+.project img.project-photo.whole {
+  object-fit: contain;
+  object-position: left center;
+  background: none;
 }
 .timeline:not(:has(.project:is(:hover, :focus-visible))) .project:first-child figure,
 .timeline .project:focus-visible figure,

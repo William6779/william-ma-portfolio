@@ -32,6 +32,9 @@ point uses native browser modules.
 | Site header, navigation, and page wrapper               | `css/layout.css`                                        |
 | Home page layout                                        | `css/home.css`                                          |
 | Section focus, navigation, wireframes, and grain         | `js/home.js`, `js/ocean.js`                              |
+| Artwork and photography layout, motion, and viewer      | `css/gallery.css`, `js/gallery.js`, `js/atmosphere.js`  |
+| Compact masthead menu (all pages)                       | `js/menu.js`                                            |
+| Typed section titles (all pages)                        | `js/titles.js`, `css/titles.css`                        |
 | Shared project layouts and image galleries              | `css/projects.css`                                      |
 | Project page layout, guided drawing and chapters        | `css/tour.css`                                          |
 | Swerve power and results diagrams                       | `css/swerve.css`                                        |
@@ -79,6 +82,19 @@ a project or gallery thumbnail, export a new preview with the same aspect ratio
 and a longest edge of 960 px for projects or 640 px for galleries. The gallery
 image's `data-src` points to the full original for the lightbox.
 
+### Typed section titles
+
+Every `[data-title]` heading, plus the photography roll headings, is typed out
+letter by letter at an uneven pace, behind a caret that blinks out at the end.
+Each title plays once, when the visitor reaches it: it must be in the upper part
+of the window (on the home and project pages, in the active chapter) while the
+page is at rest, or, on the artwork and photography pages, scrolling at reading
+speed. Sections passed on the way to a link's destination, or before the
+browser reaches `#section` in a page address, keep their titles until the
+visitor comes back to them.
+`js/titles.js` wraps each character in a span; screen readers get one plain copy
+of the title. Reduced motion shows titles at once.
+
 ### Portrait previews and skill panels
 
 Open `html/portrait-options.html` to compare three alternate frames. Each link
@@ -91,10 +107,45 @@ Each skill in `index.html` has a button linked to a native dialog through
 `aria-controls`. Edit its definition list to update the tools and techniques.
 The related project link sits below that list.
 
+## Artwork and photography pages
+
+`html/art.html` and `html/photo.html` share the home page's masthead, water and
+grain, but have their own motion. The root's `data-gallery` (`art` or `photo`)
+selects it:
+
+- Artwork: drifting pigment blooms (`initPigment` in `js/atmosphere.js`). Each
+  piece washes in behind a dry-brush edge (`assets/textures/wash.svg`), and its
+  title gains a pen underline. Pieces tilt slightly toward the pointer as light
+  moves across them. In the opening, pencil construction lines draw before the
+  featured painting washes over them.
+- Photography: drifting bokeh that racks focus and blurs during fast scrolling
+  (`initLight`). Each photograph develops from washed out to full contrast and
+  shifts slightly inside its frame as the page scrolls. Autofocus brackets close
+  in on hover. In the opening, a viewfinder hunts for focus, locks, and fires.
+
+Both pages open a piece in a full-screen viewer (the loupe in `js/gallery.js`)
+with previous and next buttons, arrow keys and swipes. It morphs out of the piece
+with a view transition where the browser supports one. Reduced motion shows
+everything at once, with no transitions. Without JavaScript, each piece links to
+its original file.
+
+To add a piece, copy a `figure.piece` and give the next number. Point the link at
+the original in `assets/Artwork/` or `assets/Photography/` and the image at its
+preview. Set the image's `width` and `height` to the preview's size: photograph
+rows are sized from them, so no frame is cropped. Artwork alternates large and
+small pieces in a repeating pattern of four. On the photography page, update the
+roll's frame count and the totals in the opening.
+
+Run `python scripts/gallery_previews.py` (requires Pillow) to export
+`assets/previews/gallery/`: WebP copies with a longest edge of 1280 px. It prints
+each size for the markup.
+
 ## Resume preview
 
-The resume page fits a full-page PNG preview into the available viewport, without an
-embedded PDF scrollbar. Open PDF and Download PDF link to the original document;
+The homepage Résumé widget opens `assets/William_Ma_Resume.pdf` directly in the
+browser's standard PDF viewer. The separate resume page fits a full-page PNG preview
+into the available viewport, without an embedded PDF scrollbar. Open PDF and
+Download PDF link to the original document;
 Read text version switches to selectable, reflowing HTML for mobile and assistive
 technology. This optional reading view uses normal page scrolling.
 

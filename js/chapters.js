@@ -1,5 +1,6 @@
 import { initSectionSnap } from "./scroll-reveal.js";
 import { initGrain, initOcean } from "./ocean.js";
+import { initMenu } from "./menu.js";
 
 export function initChapters(onScroll = () => {}) {
   const root = document.documentElement;
@@ -8,26 +9,7 @@ export function initChapters(onScroll = () => {}) {
   const ocean = document.querySelector(".ocean");
   const grain = document.querySelector(".grain");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const menu = document.querySelector("#main-nav");
-  const toggle = document.querySelector(".menu-toggle");
-
-  function setMenu(open) {
-    menu.classList.toggle("open", open);
-    toggle.setAttribute("aria-expanded", String(open));
-  }
-  toggle.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
-  document.addEventListener("focusin", (event) => {
-    if (!menu.contains(event.target) && event.target !== toggle) setMenu(false);
-  });
-  document.addEventListener("click", (event) => {
-    if (!toggle.contains(event.target)) setMenu(false);
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && menu.classList.contains("open")) {
-      setMenu(false);
-      toggle.focus();
-    }
-  });
+  initMenu();
 
   const clamp = (n) => Math.max(0, Math.min(1, n));
   let current;

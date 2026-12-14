@@ -1,107 +1,267 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="portfolio gallery-page" data-gallery="art">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Artwork — William Ma</title>
-    <meta name="description" content="Artwork portfolio by William Ma." />
+    <meta
+      name="description"
+      content="Paintings and drawings by William Ma: landscapes, wildlife, and imagined scenes."
+    />
     <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../css/gallery.css" />
   </head>
   <body>
-    <div class="wrap">
-      <header class="site">
-        <a href="../index.html" class="brand">William Ma</a>
-        <nav class="site">
-          <a href="../index.html#skills" class="nav-link">Skills</a>
-          <a href="../index.html#work" class="nav-link">Projects</a>
-          <a href="art.html" class="nav-link">Art</a>
-          <a href="photo.html" class="nav-link">Photography</a>
-          <a class="btn btn-primary" href="resume.html" target="_blank" rel="noopener">Résumé</a>
-        </nav>
-      </header>
+    <div class="ocean" aria-hidden="true"><canvas></canvas></div>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="masthead">
+      <a href="../index.html" class="monogram" aria-label="William Ma home">
+        <svg viewBox="0 0 68 36" aria-hidden="true">
+          <path d="M2 3l12 30L26 3l12 30L50 3M18 33 30 3l12 30L54 3l12 30" />
+        </svg>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        <span></span><span></span>
+      </button>
+      <nav aria-label="Main" id="main-nav">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#work">Projects</a>
+        <a href="art.html" aria-current="page">Artwork</a>
+        <a href="photo.html">Photography</a>
+      </nav>
+      <a class="resume-link" href="../assets/William_Ma_Resume.pdf" target="_blank" rel="noopener"
+        >Résumé
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 19 19 5M5 5h14v14" /></svg
+      ></a>
+    </header>
 
-      <main>
-        <section class="detail-top gallery-hero">
-          <div class="detail-heading">
-            <div>
-              <p class="hero-eyebrow">Artwork</p>
-              <h1>Selected pieces</h1>
-            </div>
+    <main class="gallery-main">
+      <section class="gallery-hero" id="top" aria-labelledby="title">
+        <div class="hero-copy">
+          <p class="kicker">Creative work / Artwork</p>
+          <h1 id="title" data-title>Artwork</h1>
+          <p class="hero-lede">
+            Paintings and drawings of landscapes, wildlife, and imagined scenes, in graphite, ink,
+            colored pencil, and paint.
+          </p>
+          <a href="#collection" class="action"
+            >View the collection
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2v19m-8-8 8 8 8-8" /></svg
+          ></a>
+        </div>
+        <figure class="hero-piece sketched">
+          <svg class="construction" viewBox="0 0 1280 956" aria-hidden="true">
+            <path pathLength="1" d="M-70 -26H1340" />
+            <path pathLength="1" d="M-24 -80V1010" />
+            <path pathLength="1" d="M-50 982H1322" />
+            <path pathLength="1" d="M1304 -60V1030" />
+            <path class="faint" pathLength="1" d="M-40 640C260 610 760 668 1330 630" />
+            <path class="faint" pathLength="1" d="M427 -40V996" />
+            <path
+              class="faint"
+              pathLength="1"
+              d="M330 60C480 0 700 80 660 250S280 380 250 250 250 90 330 60"
+            />
+          </svg>
+          <div class="hero-canvas">
+            <img
+              src="../assets/previews/gallery/Valley of Life.webp"
+              width="1280"
+              height="956"
+              fetchpriority="high"
+              alt=""
+            />
           </div>
-        </section>
+          <figcaption><span class="piece-no">Featured</span> Valley of Life</figcaption>
+        </figure>
+        <div class="hero-meta">
+          <span class="count">11 works</span>
+          <span class="hint">Select any piece to see it full screen</span>
+        </div>
+      </section>
 
-        <section class="detail-section">
-          <div class="detail-section-grid">
-            <h2>Artwork gallery</h2>
-            <div class="gallery-grid">
-              <figure class="gallery-card">
-                <img src="../assets/Artwork/Pagoda on a Hill.jpeg" alt="Pagoda on a Hill artwork" />
-                <figcaption>Pagoda on a Hill</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img src="../assets/Artwork/Bottles.jpg" alt="Still life painting of bottles" />
-                <figcaption>Bottles</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img src="../assets/Artwork/Life After Death.jpg" alt="Mixed media composition" />
-                <figcaption>Life After Death</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img src="../assets/Artwork/Cliff.jpg" alt="Abstract landscape with cliff forms" />
-                <figcaption>Cliff</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img
-                  src="../assets/Artwork/Industrial Twilight.jpg"
-                  alt="Industrial scene at twilight"
-                />
-                <figcaption>Industrial Twilight</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img
-                  src="../assets/Artwork/Springtime Stroll - Wood Duck 2022.jpg"
-                  alt="Wood duck springtime artwork"
-                />
-                <figcaption>Springtime Stroll</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img src="../assets/Artwork/Control.jpg" alt="Artwork titled Control" />
-                <figcaption>Control</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img
-                  src="../assets/Artwork/Monkey Business.jpg"
-                  alt="Artwork titled Monkey Business"
-                />
-                <figcaption>Monkey Business</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img src="../assets/Artwork/Under Siege.jpg" alt="Artwork titled Under Siege" />
-                <figcaption>Under Siege</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img
-                  src="../assets/Artwork/Dance of Dawn - Bufflehead - 2020.jpg"
-                  alt="Bufflehead artwork"
-                />
-                <figcaption>Dance of Dawn</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img
-                  src="../assets/Artwork/Valley of Life.jpg"
-                  alt="Artwork titled Valley of Life"
-                />
-                <figcaption>Valley of Life</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img src="../assets/Artwork/Control.jpg" alt="Additional artwork" />
-                <figcaption>Study</figcaption>
-              </figure>
-            </div>
-          </div>
-        </section>
-      </main>
-    </div>
+      <section class="collection-section" id="collection" aria-labelledby="collection-title">
+        <div class="section-head">
+          <p class="kicker">The collection</p>
+          <h2 id="collection-title" data-title><span>Selected pieces</span></h2>
+        </div>
+        <div class="salon">
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Artwork/Dance of Dawn - Bufflehead - 2020.jpg"
+              ><img
+                src="../assets/previews/gallery/Dance of Dawn - Bufflehead - 2020.webp"
+                width="1280"
+                height="927"
+                loading="lazy"
+                alt="Painting of a bufflehead duck swimming on bright blue rippled water"
+            /></a>
+            <figcaption>
+              <span class="piece-no">01</span><span class="piece-title">Dance of Dawn</span>
+            </figcaption>
+          </figure>
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Artwork/Pagoda on a Hill.jpeg"
+              ><img
+                src="../assets/previews/gallery/Pagoda on a Hill.webp"
+                width="1022"
+                height="1280"
+                loading="lazy"
+                alt="Graphite drawing of a tiered pagoda above a garden path, framed by trees and clouds"
+            /></a>
+            <figcaption>
+              <span class="piece-no">02</span><span class="piece-title">Pagoda on a Hill</span>
+            </figcaption>
+          </figure>
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Artwork/Life After Death.jpg"
+              ><img
+                src="../assets/previews/gallery/Life After Death.webp"
+                width="1042"
+                height="1280"
+                loading="lazy"
+                alt="Drawing of a skull overgrown with grass and flowers, with a butterfly resting on a bloom"
+            /></a>
+            <figcaption>
+              <span class="piece-no">03</span><span class="piece-title">Life After Death</span>
+            </figcaption>
+          </figure>
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Artwork/Cliff.jpg"
+              ><img
+                src="../assets/previews/gallery/Cliff.webp"
+                width="1280"
+                height="1003"
+                loading="lazy"
+                alt="Painting of a green valley and lake beneath a sheer cliff, with snowy peaks in the distance"
+            /></a>
+            <figcaption>
+              <span class="piece-no">04</span><span class="piece-title">Cliff</span>
+            </figcaption>
+          </figure>
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Artwork/Industrial Twilight.jpg"
+              ><img
+                src="../assets/previews/gallery/Industrial Twilight.webp"
+                width="1280"
+                height="950"
+                loading="lazy"
+                alt="Dark painting of factory smokestacks and power lines, with shafts of light breaking through the smoke"
+            /></a>
+            <figcaption>
+              <span class="piece-no">05</span><span class="piece-title">Industrial Twilight</span>
+            </figcaption>
+          </figure>
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Artwork/Bottles.jpg"
+              ><img
+                src="../assets/previews/gallery/Bottles.webp"
+                width="1280"
+                height="1238"
+                loading="lazy"
+                alt="Ink drawing of plastic bottles standing in a barren landscape, with trees growing inside them"
+            /></a>
+            <figcaption>
+              <span class="piece-no">06</span><span class="piece-title">Bottles</span>
+            </figcaption>
+          </figure>
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Artwork/Under Siege.jpg"
+              ><img
+                src="../assets/previews/gallery/Under Siege.webp"
+                width="1280"
+                height="848"
+                loading="lazy"
+                alt="Graphite drawing of giant mechanical whales and jellyfish drifting over a city of tall blocks"
+            /></a>
+            <figcaption>
+              <span class="piece-no">07</span><span class="piece-title">Under Siege</span>
+            </figcaption>
+          </figure>
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Artwork/Springtime Stroll - Wood Duck 2022.jpg"
+              ><img
+                src="../assets/previews/gallery/Springtime Stroll - Wood Duck 2022.webp"
+                width="1280"
+                height="925"
+                loading="lazy"
+                alt="Painting of a wood duck standing on a branch in front of pink blossoms"
+            /></a>
+            <figcaption>
+              <span class="piece-no">08</span><span class="piece-title">Springtime Stroll</span>
+            </figcaption>
+          </figure>
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Artwork/Monkey Business.jpg"
+              ><img
+                src="../assets/previews/gallery/Monkey Business.webp"
+                width="1280"
+                height="849"
+                loading="lazy"
+                alt="Colored pencil drawing of a monkey in a virtual reality headset reaching toward a jar on a kitchen counter"
+            /></a>
+            <figcaption>
+              <span class="piece-no">09</span><span class="piece-title">Monkey Business</span>
+            </figcaption>
+          </figure>
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Artwork/Control.jpg"
+              ><img
+                src="../assets/previews/gallery/Control.webp"
+                width="1280"
+                height="1048"
+                loading="lazy"
+                alt="Graphite drawing of a road leading through fields toward a large industrial plant with spherical tanks"
+            /></a>
+            <figcaption>
+              <span class="piece-no">10</span><span class="piece-title">Control</span>
+            </figcaption>
+          </figure>
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Artwork/Valley of Life.jpg"
+              ><img
+                src="../assets/previews/gallery/Valley of Life.webp"
+                width="1280"
+                height="956"
+                loading="lazy"
+                alt="Painting of a lake and waterfall beneath mountains glowing in a golden sunset, with a small boat on the grassy shore"
+            /></a>
+            <figcaption>
+              <span class="piece-no">11</span><span class="piece-title">Valley of Life</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <nav class="next-collection" aria-label="Next collection">
+        <a href="photo.html">
+          <span>
+            <span class="kicker">Next collection</span>
+            <span class="next-title">Photography</span>
+          </span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M5 5h14v14" />
+          </svg>
+        </a>
+      </nav>
+      <footer class="portfolio-footer">
+        <span>© 2026 William Ma</span>
+        <a href="mailto:williamma222@gmail.com"
+          >Email William
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M5 5h14v14" /></svg
+        ></a>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+    </main>
     <script type="module" src="../script.js"></script>
+    <script type="module" src="../js/gallery.js"></script>
   </body>
 </html>

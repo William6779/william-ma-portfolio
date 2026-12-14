@@ -1,0 +1,63 @@
+/* Typed section titles from js/titles.js. Each character is its own span; letters
+   land at their --t, and the caret (each letter's ::after) rests on the newest one. */
+.t-split {
+  position: relative;
+}
+.t-word {
+  white-space: nowrap;
+}
+[data-title] .t-word,
+[data-title] .t-char {
+  transform: none;
+}
+.t-char {
+  position: relative;
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .t-ready:not(.t-play) .t-char {
+    opacity: 0;
+  }
+  .t-play .t-char {
+    animation: t-key 0.06s var(--t) both;
+  }
+  .t-ready .t-char::after {
+    content: "";
+    position: absolute;
+    left: 100%;
+    top: 0.16em;
+    bottom: 0.1em;
+    width: max(2px, 0.045em);
+    margin-left: 0.05em;
+    background: var(--color-accent);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .t-play .t-char::after {
+    animation: t-caret var(--hold) var(--t);
+  }
+  .t-play .t-last::after {
+    animation: t-blink 1.06s var(--t) step-end 3;
+  }
+}
+
+@keyframes t-key {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes t-caret {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+@keyframes t-blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}

@@ -13,7 +13,7 @@
   opacity: 1;
 }
 .tour-page .grain {
-  opacity: calc(0.032 + var(--haze, 0) * 0.057);
+  opacity: calc(0.032 + var(--haze, 0) * 0.043);
 }
 .tour-page .ocean canvas {
   opacity: calc(var(--waves, 1) * 0.33);

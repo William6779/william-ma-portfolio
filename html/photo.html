@@ -1,213 +1,416 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="portfolio gallery-page" data-gallery="photo">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Photography — William Ma</title>
-    <meta name="description" content="Photography portfolio by William Ma." />
+    <meta
+      name="description"
+      content="Photography by William Ma: landscapes, dusk light, and quiet city scenes."
+    />
     <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../css/gallery.css" />
   </head>
   <body>
-    <div class="wrap">
-      <header class="site">
-        <a href="../index.html" class="brand">William Ma</a>
-        <nav class="site">
-          <a href="../index.html#skills" class="nav-link">Skills</a>
-          <a href="../index.html#work" class="nav-link">Projects</a>
-          <a href="art.html" class="nav-link">Art</a>
-          <a href="photo.html" class="nav-link">Photography</a>
-          <a class="btn btn-primary" href="resume.html" target="_blank" rel="noopener">Résumé</a>
-        </nav>
-      </header>
+    <div class="ocean" aria-hidden="true"><canvas></canvas></div>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="masthead">
+      <a href="../index.html" class="monogram" aria-label="William Ma home">
+        <svg viewBox="0 0 68 36" aria-hidden="true">
+          <path d="M2 3l12 30L26 3l12 30L50 3M18 33 30 3l12 30L54 3l12 30" />
+        </svg>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        <span></span><span></span>
+      </button>
+      <nav aria-label="Main" id="main-nav">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#work">Projects</a>
+        <a href="art.html">Artwork</a>
+        <a href="photo.html" aria-current="page">Photography</a>
+      </nav>
+      <a class="resume-link" href="../assets/William_Ma_Resume.pdf" target="_blank" rel="noopener"
+        >Résumé
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 19 19 5M5 5h14v14" /></svg
+      ></a>
+    </header>
 
-      <main>
-        <section class="detail-top gallery-hero">
-          <div class="detail-heading">
-            <div>
-              <p class="hero-eyebrow">Photography</p>
-              <h1>Field notes</h1>
-            </div>
-            <p class="detail-lede">
-              Candid landscapes, dusk light, and quiet city scenes that capture mood as much as
-              place.
-            </p>
+    <main class="gallery-main">
+      <section class="gallery-hero" id="top" aria-labelledby="title">
+        <div class="hero-copy">
+          <p class="kicker">Creative work / Photography</p>
+          <h1 id="title" data-title>Field notes</h1>
+          <p class="hero-lede">
+            Candid landscapes, dusk light, and quiet city scenes that capture mood as much as
+            place.
+          </p>
+          <a href="#rolls" class="action"
+            >View the photographs
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2v19m-8-8 8 8 8-8" /></svg
+          ></a>
+        </div>
+        <figure class="hero-piece finder">
+          <div class="finder-frame">
+            <img
+              src="../assets/previews/gallery/Halo at Sunset.webp"
+              width="1076"
+              height="1280"
+              fetchpriority="high"
+              alt=""
+            />
+            <span class="finder-corners" aria-hidden="true"></span>
+            <span class="finder-point" aria-hidden="true"></span>
           </div>
-        </section>
+          <figcaption><span class="piece-no">06</span> Halo at Sunset</figcaption>
+        </figure>
+        <div class="hero-meta">
+          <span class="count">21 frames / 4 rolls</span>
+          <span class="hint">Select any frame to see it full screen</span>
+        </div>
+      </section>
 
-        <section class="detail-section">
-          <div class="detail-section-grid">
-            <h2>Photography gallery</h2>
-            <div class="gallery-grid">
-              <figure class="gallery-card">
-                <img
-                  src="../assets/Photography/Lonely Lotus.jpg"
-                  alt="A white lotus flower among broad green lily pads on a dark pond"
-                />
-                <figcaption>Lonely Lotus</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img
-                  src="../assets/Photography/Sunrise 1.jpg"
-                  alt="Pastel sunrise reflected in ocean waves and wet sand"
-                />
-                <figcaption>Sunrise 1</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img
-                  src="../assets/Photography/Sunrise 2.jpg"
-                  alt="Golden sun above the ocean beside a silhouetted wooden pier"
-                />
-                <figcaption>Sunrise 2</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img
-                  loading="lazy"
-                  src="../assets/Photography/Sunrise 3.jpg"
-                  alt="People fishing and walking beside a wooden pier in early morning light"
-                />
-                <figcaption>Sunrise 3</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img
-                  loading="lazy"
-                  src="../assets/Photography/Sunrise 4.jpg"
-                  alt="Ocean pier and breaking waves beneath a vivid orange and pink sunrise"
-                />
-                <figcaption>Sunrise 4</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img
-                  loading="lazy"
-                  src="../assets/Photography/Above the Canopy.jpg"
-                  alt="Tree canopy photograph"
-                />
-                <figcaption>Above the Canopy</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img
-                  loading="lazy"
-                  src="../assets/Photography/Fuji's Fields.jpeg"
-                  alt="Field landscape at sunset"
-                />
-                <figcaption>Fuji's Fields</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img
-                  loading="lazy"
-                  src="../assets/Photography/Halo at Sunset.jpeg"
-                  alt="Sunset with halo light"
-                />
-                <figcaption>Halo at Sunset</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img
-                  loading="lazy"
-                  src="../assets/Photography/Morning Mist.JPG"
-                  alt="Morning mist landscape"
-                />
-                <figcaption>Morning Mist</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img
-                  loading="lazy"
-                  src="../assets/Photography/Overlooking the Potomac.jpeg"
-                  alt="View overlooking the Potomac"
-                />
-                <figcaption>Overlooking the Potomac</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img
-                  loading="lazy"
-                  src="../assets/Photography/Streets of Xi'an.jpeg"
-                  alt="Street scene in Xi'an"
-                />
-                <figcaption>Streets of Xi'an</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img
-                  loading="lazy"
-                  src="../assets/Photography/Mallards.jpeg"
-                  alt="Mallards in flight"
-                />
-                <figcaption>Mallards</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img
-                  loading="lazy"
-                  src="../assets/Photography/Lighting In Durham.jpg"
-                  alt="Lighting in Durham"
-                />
-                <figcaption>Lighting in Durham</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img
-                  loading="lazy"
-                  src="../assets/Photography/Inaba's.jpeg"
-                  alt="Inaba's photograph"
-                />
-                <figcaption>Inaba's</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img
-                  loading="lazy"
-                  src="../assets/Photography/Pagoda in Japan.jpeg"
-                  alt="Pagoda in Japan"
-                />
-                <figcaption>Pagoda in Japan</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img
-                  loading="lazy"
-                  src="../assets/Photography/Fuji From Below.jpeg"
-                  alt="Fuji from below"
-                />
-                <figcaption>Fuji from Below</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img
-                  loading="lazy"
-                  src="../assets/Photography/Drive in DC.jpeg"
-                  alt="Drive in DC photo"
-                />
-                <figcaption>Drive in DC</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img
-                  loading="lazy"
-                  src="../assets/Photography/Morning Haze.jpeg"
-                  alt="Morning haze landscape"
-                />
-                <figcaption>Morning Haze</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img
-                  loading="lazy"
-                  src="../assets/Photography/Hike at Sunset.jpeg"
-                  alt="Hike at sunset"
-                />
-                <figcaption>Hike at Sunset</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img
-                  loading="lazy"
-                  src="../assets/Photography/Hyperfocus.jpeg"
-                  alt="Hyperfocus photograph"
-                />
-                <figcaption>Hyperfocus</figcaption>
-              </figure>
-              <figure class="gallery-card">
-                <img
-                  loading="lazy"
-                  src="../assets/Photography/Taking Flight.jpeg"
-                  alt="Bird taking flight"
-                />
-                <figcaption>Taking Flight</figcaption>
-              </figure>
-            </div>
-          </div>
-        </section>
-      </main>
-    </div>
+      <div class="rolls" id="rolls">
+      <section class="roll" aria-labelledby="roll-1">
+        <header class="roll-head">
+          <span class="roll-no">Roll 01</span>
+          <h2 id="roll-1">First light</h2>
+          <span class="roll-count">5 frames</span>
+        </header>
+        <div class="roll-frames">
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Photography/Sunrise 4.jpg"
+              ><img
+                src="../assets/previews/gallery/Sunrise 4.webp"
+                width="1280"
+                height="804"
+                loading="lazy"
+                alt="Ocean pier and breaking waves beneath a vivid orange and pink sunrise"
+            /></a>
+            <figcaption>
+              <span class="piece-no">01</span><span class="piece-title">Sunrise 4</span>
+            </figcaption>
+          </figure>
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Photography/Sunrise 2.jpg"
+              ><img
+                src="../assets/previews/gallery/Sunrise 2.webp"
+                width="975"
+                height="1280"
+                loading="lazy"
+                alt="Golden sun above the ocean beside a silhouetted wooden pier"
+            /></a>
+            <figcaption>
+              <span class="piece-no">02</span><span class="piece-title">Sunrise 2</span>
+            </figcaption>
+          </figure>
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Photography/Sunrise 1.jpg"
+              ><img
+                src="../assets/previews/gallery/Sunrise 1.webp"
+                width="1280"
+                height="765"
+                loading="lazy"
+                alt="Pastel sunrise reflected in ocean waves and wet sand"
+            /></a>
+            <figcaption>
+              <span class="piece-no">03</span><span class="piece-title">Sunrise 1</span>
+            </figcaption>
+          </figure>
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Photography/Sunrise 3.jpg"
+              ><img
+                src="../assets/previews/gallery/Sunrise 3.webp"
+                width="1011"
+                height="1280"
+                loading="lazy"
+                alt="People fishing and walking beside a wooden pier in early morning light"
+            /></a>
+            <figcaption>
+              <span class="piece-no">04</span><span class="piece-title">Sunrise 3</span>
+            </figcaption>
+          </figure>
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Photography/Morning Mist.JPG"
+              ><img
+                src="../assets/previews/gallery/Morning Mist.webp"
+                width="1102"
+                height="1280"
+                loading="lazy"
+                alt="Mist rising over a grassy field behind a wooden fence at sunrise, with power lines overhead"
+            /></a>
+            <figcaption>
+              <span class="piece-no">05</span><span class="piece-title">Morning Mist</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="roll" aria-labelledby="roll-2">
+        <header class="roll-head">
+          <span class="roll-no">Roll 02</span>
+          <h2 id="roll-2">Streets</h2>
+          <span class="roll-count">6 frames</span>
+        </header>
+        <div class="roll-frames">
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Photography/Halo at Sunset.jpeg"
+              ><img
+                src="../assets/previews/gallery/Halo at Sunset.webp"
+                width="1076"
+                height="1280"
+                loading="lazy"
+                alt="A man crossing a tree-lined street at sunset, the sun flaring through the leaves behind him and casting a long shadow"
+            /></a>
+            <figcaption>
+              <span class="piece-no">06</span><span class="piece-title">Halo at Sunset</span>
+            </figcaption>
+          </figure>
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Photography/Drive in DC.jpeg"
+              ><img
+                src="../assets/previews/gallery/Drive in DC.webp"
+                width="1280"
+                height="1022"
+                loading="lazy"
+                alt="A city street lined with parked cars at dusk, beneath trees turning autumn colors"
+            /></a>
+            <figcaption>
+              <span class="piece-no">07</span><span class="piece-title">Drive in DC</span>
+            </figcaption>
+          </figure>
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Photography/Streets of Xi'an.jpeg"
+              ><img
+                src="../assets/previews/gallery/Streets of Xi'an.webp"
+                width="1280"
+                height="853"
+                loading="lazy"
+                alt="Headlights on a wet city street at dusk, seen from above beside traditional tiled rooftops"
+            /></a>
+            <figcaption>
+              <span class="piece-no">08</span><span class="piece-title">Streets of Xi'an</span>
+            </figcaption>
+          </figure>
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Photography/Morning Haze.jpeg"
+              ><img
+                src="../assets/previews/gallery/Morning Haze.webp"
+                width="957"
+                height="1280"
+                loading="lazy"
+                alt="A long covered shopping street with red pillars leading toward a temple gate, with a few people walking"
+            /></a>
+            <figcaption>
+              <span class="piece-no">09</span><span class="piece-title">Morning Haze</span>
+            </figcaption>
+          </figure>
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Photography/Hyperfocus.jpeg"
+              ><img
+                src="../assets/previews/gallery/Hyperfocus.webp"
+                width="1115"
+                height="1280"
+                loading="lazy"
+                alt="Two men playing chess at a park table while onlookers watch"
+            /></a>
+            <figcaption>
+              <span class="piece-no">10</span><span class="piece-title">Hyperfocus</span>
+            </figcaption>
+          </figure>
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Photography/Inaba's.jpeg"
+              ><img
+                src="../assets/previews/gallery/Inaba's.webp"
+                width="941"
+                height="1280"
+                loading="lazy"
+                alt="The sign for Inaba's restaurant beneath a tall neon sign against a blue evening sky"
+            /></a>
+            <figcaption>
+              <span class="piece-no">11</span><span class="piece-title">Inaba's</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="roll" aria-labelledby="roll-3">
+        <header class="roll-head">
+          <span class="roll-no">Roll 03</span>
+          <h2 id="roll-3">Japan</h2>
+          <span class="roll-count">3 frames</span>
+        </header>
+        <div class="roll-frames">
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Photography/Fuji From Below.jpeg"
+              ><img
+                src="../assets/previews/gallery/Fuji From Below.webp"
+                width="1280"
+                height="915"
+                loading="lazy"
+                alt="Snow-capped Mount Fuji above a band of cloud, framed by dark maple leaves"
+            /></a>
+            <figcaption>
+              <span class="piece-no">12</span><span class="piece-title">Fuji from Below</span>
+            </figcaption>
+          </figure>
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Photography/Pagoda in Japan.jpeg"
+              ><img
+                src="../assets/previews/gallery/Pagoda in Japan.webp"
+                width="774"
+                height="1280"
+                loading="lazy"
+                alt="A red five-story pagoda with a gold spire against a bright blue sky"
+            /></a>
+            <figcaption>
+              <span class="piece-no">13</span><span class="piece-title">Pagoda in Japan</span>
+            </figcaption>
+          </figure>
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Photography/Fuji's Fields.jpeg"
+              ><img
+                src="../assets/previews/gallery/Fuji's Fields.webp"
+                width="1280"
+                height="678"
+                loading="lazy"
+                alt="A field of purple and blue flowers, with a person walking among tall grasses beyond"
+            /></a>
+            <figcaption>
+              <span class="piece-no">14</span><span class="piece-title">Fuji's Fields</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="roll" aria-labelledby="roll-4">
+        <header class="roll-head">
+          <span class="roll-no">Roll 04</span>
+          <h2 id="roll-4">Outdoors</h2>
+          <span class="roll-count">7 frames</span>
+        </header>
+        <div class="roll-frames">
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Photography/Lonely Lotus.jpg"
+              ><img
+                src="../assets/previews/gallery/Lonely Lotus.webp"
+                width="1280"
+                height="746"
+                loading="lazy"
+                alt="A white lotus flower among broad green lily pads on a dark pond"
+            /></a>
+            <figcaption>
+              <span class="piece-no">15</span><span class="piece-title">Lonely Lotus</span>
+            </figcaption>
+          </figure>
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Photography/Above the Canopy.jpg"
+              ><img
+                src="../assets/previews/gallery/Above the Canopy.webp"
+                width="1280"
+                height="1278"
+                loading="lazy"
+                alt="A small bird perched among white cherry blossoms on a dark branch"
+            /></a>
+            <figcaption>
+              <span class="piece-no">16</span><span class="piece-title">Above the Canopy</span>
+            </figcaption>
+          </figure>
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Photography/Mallards.jpeg"
+              ><img
+                src="../assets/previews/gallery/Mallards.webp"
+                width="1280"
+                height="1007"
+                loading="lazy"
+                alt="Two mallard ducks swimming across pale water"
+            /></a>
+            <figcaption>
+              <span class="piece-no">17</span><span class="piece-title">Mallards</span>
+            </figcaption>
+          </figure>
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Photography/Taking Flight.jpeg"
+              ><img
+                src="../assets/previews/gallery/Taking Flight.webp"
+                width="1280"
+                height="897"
+                loading="lazy"
+                alt="A passenger plane flying low over the Jefferson Memorial, with cherry blossoms along the water"
+            /></a>
+            <figcaption>
+              <span class="piece-no">18</span><span class="piece-title">Taking Flight</span>
+            </figcaption>
+          </figure>
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Photography/Overlooking the Potomac.jpeg"
+              ><img
+                src="../assets/previews/gallery/Overlooking the Potomac.webp"
+                width="1280"
+                height="1127"
+                loading="lazy"
+                alt="A river winding around rocky islands between forested banks, seen from a high overlook"
+            /></a>
+            <figcaption>
+              <span class="piece-no">19</span><span class="piece-title">Overlooking the Potomac</span>
+            </figcaption>
+          </figure>
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Photography/Hike at Sunset.jpeg"
+              ><img
+                src="../assets/previews/gallery/Hike at Sunset.webp"
+                width="1275"
+                height="1280"
+                loading="lazy"
+                alt="Two hikers, one wearing a headlamp, climbing over boulders through a dark forest beside flowering shrubs"
+            /></a>
+            <figcaption>
+              <span class="piece-no">20</span><span class="piece-title">Hike at Sunset</span>
+            </figcaption>
+          </figure>
+          <figure class="piece">
+            <a class="piece-link" href="../assets/Photography/Lighting In Durham.jpg"
+              ><img
+                src="../assets/previews/gallery/Lighting In Durham.webp"
+                width="1280"
+                height="883"
+                loading="lazy"
+                alt="A lightning bolt beneath purple storm clouds over a lit stadium at night"
+            /></a>
+            <figcaption>
+              <span class="piece-no">21</span><span class="piece-title">Lighting in Durham</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      </div>
+
+      <nav class="next-collection" aria-label="Next collection">
+        <a href="art.html">
+          <span>
+            <span class="kicker">Next collection</span>
+            <span class="next-title">Artwork</span>
+          </span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M5 5h14v14" />
+          </svg>
+        </a>
+      </nav>
+      <footer class="portfolio-footer">
+        <span>© 2026 William Ma</span>
+        <a href="mailto:williamma222@gmail.com"
+          >Email William
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M5 5h14v14" /></svg
+        ></a>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+    </main>
     <script type="module" src="../script.js"></script>
+    <script type="module" src="../js/gallery.js"></script>
   </body>
 </html>

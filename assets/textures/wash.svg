@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 100" preserveAspectRatio="none">
+  <!-- Mask for the artwork page's brush wash. The left third is opaque and the right
+       third clear. In between, the edge is a soft ramp whose rows are pushed unevenly
+       by noise, like the dry edge of a brush stroke. css/gallery.css slides it across. -->
+  <defs>
+    <linearGradient id="ramp" x1="0" x2="1">
+      <stop offset="0.406" stop-color="#fff" />
+      <stop offset="0.594" stop-color="#fff" stop-opacity="0" />
+    </linearGradient>
+    <filter id="bristles" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.16" numOctaves="3" seed="7" />
+      <feDisplacementMap in="SourceGraphic" scale="34" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+  <rect x="-20" y="-10" width="340" height="120" fill="url(#ramp)" filter="url(#bristles)" />
+</svg>

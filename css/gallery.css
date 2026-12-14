@@ -1,0 +1,937 @@
+/* Artwork and photography pages. They share the home page's water, grain, masthead and
+   type, but move differently: artwork washes in like wet paint, photographs develop
+   and focus like a camera. Motion lives in the no-preference queries below. */
+.gallery-page {
+  --row: clamp(180px, 22vw, 320px);
+  --ease-settle: cubic-bezier(0.2, 0.7, 0.15, 1);
+  scrollbar-gutter: stable;
+}
+.gallery-page .ocean canvas {
+  opacity: 1;
+  mask-image: none;
+}
+.gallery-page .grain {
+  opacity: 0.045;
+}
+.gallery-page:has(.loupe[open]) {
+  overflow: hidden;
+}
+.gallery-main {
+  position: relative;
+  color: var(--paper);
+}
+
+/* — opening — */
+.gallery-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 110px);
+  width: var(--measure);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: calc(var(--header) + 48px) 0 max(120px, 16svh);
+}
+.gallery-hero .kicker {
+  margin: 0 0 clamp(16px, 2.4svh, 28px);
+}
+.gallery-hero h1 {
+  font-size: clamp(64px, 8.2vw, 136px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  margin: 0 0 clamp(18px, 3svh, 30px) -0.03em;
+}
+.hero-lede {
+  max-width: 34ch;
+  margin: 0 0 clamp(28px, 5svh, 52px);
+  font-size: clamp(17px, 1.4vw, 22px);
+  line-height: 1.6;
+  color: var(--muted);
+}
+.gallery-hero .hero-meta {
+  left: 0;
+  right: 0;
+}
+.hero-meta .count {
+  font:
+    13px Consolas,
+    monospace;
+  letter-spacing: 0.06em;
+}
+.hero-piece {
+  position: relative;
+  margin: 0;
+  justify-self: end;
+}
+.hero-piece img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hero-piece figcaption {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* The painting sits inside the pencil lines that were drawn to place it. */
+.sketched {
+  width: min(100%, 64svh * 1.339);
+}
+.construction {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  opacity: 0.42;
+  pointer-events: none;
+}
+.hero-canvas {
+  position: relative;
+  z-index: 1;
+}
+.construction .faint {
+  opacity: 0.45;
+}
+.construction path:nth-child(2) {
+  --n: 1;
+}
+.construction path:nth-child(3) {
+  --n: 2;
+}
+.construction path:nth-child(4) {
+  --n: 3;
+}
+.construction path:nth-child(5) {
+  --n: 4;
+}
+.construction path:nth-child(6) {
+  --n: 5;
+}
+.construction path:nth-child(7) {
+  --n: 6;
+}
+
+/* The photograph sits behind a viewfinder that finds focus once. */
+.finder {
+  width: min(100%, 64svh * 0.84);
+}
+.finder-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  box-shadow: 0 30px 80px #050d2259;
+}
+.finder-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #02060f;
+  opacity: 0;
+  pointer-events: none;
+}
+.finder-corners,
+.roll-frames .piece-link::after {
+  --tick: rgb(238 239 222 / 88%);
+  --arm: 22px;
+  position: absolute;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--tick) 0 0) left top / var(--arm) 1.5px,
+    linear-gradient(var(--tick) 0 0) left top / 1.5px var(--arm),
+    linear-gradient(var(--tick) 0 0) right top / var(--arm) 1.5px,
+    linear-gradient(var(--tick) 0 0) right top / 1.5px var(--arm),
+    linear-gradient(var(--tick) 0 0) left bottom / var(--arm) 1.5px,
+    linear-gradient(var(--tick) 0 0) left bottom / 1.5px var(--arm),
+    linear-gradient(var(--tick) 0 0) right bottom / var(--arm) 1.5px,
+    linear-gradient(var(--tick) 0 0) right bottom / 1.5px var(--arm);
+  background-repeat: no-repeat;
+}
+.finder-corners {
+  inset: 14px;
+}
+.finder-point {
+  position: absolute;
+  left: 51%;
+  top: 54%;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  border: 1.5px solid rgb(238 239 222 / 85%);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* — artwork: a hung wall that alternates large and small pieces — */
+#collection,
+#rolls {
+  scroll-margin-top: var(--header);
+}
+.collection-section {
+  width: var(--measure);
+  margin: 0 auto;
+  padding: clamp(40px, 8svh, 100px) 0 clamp(80px, 14svh, 160px);
+}
+.section-head .kicker {
+  margin: 0 0 18px;
+}
+.salon {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2.4vw, 40px);
+  row-gap: clamp(56px, 11svh, 150px);
+  align-items: start;
+}
+.piece {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+}
+.salon .piece:nth-child(4n + 1) {
+  grid-column: 1 / span 7;
+}
+.salon .piece:nth-child(4n + 2) {
+  grid-column: 9 / span 4;
+  margin-top: clamp(60px, 15svh, 210px);
+}
+.salon .piece:nth-child(4n + 3) {
+  grid-column: 2 / span 5;
+}
+.salon .piece:nth-child(4n + 4) {
+  grid-column: 7 / span 6;
+  margin-top: clamp(40px, 9svh, 130px);
+}
+.piece-link {
+  position: relative;
+  display: block;
+  cursor: zoom-in;
+}
+.salon .piece-link {
+  width: fit-content;
+  max-width: 100%;
+  box-shadow: 0 22px 60px #050d2252;
+  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition:
+    transform 0.7s var(--ease-settle),
+    box-shadow 0.7s var(--ease-settle);
+}
+.salon .piece-link:hover {
+  box-shadow: 0 30px 80px #050d226b;
+}
+.salon .piece img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 82svh;
+}
+/* Light falls across the surface where the pointer is. */
+.salon .piece-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 30%),
+    rgb(255 248 228 / 34%),
+    transparent 46%
+  );
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transition: opacity 0.6s;
+  pointer-events: none;
+}
+.salon .piece-link:is(:hover, :focus-visible)::after {
+  opacity: 1;
+}
+.piece-link:focus-visible {
+  outline-offset: 6px;
+}
+.salon figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-top: 18px;
+}
+.piece-no {
+  font:
+    12px Consolas,
+    monospace;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+}
+.salon .piece-title {
+  position: relative;
+  font: italic clamp(19px, 1.5vw, 25px) / 1.2 var(--font-display);
+  letter-spacing: -0.01em;
+}
+/* A pen line drawn under each title. */
+.salon .piece-title::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -6px;
+  bottom: -9px;
+  height: 7px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5.5C18 2 34 6.8 52 4.6S88 2.4 119 4' fill='none' stroke='%23a6e1da' stroke-width='1.3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+    no-repeat center / 100% 100%;
+  opacity: 0.8;
+}
+
+/* — photography: contact-sheet rows that keep every frame's shape — */
+.rolls {
+  width: var(--measure);
+  margin: 0 auto;
+  padding: clamp(20px, 4svh, 60px) 0 clamp(80px, 14svh, 160px);
+  display: grid;
+  gap: clamp(70px, 13svh, 150px);
+}
+.roll-head {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: clamp(14px, 2vw, 28px);
+  padding-top: 20px;
+  margin-bottom: clamp(18px, 3svh, 30px);
+}
+.roll-head::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--color-divider);
+  transform-origin: left;
+}
+.roll-head h2 {
+  font: 400 clamp(32px, 3.4vw, 54px) / 1.05 var(--font-display);
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.roll-no,
+.roll-count {
+  font:
+    12px Consolas,
+    monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.roll-count {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+  color: var(--muted);
+}
+/* Sprocket holes along the edge of the film. */
+.roll-count::before {
+  content: "";
+  width: clamp(40px, 8vw, 120px);
+  height: 6px;
+  background: repeating-linear-gradient(90deg, rgb(238 239 222 / 26%) 0 7px, transparent 7px 14px);
+}
+.roll-frames {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(8px, 0.9vw, 14px);
+}
+.roll-frames::after {
+  content: "";
+  flex: 999 1 0;
+}
+.roll-frames .piece {
+  flex: calc(var(--r, 1.5) * 100) 1 calc(var(--r, 1.5) * var(--row));
+}
+.roll-frames .piece-link {
+  aspect-ratio: var(--r, 1.5);
+  overflow: hidden;
+  border-radius: 2px;
+  background: #0b1630;
+}
+.roll-frames .piece img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Autofocus brackets close in on the frame under the pointer. */
+.roll-frames .piece-link::after {
+  content: "";
+  --arm: 16px;
+  inset: 10px;
+  opacity: 0;
+  scale: 1.07;
+  transition:
+    opacity 0.3s,
+    scale 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.roll-frames .piece-link:is(:hover, :focus-visible)::after {
+  opacity: 1;
+  scale: 1;
+}
+.roll-frames figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding: 36px 14px 12px;
+  font-size: 14px;
+  background: linear-gradient(transparent, #050d22cc);
+  opacity: 0;
+  translate: 0 6px;
+  transition:
+    opacity 0.35s,
+    translate 0.45s var(--ease-settle);
+  pointer-events: none;
+}
+.roll-frames .piece:is(:hover, :focus-within) figcaption {
+  opacity: 1;
+  translate: 0;
+}
+
+/* — the next collection and footer — */
+.next-collection {
+  width: var(--measure);
+  margin: 0 auto;
+  padding-bottom: clamp(40px, 7svh, 80px);
+}
+.next-collection a {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  border-top: 1px solid var(--color-divider);
+  padding-top: clamp(22px, 4svh, 40px);
+}
+.next-collection a > span {
+  display: block;
+}
+.next-collection .kicker {
+  margin: 0 0 12px;
+}
+.next-title {
+  display: block;
+  font: clamp(44px, 6vw, 100px) / 1 var(--font-display);
+  letter-spacing: -0.045em;
+}
+.next-collection .arrow {
+  width: clamp(28px, 3.4vw, 54px);
+  height: auto;
+  margin-bottom: 0.6em;
+  stroke-width: 1.2;
+}
+.gallery-page .portfolio-footer {
+  width: var(--measure);
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+/* — the loupe: a full-screen viewer for one piece at a time — */
+.loupe {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(14px, 3vw, 40px);
+  border: 0;
+  background: transparent;
+  color: var(--paper);
+  overscroll-behavior: contain;
+}
+.loupe[open] {
+  display: grid;
+  grid-template:
+    ". . close" auto
+    "prev stage next" minmax(0, 1fr)
+    ". caption ." auto / 64px minmax(0, 1fr) 64px;
+  gap: clamp(10px, 2svh, 22px) clamp(10px, 2vw, 28px);
+}
+.loupe::backdrop {
+  background: rgb(5 11 26 / 94%);
+}
+.loupe-stage {
+  grid-area: stage;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  touch-action: pan-y;
+}
+.loupe-image {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  box-shadow: 0 30px 90px #00000066;
+}
+.loupe-close,
+.loupe-step {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--color-divider);
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    border-color 0.25s;
+}
+.loupe-close:hover,
+.loupe-step:hover {
+  background: #ffffff14;
+  border-color: var(--paper);
+}
+.loupe-close {
+  grid-area: close;
+  justify-self: end;
+}
+.loupe-step {
+  align-self: center;
+}
+.loupe-step[data-step="-1"] {
+  grid-area: prev;
+}
+.loupe-step[data-step="1"] {
+  grid-area: next;
+}
+.loupe-step[data-step="-1"]:hover .arrow {
+  transform: translateX(-3px);
+}
+.loupe-step[data-step="1"]:hover .arrow {
+  transform: translateX(3px);
+}
+.loupe-caption {
+  grid-area: caption;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  justify-content: center;
+  text-align: center;
+}
+.loupe-title {
+  font: italic clamp(20px, 2vw, 28px) / 1.2 var(--font-display);
+}
+.loupe-original {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* — motion — */
+@media (prefers-reduced-motion: no-preference) {
+  .enhanced .gallery-hero .kicker,
+  .enhanced .hero-lede,
+  .enhanced .gallery-hero .action,
+  .enhanced .gallery-hero .hero-meta {
+    animation: rise 1.1s var(--ease-settle) both;
+  }
+  .enhanced .gallery-hero .kicker {
+    animation-delay: 0.05s;
+  }
+  .enhanced .hero-lede {
+    animation-delay: 0.55s;
+  }
+  .enhanced .gallery-hero .action {
+    animation-delay: 0.7s;
+  }
+  .enhanced .gallery-hero .hero-meta {
+    animation-delay: 1.4s;
+  }
+
+  /* Pencil first: the construction lines draw, then the paint washes over them. */
+  .enhanced .construction path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  .enhanced .sketched.seen .construction path {
+    animation: draw-line 1.3s calc(0.2s + var(--n, 0) * 0.14s) cubic-bezier(0.5, 0, 0.2, 1) forwards;
+  }
+  .enhanced .sketched.seen .construction {
+    animation: lines-rest 2s 2.6s ease forwards;
+  }
+  .enhanced :is(.sketched, .salon .piece):not(.done) :is(.hero-canvas, .piece-link) {
+    mask: url("../assets/textures/wash.svg") no-repeat 100% 0 / 300% 100%;
+  }
+  .enhanced .sketched.seen .hero-canvas {
+    animation: wash 2.1s 1.15s cubic-bezier(0.45, 0.05, 0.2, 1) both;
+  }
+  .enhanced .sketched.seen img {
+    animation: dry 3.2s 1.15s ease-out both;
+  }
+  .enhanced .sketched:not(.seen) figcaption,
+  .enhanced .salon .piece:not(.seen) figcaption {
+    opacity: 0;
+  }
+  .enhanced .sketched.seen figcaption {
+    animation: rise 1s 2.6s var(--ease-settle) both;
+  }
+
+  /* Each piece on the wall washes in from left to right, its colour drying as it lands. */
+  .enhanced .salon .piece.seen .piece-link {
+    animation: wash 1.8s var(--delay, 0s) cubic-bezier(0.45, 0.05, 0.2, 1) both;
+  }
+  .enhanced .salon .piece.seen img {
+    animation: dry 2.8s var(--delay, 0s) ease-out both;
+  }
+  .enhanced .salon .piece.seen figcaption {
+    animation: rise 0.9s calc(var(--delay, 0s) + 0.9s) var(--ease-settle) both;
+  }
+  .enhanced .salon .piece-title::after {
+    clip-path: inset(0 100% 0 0);
+  }
+  .enhanced .salon .piece.seen .piece-title::after {
+    animation: underline 0.9s calc(var(--delay, 0s) + 1.4s) cubic-bezier(0.6, 0, 0.3, 1) forwards;
+  }
+
+  /* The viewfinder hunts for focus, locks, and takes the picture. */
+  .enhanced .finder:not(.seen) .finder-frame img {
+    opacity: 0;
+  }
+  .enhanced .finder.seen .finder-frame img {
+    animation: hunt 1.9s 0.3s ease-in-out both;
+  }
+  .enhanced .finder.seen .finder-corners {
+    animation: corners-close 1.1s 0.2s cubic-bezier(0.3, 1.3, 0.5, 1) both;
+  }
+  .enhanced .finder.seen .finder-point {
+    animation:
+      point-hunt 1.9s 0.3s ease-in-out both,
+      point-lock 1.4s 2.2s ease forwards;
+  }
+  .enhanced .finder.seen .finder-frame::after {
+    animation: shutter 0.32s 2.3s ease-out;
+  }
+  .enhanced .finder:not(.seen) figcaption {
+    opacity: 0;
+  }
+  .enhanced .finder.seen figcaption {
+    animation: rise 0.9s 2.5s var(--ease-settle) both;
+  }
+
+  /* Each photograph develops: it arrives washed out and soft, then gains its contrast. */
+  .enhanced .roll-frames .piece:not(.seen) img {
+    opacity: 0;
+  }
+  .enhanced .roll-frames .piece.seen img {
+    animation: develop 2s var(--delay, 0s) cubic-bezier(0.25, 0.6, 0.25, 1) both;
+  }
+  .enhanced .roll-frames .piece img {
+    scale: 1.1;
+    translate: 0 var(--shift, 0%);
+  }
+  .enhanced .roll:not(.seen) .roll-head::before {
+    transform: scaleX(0);
+  }
+  .enhanced .roll.seen .roll-head::before {
+    animation: unroll 1.6s var(--ease-settle) both;
+  }
+  /* The roll's title is typed by js/titles.js; its number and count rise in. */
+  .enhanced .roll:not(.seen) .roll-head > :not(h2) {
+    opacity: 0;
+  }
+  .enhanced .roll.seen .roll-head > :not(h2) {
+    animation: rise 1s 0.2s var(--ease-settle) both;
+  }
+  .enhanced .roll.seen .roll-head .roll-count {
+    animation-delay: 0.45s;
+  }
+
+  .next-collection .next-title {
+    transition: letter-spacing 0.8s var(--ease-settle);
+  }
+  .next-collection a:hover .next-title {
+    letter-spacing: -0.03em;
+  }
+
+  /* The open and close morph. Moving between pieces slides in the direction of travel. */
+  ::view-transition-group(piece) {
+    animation-duration: 0.65s;
+    animation-timing-function: cubic-bezier(0.3, 0.7, 0.15, 1);
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.45s;
+  }
+  .stepping::view-transition-group(piece) {
+    animation-duration: 0.55s;
+  }
+  .stepping[data-gallery="art"]::view-transition-old(piece) {
+    animation: brush-out 0.5s ease-in both;
+  }
+  .stepping[data-gallery="art"]::view-transition-new(piece) {
+    animation: brush-in 0.75s 0.1s var(--ease-settle) both;
+  }
+  .stepping[data-gallery="photo"]::view-transition-old(piece) {
+    animation: expose-out 0.4s ease-in both;
+  }
+  .stepping[data-gallery="photo"]::view-transition-new(piece) {
+    animation: expose-in 0.85s 0.08s cubic-bezier(0.25, 0.6, 0.25, 1) both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@keyframes draw-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes lines-rest {
+  to {
+    opacity: 0.2;
+  }
+}
+@keyframes wash {
+  from {
+    mask-position: 100% 0;
+  }
+  to {
+    mask-position: 0 0;
+  }
+}
+@keyframes dry {
+  from {
+    filter: saturate(0.3) brightness(1.14) contrast(0.88);
+    scale: 1.03;
+  }
+}
+@keyframes underline {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes hunt {
+  0% {
+    opacity: 0;
+    filter: blur(18px) brightness(1.25);
+    scale: 1.06;
+  }
+  20% {
+    opacity: 1;
+  }
+  45% {
+    filter: blur(3px) brightness(1.1);
+  }
+  65% {
+    filter: blur(8px) brightness(1.08);
+  }
+  85% {
+    filter: blur(1px);
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+    scale: 1;
+  }
+}
+@keyframes corners-close {
+  from {
+    opacity: 0;
+    scale: 1.12;
+  }
+}
+@keyframes point-hunt {
+  0% {
+    opacity: 0;
+    translate: -14px 10px;
+    scale: 1.3;
+  }
+  25% {
+    opacity: 1;
+  }
+  45% {
+    translate: 8px -6px;
+  }
+  65% {
+    translate: -4px 3px;
+  }
+  85% {
+    translate: 1px 0;
+    scale: 1;
+  }
+}
+@keyframes point-lock {
+  0% {
+    border-color: var(--color-accent);
+    scale: 0.86;
+  }
+  25% {
+    border-color: var(--color-accent);
+    scale: 1;
+  }
+  100% {
+    border-color: var(--color-accent);
+    opacity: 0.55;
+  }
+}
+@keyframes shutter {
+  40% {
+    opacity: 0.6;
+  }
+}
+@keyframes develop {
+  0% {
+    opacity: 0;
+    filter: brightness(1.7) contrast(0.55) saturate(0.1) blur(9px);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+  }
+}
+@keyframes unroll {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes brush-out {
+  to {
+    opacity: 0;
+    translate: calc(var(--dir, 1) * -4%) 0;
+    filter: blur(6px) saturate(0.4);
+  }
+}
+@keyframes brush-in {
+  from {
+    opacity: 0;
+    translate: calc(var(--dir, 1) * 5%) 0;
+    filter: blur(6px) saturate(0.3) brightness(1.15);
+  }
+}
+@keyframes expose-out {
+  to {
+    opacity: 0;
+    filter: brightness(1.9) contrast(0.6);
+  }
+}
+@keyframes expose-in {
+  from {
+    opacity: 0;
+    filter: brightness(1.8) contrast(0.55) saturate(0.2) blur(8px);
+  }
+}
+
+
+@media (max-width: 1050px) {
+  .gallery-page {
+    --row: clamp(150px, 24vw, 260px);
+  }
+}
+@media (max-width: 800px) {
+  .gallery-hero {
+    grid-template-columns: 1fr;
+    gap: clamp(28px, 5svh, 48px);
+    padding-top: calc(var(--header) + 32px);
+  }
+  .hero-piece {
+    justify-self: center;
+  }
+  .sketched,
+  .finder {
+    width: min(100%, 46svh * 1.339);
+  }
+  .finder {
+    width: min(78%, 44svh * 0.84);
+  }
+  .loupe[open] {
+    grid-template:
+      "close close close" auto
+      "stage stage stage" minmax(0, 1fr)
+      "prev caption next" auto / 52px minmax(0, 1fr) 52px;
+  }
+}
+@media (max-width: 700px) {
+  .gallery-hero {
+    text-align: center;
+  }
+  .gallery-hero .kicker {
+    justify-content: center;
+  }
+  .gallery-hero .kicker::after {
+    content: "";
+    width: 22px;
+    height: 1px;
+    background: currentColor;
+  }
+  .gallery-hero h1 {
+    font-size: clamp(54px, 16vw, 90px);
+    margin: 0 0 14px;
+  }
+  .hero-lede {
+    margin-inline: auto;
+  }
+  .gallery-hero .hero-meta .hint {
+    display: none;
+  }
+  .salon {
+    grid-template-columns: 1fr;
+    row-gap: 64px;
+  }
+  .salon .piece:nth-child(n) {
+    grid-column: 1;
+    margin-top: 0;
+  }
+  .salon .piece:nth-child(even) {
+    padding-left: 10%;
+  }
+  .salon .piece:nth-child(odd) {
+    padding-right: 6%;
+  }
+  .gallery-page {
+    --row: 130px;
+  }
+  .roll-head {
+    flex-wrap: wrap;
+  }
+  .roll-head h2 {
+    width: 100%;
+    order: 1;
+  }
+  .roll-count::before {
+    display: none;
+  }
+}
+/* Touch screens have no hover, so titles sit under each photograph. */
+@media (hover: none) {
+  .roll-frames figcaption {
+    position: static;
+    opacity: 1;
+    translate: none;
+    padding: 7px 0 0;
+    background: none;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .roll-frames .piece-link::after {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .salon .piece-link {
+    transform: none;
+  }
+}
